@@ -41,13 +41,23 @@
     return null;
   }
 
-  function zeichne(i) {
-    const img = naechstesBild(i);
-    if (!img) return;
+  function male(img, alpha) {
     const W = canvas.width, H = canvas.height;
     const s = Math.max(W / img.naturalWidth, H / img.naturalHeight);
     const sw = W / s, sh = H / s;
+    ctx.globalAlpha = alpha;
     ctx.drawImage(img, (img.naturalWidth - sw) / 2, (img.naturalHeight - sh) / 2, sw, sh, 0, 0, W, H);
+  }
+
+  // Position f (Kommazahl): Bild floor(f) zeichnen, das nächste anteilig überblenden
+  function zeichne(f) {
+    const i = Math.floor(f), u = f - i;
+    const a = naechstesBild(i);
+    if (!a) return;
+    male(a, 1);
+    const b = u > 0.02 && bilder[i + 1];
+    if (b && b !== a) male(b, u);
+    ctx.globalAlpha = 1;
   }
 
   /* ---------- Laden mit echtem Fortschritt ---------- */
@@ -188,8 +198,8 @@
   function schleife() {
     aktuell += (ziel - aktuell) * (ruhig ? 1 : 0.2);
     if (Math.abs(ziel - aktuell) < 0.01) aktuell = ziel;
-    const i = Math.round(aktuell);
-    if (i !== gezeichnet) { zeichne(i); gezeichnet = i; }
+    const f = Math.round(aktuell * 50) / 50;
+    if (f !== gezeichnet) { zeichne(f); gezeichnet = f; }
     aktualisiereRaum(aktuell / meta.fps);
     requestAnimationFrame(schleife);
   }

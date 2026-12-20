@@ -14,6 +14,8 @@ wohnungen/
 
 1. Ordner `wohnungen/<name>/` anlegen, `config.json` aus `wohnungen/demo-wohnung/` kopieren und anpassen.
 2. Frames erzeugen: `tools/frames.sh <video.mp4> wohnungen/<name> 15 [start] [ende]`
+   (höchstens 250 Bilder pro Größe, weil ein Artefakt maximal 512 Dateien hat; bei langen
+   Videos senkt das Skript die fps, die Engine blendet dann weich zwischen den Bildern über)
 3. Raumwechsel (`von`/`bis` in Sekunden) in `config.json` eintragen.
 4. Grundriss als `grundriss.svg` zeichnen; `viewBox` in `config.json` angeben, je Raum
    `flaeche` (x, y, Breite, Höhe) und `weg` (Punkte, die der Marker in diesem Raum abläuft).
