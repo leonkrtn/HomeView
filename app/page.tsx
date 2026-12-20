@@ -26,6 +26,7 @@ export default async function Uebersicht() {
                 {c.demo && <p className="demo">Beispielwohnung · alle Angaben frei erfunden</p>}
                 <h2 className="serif">{c.titel}</h2>
                 <p className="adresse">{c.adresse}</p>
+                {c.kurz && <p className="ue-kurz">{c.kurz}</p>}
                 <p className="ue-zahlen">
                   <span className="preis-klein">{c.preis}</span>
                   <span>{c.flaeche} m² · {c.zimmer} Zimmer · {c.raeume.length} Räume im Rundgang</span>

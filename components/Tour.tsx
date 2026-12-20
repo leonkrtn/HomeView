@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { FramesMeta, WohnungConfig } from "@/lib/typen";
-import { bildUrl, initialen } from "@/lib/typen";
+import { bildUrl, zahl } from "@/lib/typen";
+import Expose from "./Expose";
 
 type Props = { slug: string; config: WohnungConfig; frames: FramesMeta };
 
@@ -27,11 +28,25 @@ export default function Tour({ slug, config: cfg, frames: meta }: Props) {
   const textRef = useRef<HTMLParagraphElement>(null);
   const punktRef = useRef<SVGCircleElement>(null);
   const haloRef = useRef<SVGCircleElement>(null);
+  const segRefs = useRef<(HTMLElement | null)[]>([]);
 
   const [raumIdx, setRaumIdx] = useState(0);
   const [phase, setPhase] = useState<"laden" | "nachladen" | "fertig">("laden");
   const [gescrollt, setGescrollt] = useState(false);
   const [fehler, setFehler] = useState("");
+  const [panel, setPanel] = useState(false);
+
+  // Exposé-Panel: Esc schließt, Seite darunter scrollt nicht mit
+  useEffect(() => {
+    if (!panel) return;
+    const zu = (e: KeyboardEvent) => e.key === "Escape" && setPanel(false);
+    addEventListener("keydown", zu);
+    document.documentElement.style.overflow = "hidden";
+    return () => {
+      removeEventListener("keydown", zu);
+      document.documentElement.style.overflow = "";
+    };
+  }, [panel]);
 
   useEffect(() => {
     const canvas = canvasRef.current!;
@@ -169,6 +184,10 @@ export default function Tour({ slug, config: cfg, frames: meta }: Props) {
       const t = aktuell / meta.fps;
       const i = raumBei(t);
       if (i !== raum) { raum = i; setRaumIdx(i); }
+      cfg.raeume.forEach((r, j) => {
+        const el = segRefs.current[j];
+        if (el) el.style.transform = `scaleX(${Math.min(1, Math.max(0, (t - r.von) / (r.bis - r.von)))})`;
+      });
       const p = punktBei(t, i);
       if (p) for (const el of [punktRef.current, haloRef.current]) {
         el?.setAttribute("cx", p[0].toFixed(1));
@@ -196,12 +215,17 @@ export default function Tour({ slug, config: cfg, frames: meta }: Props) {
   }, [slug, cfg, meta]);
 
   const raum = cfg.raeume[raumIdx];
-  const m = cfg.makler;
   const g = cfg.grundriss;
-  const anfrage =
-    `mailto:${m.email ?? ""}?subject=${encodeURIComponent("Anfrage: " + cfg.titel)}` +
-    `&body=${encodeURIComponent(`Guten Tag,\n\nich interessiere mich für die Wohnung „${cfg.titel}“ (${cfg.adresse}) und bitte um einen Besichtigungstermin.\n\n`)}`;
   const trackHoehe = `${(meta.count / meta.fps) * (cfg.vhProSekunde ?? 70) + 100}vh`;
+
+  // Zum Anfang eines Raums scrollen
+  const springe = (j: number) => {
+    const track = trackRef.current;
+    if (!track) return;
+    const bild = (cfg.raeume[j].von + 0.05) * meta.fps;
+    const p = Math.min(1, bild / (meta.count - 1));
+    scrollTo({ top: track.offsetTop + p * (track.offsetHeight - innerHeight), behavior: "smooth" });
+  };
 
   return (
     <div style={cfg.akzent ? ({ ["--akzent" as string]: cfg.akzent }) : undefined}>
@@ -215,28 +239,37 @@ export default function Tour({ slug, config: cfg, frames: meta }: Props) {
         <div id="buehne">
           <canvas ref={canvasRef} aria-label="Video-Rundgang durch die Wohnung" />
 
-          <header className="karte" id="kopf">
-            <Link href="/" className="zurueck">Alle Wohnungen</Link>
-            {cfg.demo && <p className="demo">Beispielwohnung · alle Angaben frei erfunden</p>}
+          <header className="oben">
+            <div className="oben-zeile">
+              <Link href="/" className="zurueck">Alle Wohnungen</Link>
+              {cfg.demo && <span className="demo-tag">Beispieldaten</span>}
+              <button type="button" className="info-knopf" onClick={() => setPanel(true)}>Exposé</button>
+            </div>
             <h1 className="serif">{cfg.titel}</h1>
-            <p className="adresse">{cfg.adresse}</p>
-            <p className="preis">{cfg.preis} <small>{cfg.preisArt}</small></p>
-            <dl className="eck">
-              <div><dt>Fläche</dt><dd>{cfg.flaeche} m²</dd></div>
-              <div><dt>Zimmer</dt><dd>{cfg.zimmer}</dd></div>
-              <div><dt>Etage</dt><dd>{cfg.etage}</dd></div>
-            </dl>
+            <p className="fakten">
+              <b>{cfg.preis}</b>
+              <span>{zahl(cfg.flaeche)} m²</span>
+              <span>{cfg.zimmer} Zimmer</span>
+              <span>{cfg.etage}</span>
+            </p>
+            <p className="ort">{cfg.adresse}</p>
           </header>
 
-          {raum && (
-            <div className="karte" id="raum" key={raumIdx} aria-live="polite">
-              <p className="serif" id="raumName">{raum.name}</p>
-              <p id="raumQm">{String(raum.qm).replace(".", ",")} m²</p>
-            </div>
-          )}
+          <div className="unten">
+            {raum && (
+              <div className="raum-info" key={raumIdx} aria-live="polite">
+                <p className="raum-zaehler">Raum {raumIdx + 1} von {cfg.raeume.length}</p>
+                <p className="serif raum-name">{raum.name}</p>
+                <p className="raum-text">
+                  <b>{zahl(raum.qm)} m²</b>{raum.info ? ` · ${raum.info}` : ""}
+                </p>
+                {raum.merkmale?.length ? (
+                  <ul className="raum-tags">{raum.merkmale.map((m) => <li key={m}>{m}</li>)}</ul>
+                ) : null}
+              </div>
+            )}
 
-          <figure className="karte" id="karte">
-            <div className="plan">
+            <figure className="plan">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={`/wohnungen/${slug}/${g.datei}`} alt="Grundriss" />
               <svg viewBox={g.viewBox.join(" ")} aria-hidden="true">
@@ -244,11 +277,26 @@ export default function Tour({ slug, config: cfg, frames: meta }: Props) {
                   <rect id="planRaum" rx={2} x={raum.flaeche[0]} y={raum.flaeche[1]}
                     width={raum.flaeche[2]} height={raum.flaeche[3]} />
                 )}
-                <circle id="planPunktHalo" ref={haloRef} r={11} />
-                <circle id="planPunkt" ref={punktRef} r={5} />
+                <circle id="planPunktHalo" ref={haloRef} r={12} />
+                <circle id="planPunkt" ref={punktRef} r={6} />
               </svg>
-            </div>
-          </figure>
+            </figure>
+
+            <nav className="segmente" aria-label="Räume">
+              {cfg.raeume.map((r, j) => (
+                <button
+                  type="button"
+                  key={r.name}
+                  style={{ flexGrow: r.bis - r.von }}
+                  className={j === raumIdx ? "an" : ""}
+                  onClick={() => springe(j)}
+                  aria-label={`Zu ${r.name} springen`}
+                >
+                  <span><i ref={(el) => { segRefs.current[j] = el; }} /></span>
+                </button>
+              ))}
+            </nav>
+          </div>
 
           <p id="hinweis" className={gescrollt ? "weg" : ""}>Scrollen, um durch die Wohnung zu gehen</p>
           {phase === "nachladen" && <div id="nachladen"><i ref={nachBalkenRef} /></div>}
@@ -256,31 +304,17 @@ export default function Tour({ slug, config: cfg, frames: meta }: Props) {
       </section>
 
       <section id="kontakt">
-        <div className="innen">
-          <h2 className="serif">Besichtigung vereinbaren</h2>
-          <div className="makler karte">
-            <div
-              className="foto"
-              style={m.foto ? { backgroundImage: `url("/wohnungen/${slug}/${encodeURI(m.foto)}")` } : undefined}
-            >
-              {m.foto ? "" : initialen(m.name)}
-            </div>
-            <div>
-              <p className="serif name">{m.name}</p>
-              {m.firma && <p>{m.firma}</p>}
-              <p>
-                {m.telefon && <a href={`tel:${m.telefon.replace(/[^+\d]/g, "")}`}>{m.telefon}</a>}
-                {m.telefon && m.email && <br />}
-                {m.email && <a href={`mailto:${m.email}`}>{m.email}</a>}
-              </p>
-            </div>
-            {m.email && <a className="knopf" href={anfrage}>Anfrage senden</a>}
-          </div>
-          <p className="quelle">
-            {[cfg.demo ? "Beispielwohnung mit erfundenen Daten." : "", cfg.videoQuelle ?? ""].filter(Boolean).join(" ")}
-          </p>
-        </div>
+        <Expose slug={slug} config={cfg} />
       </section>
+
+      {panel && (
+        <div className="panel-hg" onClick={() => setPanel(false)}>
+          <aside className="panel" role="dialog" aria-modal="true" aria-label="Exposé" onClick={(e) => e.stopPropagation()}>
+            <button type="button" className="panel-zu" onClick={() => setPanel(false)} autoFocus>Schließen</button>
+            <Expose slug={slug} config={cfg} />
+          </aside>
+        </div>
+      )}
     </div>
   );
 }

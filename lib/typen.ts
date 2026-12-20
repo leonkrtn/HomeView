@@ -9,17 +9,29 @@ export type Raum = {
   flaeche?: [number, number, number, number];
   /** Punkte, die der Marker in diesem Raum abläuft */
   weg?: [number, number][];
+  /** Ein kurzer Satz zum Raum, erscheint unter dem Raumnamen */
+  info?: string;
+  /** Stichworte zum Raum */
+  merkmale?: string[];
 };
 
 export type WohnungConfig = {
   demo?: boolean;
   titel: string;
+  /** Ein Satz für die Übersicht und das Exposé */
+  kurz?: string;
   adresse: string;
   preis: string;
   preisArt?: string;
+  /** Preis als Zahl in Euro, für „Preis pro m²“ */
+  preisWert?: number;
   flaeche: number;
   zimmer: number | string;
   etage: string;
+  beschreibung?: string;
+  /** Weitere Eckdaten als [Bezeichnung, Wert] */
+  details?: [string, string][];
+  ausstattung?: string[];
   akzent?: string;
   videoQuelle?: string;
   vhProSekunde?: number;
@@ -43,3 +55,8 @@ export const bildUrl = (slug: string, groesse: string, nr: number) =>
 
 export const initialen = (name: string) =>
   name.split(/\s+/).map((w) => w[0] ?? "").join("").slice(0, 2).toUpperCase();
+
+export const euro = (n: number) =>
+  n.toLocaleString("de-DE", { maximumFractionDigits: 0 }) + " €";
+
+export const zahl = (n: number) => String(n).replace(".", ",");

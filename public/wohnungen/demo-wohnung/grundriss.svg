@@ -1,6 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" font-family="Georgia, serif">
-  <rect x="0" y="0" width="400" height="240" fill="#fff"/>
-  <g fill="#f6f6f4" stroke="none">
+  <g fill="#1b1d21" fill-opacity=".06" stroke="none">
     <rect x="250" y="10" width="80" height="70"/>
     <rect x="250" y="160" width="80" height="70"/>
   </g>
@@ -14,10 +13,7 @@
   <!-- Außenwände -->
   <rect x="10" y="10" width="380" height="220" fill="none" stroke="#1b1d21" stroke-width="5"/>
   <!-- Fenster -->
-  <g stroke="#fff" stroke-width="3">
-    <path d="M30 10H95M145 10H225M30 230H95M150 230H215M390 40H390"/>
-  </g>
-  <g stroke="#1b1d21" stroke-width="1">
+  <g stroke="#9a9ca1" stroke-width="5">
     <path d="M30 10H95M145 10H225M30 230H95M150 230H215"/>
   </g>
   <!-- Küchenzeile und Insel -->

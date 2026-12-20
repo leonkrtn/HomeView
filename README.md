@@ -32,7 +32,8 @@ npm run build && npm start
    (höchstens 600 Bilder pro Größe; bei langen Videos senkt das Skript die fps, die Tour blendet
    dann weich zwischen den Bildern über).
 3. Raumwechsel (`von`/`bis` in Sekunden) in `config.json` eintragen.
-4. Grundriss als `grundriss.svg` zeichnen; `viewBox` in `config.json` angeben, je Raum
+4. Grundriss als `grundriss.svg` zeichnen (dunkle Linien, **transparenter Hintergrund**; die Tour
+   zeigt ihn invertiert als weiße Linien auf dem Video); `viewBox` in `config.json` angeben, je Raum
    `flaeche` (x, y, Breite, Höhe) und `weg` (Punkte, die der Marker in diesem Raum abläuft).
 5. `npm run build`: Übersicht und Tour-Seite sind automatisch dabei.
 
@@ -41,6 +42,11 @@ npm run build && npm start
 | Feld | Bedeutung |
 |---|---|
 | `titel`, `adresse`, `preis`, `preisArt` | Eckdaten im Kopf |
+| `kurz` | ein Satz für Übersicht und Exposé |
+| `preisWert` | Preis als Zahl in Euro, ergibt „Preis pro m²“ |
+| `beschreibung` | Fließtext im Exposé |
+| `details` | weitere Eckdaten als `[["Baujahr", "2019"], …]` |
+| `ausstattung` | Liste von Stichworten |
 | `flaeche`, `zimmer`, `etage` | Fläche in m², Zimmerzahl, Etage |
 | `akzent` | einzige Akzentfarbe (Preis, Marker, Button) |
 | `demo` | `true` blendet „Beispielwohnung · alle Angaben frei erfunden“ ein |
@@ -48,10 +54,16 @@ npm run build && npm start
 | `vhProSekunde` | Scrolllänge pro Videosekunde (Standard 70) |
 | `titelbild` | Bildnummer für die Vorschau auf der Übersicht (Standard: bei 30 %) |
 | `grundriss` | `datei` und `viewBox` des Grundrisses |
-| `raeume[]` | `name`, `qm`, `von`, `bis`, `flaeche`, `weg` |
+| `raeume[]` | `name`, `qm`, `von`, `bis`, `flaeche`, `weg`, optional `info` (ein Satz) und `merkmale` (Stichworte) |
 | `makler` | `name`, `firma`, `foto` (Datei im Wohnungsordner, leer = Initialen), `telefon`, `email` |
 
 ## Was die Tour macht
+
+- Titel, Preis und Eckdaten liegen kompakt oben direkt auf dem Video, Raum und Grundriss unten,
+  jeweils über einem dezenten dunklen Verlauf statt auf Karten.
+- Eine Raumleiste unten zeigt den Fortschritt je Raum; Antippen springt zum Raum.
+- „Exposé“ öffnet ein Panel mit allen Angaben (Eckdaten, Preis pro m², Beschreibung,
+  Räume mit m², Ausstattung, Makler). Dieselben Angaben stehen am Ende der Seite.
 
 - Scrollen spielt das Video vor und zurück (Canvas, Retina-Auflösung, weiches Nachziehen und Überblenden).
 - Beim Raumwechsel blendet sie Raumname und m² ein und markiert den Raum im Grundriss.
