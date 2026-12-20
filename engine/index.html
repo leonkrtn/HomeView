@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wohnungstour</title>
+<meta name="claude:search" content="Scrollbare Video-Tour durch eine Wohnung: beim Scrollen läuft ein Rundgang vor und zurück, Raumname und Quadratmeter blenden sich ein, eine Grundriss-Minimap zeigt die Position. Heller, edler Immobilien-Exposé-Stil mit Eckdaten, Preis und Makler-Kontakt am Ende. Auch bekannt als virtueller Rundgang, Scroll-Video, Immobilien-Exposé.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="tour.css">
+</head>
+<body>
+
+<div id="laden" role="status" aria-live="polite">
+  <p class="serif" id="ladeTitel">Wohnung wird geladen</p>
+  <div class="balken"><i id="ladeBalken"></i></div>
+  <p id="ladeText">Daten werden gelesen …</p>
+</div>
+
+<section id="tour">
+  <div id="buehne">
+    <canvas id="bild" aria-label="Video-Rundgang durch die Wohnung"></canvas>
+
+    <header class="karte" id="kopf">
+      <p class="demo" id="demo" hidden>Beispielwohnung · alle Angaben frei erfunden</p>
+      <h1 class="serif" id="titel"></h1>
+      <p class="adresse" id="adresse"></p>
+      <p class="preis"><span id="preis"></span> <small id="preisArt"></small></p>
+      <dl class="eck">
+        <div><dt>Fläche</dt><dd id="flaeche"></dd></div>
+        <div><dt>Zimmer</dt><dd id="zimmer"></dd></div>
+        <div><dt>Etage</dt><dd id="etage"></dd></div>
+      </dl>
+    </header>
+
+    <div class="karte" id="raum" aria-live="polite">
+      <p class="serif" id="raumName"></p>
+      <p id="raumQm"></p>
+    </div>
+
+    <figure class="karte" id="karte">
+      <div class="plan">
+        <img id="planBild" alt="Grundriss">
+        <svg id="planOverlay" aria-hidden="true">
+          <rect id="planRaum" rx="2"></rect>
+          <circle id="planPunktHalo" r="11"></circle>
+          <circle id="planPunkt" r="5"></circle>
+        </svg>
+      </div>
+    </figure>
+
+    <p id="hinweis">Scrollen, um durch die Wohnung zu gehen</p>
+    <div id="nachladen" hidden><i></i></div>
+  </div>
+</section>
+
+<section id="kontakt">
+  <div class="innen">
+    <h2 class="serif">Besichtigung vereinbaren</h2>
+    <div class="makler karte">
+      <div class="foto" id="maklerFoto"></div>
+      <div>
+        <p class="serif name" id="maklerName"></p>
+        <p id="maklerFirma"></p>
+        <p><a id="maklerTel"></a><br><a id="maklerMail"></a></p>
+      </div>
+      <a class="knopf" id="anfrage">Anfrage senden</a>
+    </div>
+    <p class="quelle" id="quelle"></p>
+  </div>
+</section>
+
+<script src="tour.js"></script>
+</body>
+</html>

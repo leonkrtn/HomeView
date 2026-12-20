@@ -1,0 +1,77 @@
+:root{color-scheme:light;--bg:#fff;--ink:#16181c;--mute:#5f636b;--line:#e6e6e3;--akzent:#1c4f8c}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.serif{font-family:Newsreader,Georgia,serif;font-weight:500;line-height:1.05;margin:0}
+p{margin:0}
+a{color:var(--akzent)}
+
+/* Laden */
+#laden{position:fixed;inset:0;z-index:20;background:var(--bg);display:grid;place-content:center;gap:14px;text-align:center;padding:24px;transition:opacity .5s}
+#laden.weg{opacity:0;pointer-events:none}
+#ladeTitel{font-size:clamp(30px,5vw,44px)}
+.balken{width:min(320px,80vw);height:3px;background:var(--line);margin:6px auto 0}
+.balken i,#nachladen i{display:block;height:100%;width:0;background:var(--akzent);transition:width .2s}
+#ladeText{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
+
+/* Bühne */
+#tour{position:relative}
+#buehne{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#ececea}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.karte{position:absolute;background:rgba(255,255,255,.94);border:1px solid rgba(0,0,0,.06);box-shadow:0 10px 30px rgba(0,0,0,.08);padding:18px 20px;border-radius:4px;margin:0}
+
+#kopf{top:max(16px,env(safe-area-inset-top));left:max(16px,env(safe-area-inset-left));width:min(360px,calc(100% - 32px))}
+.demo{font-size:13px;color:var(--akzent);margin-bottom:8px}
+#kopf h1{font-size:clamp(24px,2.6vw,32px)}
+.adresse{color:var(--mute);font-size:14px;margin-top:8px}
+.preis{margin-top:14px;font-family:Newsreader,Georgia,serif;font-size:28px;color:var(--akzent);line-height:1.1}
+.preis small{font-family:Inter,sans-serif;font-size:13px;color:var(--mute)}
+.eck{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:18px;margin:14px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.eck dt{font-size:13px;color:var(--mute)}
+.eck dd{margin:0;font-weight:500;font-size:15px}
+
+#raum{left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));padding:14px 20px;opacity:0;transform:translateY(8px)}
+#raum.an{animation:rein .6s ease forwards}
+#raumName{font-size:clamp(24px,3vw,34px)}
+#raumQm{color:var(--mute);font-size:15px;margin-top:4px;font-variant-numeric:tabular-nums}
+@keyframes rein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+#karte{right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));padding:8px;width:clamp(150px,24vw,280px)}
+.plan{position:relative}
+.plan img,.plan svg{display:block;width:100%;height:auto}
+.plan svg{position:absolute;inset:0;height:100%}
+#planRaum{fill:var(--akzent);fill-opacity:.1;stroke:var(--akzent);stroke-width:1.5;transition:all .4s}
+#planPunkt{fill:var(--akzent);stroke:#fff;stroke-width:2}
+#planPunktHalo{fill:var(--akzent);opacity:.18}
+
+#hinweis{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:14px;padding:10px 16px;border-radius:40px;transition:opacity .4s;white-space:nowrap}
+#hinweis.weg{opacity:0}
+#nachladen{position:absolute;left:0;right:0;top:0;height:2px;background:rgba(255,255,255,.5)}
+
+/* Kontakt */
+#kontakt{background:var(--bg);padding:clamp(48px,8vw,110px) max(5vw,16px)}
+.innen{max-width:760px;margin:0 auto}
+#kontakt h2{font-size:clamp(32px,5vw,48px);margin-bottom:28px}
+.makler{position:static;display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:20px;align-items:center;padding:24px}
+.foto{width:72px;height:72px;border-radius:50%;background:var(--akzent) center/cover;color:#fff;display:grid;place-content:center;font:500 26px Newsreader,Georgia,serif}
+.makler .name{font-size:24px}
+.makler p{color:var(--mute);font-size:15px}
+.makler p.name{color:var(--ink)}
+.makler a:not(.knopf){text-decoration:none;color:var(--ink)}
+.knopf{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;background:var(--akzent);color:#fff;text-decoration:none;border-radius:3px;font-weight:500}
+.knopf:focus-visible,a:focus-visible{outline:2px solid var(--akzent);outline-offset:3px}
+.quelle{margin-top:24px;font-size:13px;color:var(--mute)}
+
+@media(max-width:640px){
+  #kopf{padding:14px 16px}
+  .preis{font-size:24px;margin-top:10px}
+  .eck{gap:14px;margin-top:10px;padding-top:10px}
+  #karte{width:132px;padding:6px}
+  #raum{max-width:calc(100% - 180px);padding:12px 14px}
+  #hinweis{bottom:auto;top:50%}
+  .makler{grid-template-columns:56px minmax(0,1fr)}
+  .foto{width:56px;height:56px;font-size:20px}
+  .knopf{grid-column:1/-1;justify-content:center}
+}
+@media(max-height:560px) and (min-width:641px){#kopf .eck{display:none}}
+@media(prefers-reduced-motion:reduce){#raum.an{animation:none;opacity:1;transform:none}#laden,#hinweis{transition:none}}

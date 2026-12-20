@@ -1,0 +1,30 @@
+{
+  "demo": true,
+  "titel": "Lichtdurchflutete Maisonette mit offener Küche",
+  "adresse": "Musterstraße 12, 10115 Berlin",
+  "preis": "1.290.000 €",
+  "preisArt": "Kaufpreis",
+  "flaeche": 132,
+  "zimmer": 4,
+  "etage": "2. OG und Dachgeschoss",
+  "akzent": "#1c4f8c",
+  "videoQuelle": "Video: Pexels, freie Lizenz (Nr. 7578547)",
+  "grundriss": { "datei": "grundriss.svg", "viewBox": [0, 0, 400, 240] },
+  "raeume": [
+    { "name": "Wohnbereich", "qm": 32, "von": 0, "bis": 3.5,
+      "flaeche": [10, 10, 110, 220], "weg": [[45, 170], [116, 128]] },
+    { "name": "Essen und Küche", "qm": 38, "von": 3.5, "bis": 11,
+      "flaeche": [120, 10, 130, 220], "weg": [[124, 126], [246, 120]] },
+    { "name": "Flur", "qm": 9, "von": 11, "bis": 17,
+      "flaeche": [250, 80, 80, 80], "weg": [[254, 120], [326, 120]] },
+    { "name": "Treppenhaus und Galerie", "qm": 12, "von": 17, "bis": 21.2,
+      "flaeche": [330, 10, 60, 220], "weg": [[334, 120], [362, 112]] }
+  ],
+  "makler": {
+    "name": "Anna Beispiel",
+    "firma": "Beispiel Immobilien",
+    "foto": "",
+    "telefon": "+49 30 5550 1234",
+    "email": "anfrage@example.com"
+  }
+}
