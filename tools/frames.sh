@@ -3,12 +3,12 @@
 #
 #   tools/frames.sh <video> <wohnungs-ordner> [fps] [start-sek] [ende-sek]
 #
-# MAX_BILDER (Standard 250) begrenzt die Bilder pro Größe: Ein Artefakt darf
-# höchstens 512 Dateien haben (2 × 250 Bilder + Seite und Daten). Bei langen
+# MAX_BILDER (Standard 600) begrenzt die Bilder pro Größe, damit die Ladezeit
+# auf dem Handy erträglich bleibt. Bei langen
 # Videos senkt das Skript die fps automatisch; die Engine blendet zwischen
 # benachbarten Bildern weich über.
 #
-# Beispiel: tools/frames.sh rohvideo.mp4 wohnungen/demo-wohnung 15
+# Beispiel: tools/frames.sh rohvideo.mp4 public/wohnungen/demo-wohnung 15
 # Ergebnis: <ordner>/frames/1920/0001.webp …, <ordner>/frames/1080/…, <ordner>/frames/frames.json
 set -euo pipefail
 
@@ -18,7 +18,7 @@ FPS=${3:-15}
 START=${4:-}
 ENDE=${5:-}
 QUALITAET=${QUALITAET:-70}
-MAX_BILDER=${MAX_BILDER:-250}
+MAX_BILDER=${MAX_BILDER:-600}
 
 command -v ffmpeg >/dev/null || { echo "ffmpeg fehlt" >&2; exit 1; }
 
