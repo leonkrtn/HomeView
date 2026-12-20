@@ -10,15 +10,17 @@ export default async function Uebersicht() {
         <p>Jede Wohnung als Rundgang: scrollen, und das Video läuft durch die Räume.</p>
       </header>
       <ul className="ue-liste">
-        {wohnungen.map(({ slug, config: c, frames: f }) => (
+        {wohnungen.map(({ slug, config: c, frames: f }) => {
+          const v = f.sizes["1920"] ? "1920" : Object.keys(f.sizes)[0];
+          return (
           <li key={slug}>
             <Link href={`/${slug}`} className="ue-karte" style={{ ["--akzent" as string]: c.akzent }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={bildUrl(slug, "1080", Math.min(f.count, c.titelbild ?? Math.ceil(f.count * 0.3)))}
+                src={bildUrl(slug, v, Math.min(f.count, c.titelbild ?? Math.ceil(f.count * 0.3)))}
                 alt=""
-                width={f.sizes["1080"]?.w}
-                height={f.sizes["1080"]?.h}
+                width={f.sizes[v]?.w}
+                height={f.sizes[v]?.h}
               />
               <div>
                 {c.demo && <p className="demo">Beispielwohnung · alle Angaben frei erfunden</p>}
@@ -31,7 +33,8 @@ export default async function Uebersicht() {
               </div>
             </Link>
           </li>
-        ))}
+          );
+        })}
       </ul>
       {wohnungen.length === 0 && <p>Noch keine Wohnung angelegt.</p>}
     </main>

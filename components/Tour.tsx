@@ -42,11 +42,19 @@ export default function Tour({ slug, config: cfg, frames: meta }: Props) {
     const bilder: (HTMLImageElement | undefined)[] = new Array(meta.count);
     const urls: string[] = [];
 
-    // Bildgröße passend zum Gerät
-    const dprLaden = Math.min(devicePixelRatio || 1, 2);
+    // Bildvariante passend zum Gerät: die kleinste, die den Bildschirm ohne
+    // nennenswertes Hochskalieren füllt; sonst die mit dem geringsten Hochskalieren
+    const dpr = Math.min(devicePixelRatio || 1, 3);
+    const W = canvas.clientWidth * dpr, H = canvas.clientHeight * dpr;
     const sparen = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
-    const groesse =
-      innerWidth > 820 && innerWidth * dprLaden > 1300 && !sparen && meta.sizes["1920"] ? "1920" : "1080";
+    const varianten = Object.entries(meta.sizes).map(([name, v]) => ({
+      name, bytes: v.bytes, skal: Math.max(W / v.w, H / v.h),
+    }));
+    const reicht = varianten.filter((v) => v.skal <= 1.2).sort((a, b) => a.bytes - b.bytes);
+    const groesse = (
+      sparen ? [...varianten].sort((a, b) => a.bytes - b.bytes)[0]
+        : reicht[0] ?? [...varianten].sort((a, b) => a.skal - b.skal)[0]
+    ).name;
     const gesamtBytes = meta.sizes[groesse]?.bytes || 1;
 
     let geladen = 0, bytes = 0, bereit = false;
@@ -153,8 +161,10 @@ export default function Tour({ slug, config: cfg, frames: meta }: Props) {
 
     const schleife = () => {
       aktuell += (ziel - aktuell) * (ruhig ? 1 : 0.2);
-      if (Math.abs(ziel - aktuell) < 0.01) aktuell = ziel;
-      const f = Math.round(aktuell * 50) / 50;
+      const ruht = Math.abs(ziel - aktuell) < 0.01;
+      if (ruht) aktuell = ziel;
+      // Überblenden nur in Bewegung; im Stillstand ein einzelnes, scharfes Bild
+      const f = ruht ? Math.round(aktuell) : Math.round(aktuell * 50) / 50;
       if (f !== gezeichnet) { zeichne(f); gezeichnet = f; }
       const t = aktuell / meta.fps;
       const i = raumBei(t);

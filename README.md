@@ -10,9 +10,9 @@ app/
   globals.css           Look: weiß, Serifen-Überschriften, eine Akzentfarbe
 components/Tour.tsx     Tour-Engine (Canvas, Scroll, Raumanzeige, Minimap, Laden)
 lib/                    Typen und Einlesen der Wohnungsordner
-tools/frames.sh         Video → scharfe WebP-Einzelbilder in 1920 und 1080
+tools/frames.sh         Video → scharfe WebP-Einzelbilder in drei Varianten
 public/wohnungen/
-  <name>/               config.json, grundriss.svg, frames/1920, frames/1080, frames/frames.json
+  <name>/               config.json, grundriss.svg, frames/{2560,1920,hoch}, frames/frames.json
 ```
 
 ## Entwickeln
@@ -28,6 +28,7 @@ npm run build && npm start
 1. Ordner `public/wohnungen/<name>/` anlegen, `config.json` aus `demo-wohnung` kopieren und anpassen.
    Der Ordnername wird zur Adresse: `/<name>`.
 2. Frames erzeugen: `tools/frames.sh <video.mp4> public/wohnungen/<name> 15 [start] [ende]`
+   **Am besten mit 4K-Video**, sonst wird es auf Retina-Bildschirmen und Handys unscharf.
    (höchstens 600 Bilder pro Größe; bei langen Videos senkt das Skript die fps, die Tour blendet
    dann weich zwischen den Bildern über).
 3. Raumwechsel (`von`/`bis` in Sekunden) in `config.json` eintragen.
@@ -55,7 +56,11 @@ npm run build && npm start
 - Scrollen spielt das Video vor und zurück (Canvas, Retina-Auflösung, weiches Nachziehen und Überblenden).
 - Beim Raumwechsel blendet sie Raumname und m² ein und markiert den Raum im Grundriss.
 - Ein Punkt in der Grundriss-Minimap läuft mit.
-- 1920er-Bilder für große Bildschirme, 1080er für Handys und bei Datensparmodus.
+- Wählt pro Bildschirm die kleinste Bildvariante, die ohne Hochskalieren reicht:
+  `2560` (Retina-Laptops, große Monitore), `1920` (normale Bildschirme),
+  `hoch` (9:16-Ausschnitt in voller Videohöhe für Handys und Tablets im Hochformat).
+  Bei Datensparmodus die kleinste Variante.
+- Im Stillstand zeigt sie immer ein einzelnes, scharfes Bild; überblendet wird nur beim Scrollen.
 - Lädt grob nach fein mit echtem Fortschritt in MB und Bildern; die Tour startet, sobald ein
   Viertel geladen ist, der Rest lädt sichtbar nach.
 
