@@ -428,7 +428,7 @@ export default function Projekt({ einreichung: e0 }: Props) {
           </div>
         </Abschnitt>
 
-        <Abschnitt id="video" titel="Video" text="Am besten in 4K, quer, in einem Zug ohne Schnitt: einmal durch die ganze Wohnung gehen, wie bei einer Besichtigung. In jedem Raum zwei bis drei Sekunden stehen bleiben, dort hält der Rundgang später an. Große Dateien gehen in Stücken hoch; bricht die Verbindung ab, wählen Sie dieselbe Datei noch einmal und es geht an der Stelle weiter.">
+        <Abschnitt id="video" titel="Video" text="Am besten in 4K bei Tageslicht, quer, in einem Zug ohne Schnitt: einmal durch die ganze Wohnung gehen, wie bei einer Besichtigung. In jedem Raum zwei bis drei Sekunden stehen bleiben, dort hält der Rundgang später an. Große Dateien gehen in Stücken hoch; bricht die Verbindung ab, wählen Sie dieselbe Datei noch einmal und es geht an der Stelle weiter.">
           <ul className="p-dateien">{video.map((x) => dateiZeile(x))}</ul>
           {auswahl(video.length ? "Anderes Video wählen" : "Video wählen", "video", "video/*,.mov,.mp4,.m4v")}
         </Abschnitt>

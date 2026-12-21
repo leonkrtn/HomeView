@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { objektIds, ladeObjekt, SPRACHEN, t, pfad, flaeche, box, zahl, qm, type Sprache } from "@/lib/objekte";
+import { objektIds, ladeObjekt, SPRACHEN, t, pfad, haltUrl, flaeche, box, zahl, qm, type Sprache } from "@/lib/objekte";
 import { woerter } from "@/lib/i18n";
 import Grundriss, { RaumPlan } from "@/components/Grundriss";
 import { Liste, Preiskopf, eckdaten, preise } from "@/components/Fakten";
@@ -30,7 +30,7 @@ export default async function Expose({ params }: P) {
   const s = lang as Sprache;
   const w = woerter(s);
   const ort = [o.adresse.stadtteil, o.adresse.ort].filter(Boolean).join(", ");
-  const titelbild = d.frames.halt?.[o.raeume[0].id] ? pfad(o.id, `frames/halt/quer/${o.raeume[0].id}.webp`) : null;
+  const titelbild = d.frames.halt?.[o.raeume[0].id] ? haltUrl(o.id, "quer", o.raeume[0].id, d.frames.stand) : null;
 
   return (
     <main className="expose" style={o.akzent ? ({ "--akzent": o.akzent } as React.CSSProperties) : undefined}>

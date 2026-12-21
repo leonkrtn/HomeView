@@ -194,6 +194,9 @@ angebunden ist, steht die Meldung nur im Server-Log.
    Besichtigung, und in jedem Raum 2–3 Sekunden stehen bleiben. Das ganze Video wird zum Rundgang,
    die Räume sind Haltepunkte darin. Bei langen Videos senkt `frames.sh` die Bildrate (höchstens
    600 Bilder), die Tour blendet dann weich über.
+   Für scharfe Bilder: bei Tageslicht und mit allen Lampen an, 4K mit 30 Bildern pro Sekunde,
+   langsam gehen. Abends wird jedes Bild länger belichtet und verwischt beim Gehen, das Handy
+   glättet das Rauschen weg und mit ihm Holzmaserung und Kanten.
 2. Ordner `public/objekte/<id>/` anlegen und eine vorhandene `objekt.json` als Vorlage kopieren.
    Die `id` wird zur Adresse.
 3. Einzelbilder erzeugen:
