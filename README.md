@@ -80,9 +80,10 @@ die API-Routen ebenso.
 ### Zwei Darstellungen
 
 Schritt 3 bis 5 oben beschreiben die Darstellung **karte** (Standard). Daneben gibt es
-**film**. Gewählt wird je Objekt mit `"darstellung": "film"` in der `objekt.json`; zum
-Ausprobieren reicht ein Link mit `?darstellung=film` (oder `?darstellung=karte`), zum Beispiel
-`/de/gartenwohnung?darstellung=film`.
+**film**. Auf der Startseite jedes Objekts steht unter „Rundgang starten“ die Auswahl
+„Ansicht: Mit Infokarte · Als Film“. Die Wahl landet im Link (`?darstellung=film`), so bleibt
+sie beim Neuladen und beim Teilen erhalten. Welche Ansicht ein Objekt von sich aus zeigt,
+steht in `"darstellung"` in der `objekt.json`.
 
 In der Darstellung **film**:
 
