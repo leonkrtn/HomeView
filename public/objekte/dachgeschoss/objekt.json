@@ -108,20 +108,20 @@
       "halt": 2.5,
       "form": [
         [
-          4.6,
-          2.6
+          4.68,
+          5.87
         ],
         [
-          7.8,
-          2.6
+          6.76,
+          5.87
         ],
         [
-          7.8,
-          3.8
+          6.76,
+          8.66
         ],
         [
-          4.6,
-          3.8
+          4.68,
+          8.66
         ]
       ],
       "deckenhoehe": 4.6,
@@ -165,42 +165,26 @@
       "halt": 16.5,
       "form": [
         [
-          4,
-          0
+          4.68,
+          2.81
         ],
         [
-          8,
-          0
+          6.76,
+          2.81
         ],
         [
-          8,
-          2.6
+          6.76,
+          5.87
         ],
         [
-          4.6,
-          2.6
-        ],
-        [
-          4.6,
-          3.8
-        ],
-        [
-          8,
-          3.8
-        ],
-        [
-          8,
-          6
-        ],
-        [
-          4,
-          6
+          4.68,
+          5.87
         ]
       ],
       "deckenhoehe": 3.4,
       "satz": {
-        "de": "Oben kommt man unter den Sichtbalken an, gegenüber liegt die Tür zum Dachbalkon.",
-        "en": "Upstairs you arrive under the exposed beams, with the door to the roof balcony opposite."
+        "de": "Oben kommt man unter den Sichtbalken an, gegenüber liegen die Tür zum Bad und die Glastür zum Balkon.",
+        "en": "Upstairs you arrive under the exposed beams, facing the bathroom door and the glass door to the balcony."
       },
       "text": {
         "de": "Die Galerie verbindet Wohnbereich und Essplatz und läuft einmal um das Treppenauge. Die Balken liegen offen, dazwischen sitzen zwei Dachfenster. Eine Glastür führt auf einen kleinen Balkon nach Süden, daneben ist Platz für eine Truhe oder einen Schreibtisch.",
@@ -246,20 +230,20 @@
       "halt": 29,
       "form": [
         [
-          8,
-          0
+          0,
+          2.81
         ],
         [
-          13,
-          0
+          4.68,
+          2.81
         ],
         [
-          13,
-          6
+          4.68,
+          8.66
         ],
         [
-          8,
-          6
+          0,
+          8.66
         ]
       ],
       "deckenhoehe": 3.4,
@@ -311,20 +295,20 @@
       "halt": 41,
       "form": [
         [
-          3.8,
-          6
+          0,
+          0.05
         ],
         [
-          6.4,
-          6
+          3.0,
+          0.05
         ],
         [
-          6.4,
-          8.4
+          3.0,
+          2.75
         ],
         [
-          3.8,
-          8.4
+          0,
+          2.75
         ]
       ],
       "deckenhoehe": 2.4,
@@ -372,20 +356,20 @@
       "halt": 67,
       "form": [
         [
-          0,
-          6
+          3.0,
+          0.05
         ],
         [
-          3.8,
-          6
+          7.52,
+          0.05
         ],
         [
-          3.8,
-          9.6
+          7.52,
+          2.75
         ],
         [
-          0,
-          9.6
+          3.0,
+          2.75
         ]
       ],
       "deckenhoehe": 2.8,
@@ -441,20 +425,20 @@
       "halt": 82.5,
       "form": [
         [
-          0,
-          0
+          6.76,
+          2.81
         ],
         [
-          4,
-          0
+          11.44,
+          2.81
         ],
         [
-          4,
-          6
+          11.44,
+          8.66
         ],
         [
-          0,
-          6
+          6.76,
+          8.66
         ]
       ],
       "deckenhoehe": 3.4,
@@ -506,19 +490,19 @@
       "form": [
         [
           0,
-          0
+          2.81
         ],
         [
-          4.5,
-          0
+          4.68,
+          2.81
         ],
         [
-          4.5,
-          4.2
+          4.68,
+          5.8
         ],
         [
           0,
-          4.2
+          5.8
         ]
       ]
     },
@@ -531,19 +515,19 @@
       "form": [
         [
           0,
-          4.2
+          5.8
         ],
         [
-          4.5,
-          4.2
+          4.68,
+          5.8
         ],
         [
-          4.5,
-          9.6
+          4.68,
+          8.66
         ],
         [
           0,
-          9.6
+          8.66
         ]
       ]
     },
@@ -555,70 +539,20 @@
       "geschoss": "og",
       "form": [
         [
-          4.5,
-          0
+          4.68,
+          2.81
         ],
         [
-          8,
-          0
+          6.76,
+          2.81
         ],
         [
-          8,
-          5
+          6.76,
+          8.66
         ],
         [
-          4.5,
-          5
-        ]
-      ]
-    },
-    {
-      "name": {
-        "de": "Duschbad",
-        "en": "Shower room"
-      },
-      "geschoss": "og",
-      "form": [
-        [
-          4.5,
-          5
-        ],
-        [
-          8,
-          5
-        ],
-        [
-          8,
-          7.5
-        ],
-        [
-          4.5,
-          7.5
-        ]
-      ]
-    },
-    {
-      "name": {
-        "de": "Abstellraum",
-        "en": "Storage"
-      },
-      "geschoss": "og",
-      "form": [
-        [
-          4.5,
-          7.5
-        ],
-        [
-          8,
-          7.5
-        ],
-        [
-          8,
-          9.6
-        ],
-        [
-          4.5,
-          9.6
+          4.68,
+          8.66
         ]
       ]
     },
@@ -630,20 +564,20 @@
       "geschoss": "og",
       "form": [
         [
-          8,
-          0
+          6.76,
+          2.81
         ],
         [
-          13,
-          0
+          11.44,
+          2.81
         ],
         [
-          13,
-          5
+          11.44,
+          5.8
         ],
         [
-          8,
-          5
+          6.76,
+          5.8
         ]
       ]
     },
@@ -655,70 +589,70 @@
       "geschoss": "og",
       "form": [
         [
-          8,
-          5
+          6.76,
+          5.8
         ],
         [
-          13,
-          5
+          11.44,
+          5.8
         ],
         [
-          13,
-          9.6
+          11.44,
+          8.66
         ],
         [
-          8,
-          9.6
+          6.76,
+          8.66
         ]
       ]
     },
     {
       "name": {
-        "de": "Abstellraum",
-        "en": "Storage"
+        "de": "Duschbad",
+        "en": "Shower room"
       },
-      "geschoss": "dg",
+      "geschoss": "og",
       "form": [
         [
-          3.8,
-          8.4
+          0,
+          0.05
         ],
         [
-          6.4,
-          8.4
+          3.0,
+          0.05
         ],
         [
-          6.4,
-          9.6
+          3.0,
+          2.75
         ],
         [
-          3.8,
-          9.6
+          0,
+          2.75
         ]
       ]
     },
     {
       "name": {
-        "de": "Gästezimmer",
-        "en": "Guest room"
+        "de": "Hauswirtschaft",
+        "en": "Utility room"
       },
-      "geschoss": "dg",
+      "geschoss": "og",
       "form": [
         [
-          6.4,
-          6
+          3.0,
+          0.05
         ],
         [
-          13,
-          6
+          7.52,
+          0.05
         ],
         [
-          13,
-          9.6
+          7.52,
+          2.75
         ],
         [
-          6.4,
-          9.6
+          3.0,
+          2.75
         ]
       ]
     }
