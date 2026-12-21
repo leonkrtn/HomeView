@@ -215,35 +215,6 @@ angebunden ist, steht die Meldung nur im Server-Log.
 7. `npm run build`: Der Rundgang ist in beiden Sprachen dabei, die HomeView-Startseite zeigt
    das Objekt mit dem Standbild des größten Raums.
 
-### Rundgang aus einem 3D-Modell
-
-Statt eines Videos kann der Rundgang ein Flug durch ein 3D-Modell der Wohnung sein
-(Beispiel `dachgeschoss-3d`). Das Modell kommt als `.glb` (glTF 2.0, Maße in Metern, Y nach
-oben, Licht in die Texturen gebacken), jeder Raum als eigenes Objekt mit der `id` aus der
-`objekt.json`, Dach und Decke als eigenes Objekt `dach`.
-
-1. Modell nach `public/objekte/<id>/modell.glb` legen.
-2. Kamerapfad als `tools/modellflug/<id>.json` anlegen (Vorlage: `dachgeschoss-3d.json`). Jeder
-   Punkt hat eine Zeit `t`, die Kameraposition `p`, das Blickziel `z` und optional `halt`
-   (Sekunden Stillstand) und `raum`. Punkte ohne Halt werden durchfahren. `hoch` am letzten
-   Punkt setzt die Schlussansicht fürs Hochformat. Nach dem letzten Raum blendet das Dach aus
-   und die Kamera steigt in die Draufsicht. `ausblenden` entfernt Teile wie ein geschlossenes
-   Türblatt, durch das die Kamera fliegt.
-3. Rendern (Chromium mit Software-Grafik, rund 15 Minuten für 45 Sekunden):
-   ```
-   node tools/modellflug/render.js tools/modellflug/<id>.json /tmp/flug
-   ```
-   Schreibt `quer.mp4` (3840 × 2160) und `hoch.mp4` (1216 × 2160, eigener Blickwinkel).
-4. Weiter wie bei einem Video, mit der fps aus der Pfad-Datei:
-   ```
-   tools/frames.sh /tmp/flug/quer.mp4 public/objekte/<id> 12
-   python3 tools/haltepunkte.py /tmp/flug/quer.mp4 public/objekte/<id>
-   tools/modellflug/hoch.sh /tmp/flug/hoch.mp4 public/objekte/<id>
-   ```
-   `hoch.sh` ersetzt den Mittelausschnitt durch die echten Hochformat-Bilder.
-5. In der `objekt.json` je Raum `von` und `halt` auf die Zeiten des Pfads setzen (`halt` in die
-   Mitte des Stillstands).
-
 Arbeitet der Makler mit onOffice, lassen sich Titel, Adresse, Preise, Eckdaten und Texte von
 dort übernehmen, siehe [onOffice](#onoffice).
 

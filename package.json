@@ -21,7 +21,6 @@
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "three": "^0.188.0",
     "typescript": "^7.1.2"
   }
 }
