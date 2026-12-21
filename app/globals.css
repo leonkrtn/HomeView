@@ -79,37 +79,37 @@ p {
   --akzent: #8c2f1f;
   --radius: 0px;
   --rand: clamp(20px, 4vw, 56px);
-  --f-titel: var(--f-bodoni), Georgia, serif;
-  --f-text: var(--f-franklin), system-ui, sans-serif;
-  --f-zahl: var(--f-franklin), system-ui, sans-serif;
-  --f-label: var(--f-franklin), system-ui, sans-serif;
+  --f-titel: var(--f-schibsted), system-ui, sans-serif;
+  --f-text: var(--f-schibsted), system-ui, sans-serif;
+  --f-zahl: var(--f-schibsted), system-ui, sans-serif;
+  --f-label: var(--f-schibsted), system-ui, sans-serif;
   --label-gross: none;
   --label-sperr: 0;
   font-family: var(--f-text);
   color: var(--tinte);
 }
 
-/* Magazin: nur Serifen-Display und Weißraum, keine Linien */
+/* Magazin: nur großer Titel und Weißraum, keine Linien */
 [data-design="magazin"] {
   --tinte: #141414;
-  --f-titel: var(--f-bodoni), Georgia, serif;
-  --f-text: var(--f-franklin), system-ui, sans-serif;
-  --f-zahl: var(--f-franklin), system-ui, sans-serif;
-  --f-label: var(--f-franklin), system-ui, sans-serif;
+  --f-titel: var(--f-schibsted), system-ui, sans-serif;
+  --f-text: var(--f-schibsted), system-ui, sans-serif;
+  --f-zahl: var(--f-schibsted), system-ui, sans-serif;
+  --f-label: var(--f-schibsted), system-ui, sans-serif;
   --titel-gewicht: 500;
   --titel-sperr: -0.015em;
 }
 
-/* Bauplan: Linien und Monospace-Zahlen, sonst nichts */
+/* Bauplan: Linien und Zahlen in fester Breite, sonst nichts */
 [data-design="bauplan"] {
   --tinte: #0f2236;
   --leise: #4a5b70;
   --linie: rgb(15 34 54 / 0.3);
   --akzent: #d9531e;
-  --f-titel: var(--f-plexcond), "Arial Narrow", sans-serif;
-  --f-text: var(--f-plexcond), "Arial Narrow", sans-serif;
-  --f-zahl: var(--f-plexmono), ui-monospace, monospace;
-  --f-label: var(--f-plexcond), "Arial Narrow", sans-serif;
+  --f-titel: var(--f-chivo), system-ui, sans-serif;
+  --f-text: var(--f-chivo), system-ui, sans-serif;
+  --f-zahl: var(--f-chivo), system-ui, sans-serif;
+  --f-label: var(--f-chivo), system-ui, sans-serif;
   --titel-gewicht: 600;
 }
 
@@ -121,24 +121,24 @@ p {
   --linie: rgb(42 32 25 / 0.16);
   --akzent: #9c4526;
   --radius: 10px;
-  --f-titel: var(--f-alegreya), Georgia, serif;
-  --f-text: var(--f-alegreyasans), system-ui, sans-serif;
-  --f-zahl: var(--f-alegreyasans), system-ui, sans-serif;
-  --f-label: var(--f-alegreyasans), system-ui, sans-serif;
+  --f-titel: var(--f-familjen), system-ui, sans-serif;
+  --f-text: var(--f-familjen), system-ui, sans-serif;
+  --f-zahl: var(--f-familjen), system-ui, sans-serif;
+  --f-label: var(--f-familjen), system-ui, sans-serif;
   --titel-gewicht: 500;
   font-size: 16px;
 }
 
-/* Magazin und Plan: Haarlinien und Monospace-Zahlen, ein riesiger Preis */
+/* Magazin und Plan: Haarlinien und Zahlen in Chivo, ein riesiger Preis */
 [data-design="mix"] {
   --tinte: #111;
   --leise: #5c5c57;
   --linie: rgb(17 17 17 / 0.2);
   --akzent: #2c5a4b;
-  --f-titel: var(--f-spectral), Georgia, serif;
-  --f-text: var(--f-archivo), system-ui, sans-serif;
-  --f-zahl: var(--f-plexmono), ui-monospace, monospace;
-  --f-label: var(--f-archivo), system-ui, sans-serif;
+  --f-titel: var(--f-schibsted), system-ui, sans-serif;
+  --f-text: var(--f-schibsted), system-ui, sans-serif;
+  --f-zahl: var(--f-chivo), system-ui, sans-serif;
+  --f-label: var(--f-schibsted), system-ui, sans-serif;
   --titel-gewicht: 500;
   --titel-sperr: -0.01em;
 }
@@ -844,7 +844,7 @@ p {
 }
 .mx-preis-wert {
   display: block;
-  font-family: var(--f-titel);
+  font-family: var(--f-zahl);
   font-weight: 300;
   font-size: clamp(64px, 16vw, 280px);
   line-height: 0.85;
@@ -1074,7 +1074,7 @@ p {
 }
 [data-design="mix"] .ende-preis .preis-wert,
 [data-design="bauplan"] .ende-preis .preis-wert {
-  font-family: var(--f-titel);
+  font-family: var(--f-zahl);
   font-weight: 300;
 }
 [data-design="bauplan"] .ende-preis .preis-wert {
@@ -1485,9 +1485,8 @@ p {
 
 /* ---------- HomeView: Wortmarke und Startseite ---------- */
 .wortmarke {
-  font-family: var(--f-bricolage), system-ui, sans-serif;
+  font-family: var(--f-schibsted), system-ui, sans-serif;
   font-weight: 650;
-  font-variation-settings: "wdth" 88, "opsz" 48;
   letter-spacing: -0.035em;
   line-height: 1;
   color: #121212;
@@ -1497,7 +1496,7 @@ p {
   --leise: #62625d;
   --linie: rgb(18 18 18 / 0.14);
   --rand: clamp(20px, 4vw, 56px);
-  font-family: var(--f-geist), system-ui, sans-serif;
+  font-family: var(--f-schibsted), system-ui, sans-serif;
   font-size: 16px;
   color: var(--tinte);
 }
@@ -1539,10 +1538,9 @@ p {
   max-width: 21em;
   margin: 56px 0 0;
   padding: 0 var(--rand);
-  font-family: var(--f-bricolage), system-ui, sans-serif;
+  font-family: var(--f-schibsted), system-ui, sans-serif;
   font-size: clamp(28px, 3.4vw, 52px);
   font-weight: 500;
-  font-variation-settings: "wdth" 92, "opsz" 72;
   line-height: 1.08;
   letter-spacing: -0.025em;
 }
@@ -1579,7 +1577,7 @@ p {
 }
 .st-design {
   margin-top: 10px;
-  font-family: var(--f-bricolage), system-ui, sans-serif;
+  font-family: var(--f-schibsted), system-ui, sans-serif;
   font-size: 24px;
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -1746,7 +1744,7 @@ p {
   max-width: 1080px;
   margin: 0 auto;
   padding: 28px 24px 80px;
-  font-family: var(--f-geist), system-ui, sans-serif;
+  font-family: var(--f-schibsted), system-ui, sans-serif;
   font-size: 16px;
   --papier: #f6f6f4;
   --tinte: #151515;
@@ -1754,10 +1752,10 @@ p {
   --linie: rgb(21 21 21 / 0.14);
   --akzent: #151515;
   --radius: 6px;
-  --f-text: var(--f-geist), system-ui, sans-serif;
-  --f-titel: var(--f-geist), system-ui, sans-serif;
-  --f-zahl: var(--f-geist), system-ui, sans-serif;
-  --f-label: var(--f-geist), system-ui, sans-serif;
+  --f-text: var(--f-schibsted), system-ui, sans-serif;
+  --f-titel: var(--f-schibsted), system-ui, sans-serif;
+  --f-zahl: var(--f-schibsted), system-ui, sans-serif;
+  --f-label: var(--f-schibsted), system-ui, sans-serif;
   color: var(--tinte);
 }
 .verwaltung-kopf {
@@ -1830,7 +1828,7 @@ p {
   font-size: 13px;
 }
 .verwaltung code {
-  font-family: var(--f-geistmono), ui-monospace, monospace;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
   font-size: 13px;
   background: rgb(0 0 0 / 0.05);
   padding: 2px 5px;

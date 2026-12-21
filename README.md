@@ -104,23 +104,24 @@ mit mehr Ecken.
 
 ## Designs
 
-Makler wählen ein Design, sie gestalten nicht frei. Alle Schriften sind frei (Google Fonts).
+Makler wählen ein Design, sie gestalten nicht frei. Es gibt nur drei Schriften, alle frei
+(SIL Open Font License, Google Fonts): Schibsted Grotesk, Chivo und Familjen Grotesk.
 
 Die Designs unterscheiden sich im Aufbau der Fakten-Seite, nicht nur in der Schrift. Jedes
 nutzt höchstens zwei Gestaltungsmittel.
 
 | Design | Schriften | Fakten-Seite | Mittel |
 |---|---|---|---|
-| `magazin` | Bodoni Moda, Libre Franklin | großes Standbild läuft rechts aus der Seite, der Titel ragt hinein; Eckdaten als Fließtext, nach großem Abstand ein sehr großer Preis | Serifen-Display, Weißraum |
-| `bauplan` | IBM Plex Sans Condensed, IBM Plex Mono | Grundriss auf der halben Seite, Daten im Schriftfeld unten rechts wie auf einer Planzeichnung | Linien, Monospace-Zahlen |
-| `wohnlich` | Alegreya, Alegreya Sans | kleinere Schrift, Standbilder in verschiedenen Größen leicht versetzt, kein Zwei-Spalten-Raster | weiche Ecken, Versatz |
-| `mix` | Spectral, Archivo, IBM Plex Mono | riesiger Preis, Zahlen auf Haarlinien, Bild läuft links aus der Seite | Haarlinien, Monospace-Zahlen |
+| `magazin` | Schibsted Grotesk | großes Standbild läuft rechts aus der Seite, der Titel ragt hinein; Eckdaten als Fließtext, nach großem Abstand ein sehr großer Preis | großer Titel, Weißraum |
+| `bauplan` | Chivo | Grundriss auf der halben Seite, Daten im Schriftfeld unten rechts wie auf einer Planzeichnung | Linien, Zahlen in fester Breite |
+| `wohnlich` | Familjen Grotesk | kleinere Schrift, Standbilder in verschiedenen Größen leicht versetzt, kein Zwei-Spalten-Raster | weiche Ecken, Versatz |
+| `mix` | Schibsted Grotesk, Zahlen in Chivo | riesiger Preis, Zahlen auf Haarlinien, Bild läuft links aus der Seite | Haarlinien, große Zahlen |
 
 Die Bilder der Fakten-Seite sind Standbilder aus dem Video, gehören also sicher zur selben
 Wohnung. Jedes Objekt lässt sich mit `?design=<name>` in einem anderen Design ansehen.
 
 Die HomeView-Seiten (Startseite, Verwaltung) nutzen die Wortmarke aus `components/Logo.tsx`
-(Bricolage Grotesque) und Geist als Textschrift. Das Startvideo `public/start/rundgaenge.mp4`
+und Schibsted Grotesk für Schriftzug und Text. Das Startvideo `public/start/rundgaenge.mp4`
 ist ein Zusammenschnitt der vier Beispielvideos. Das Favicon liegt als `app/icon.svg`.
 
 ## Terminverwaltung mit Supabase
