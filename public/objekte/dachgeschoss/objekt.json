@@ -1,0 +1,784 @@
+{
+  "id": "dachgeschoss",
+  "demo": true,
+  "akzent": "#2E4636",
+  "titel": {
+    "de": "Maisonette unter dem Dach mit Kaminofen",
+    "en": "Top-floor maisonette with wood stove"
+  },
+  "kurz": {
+    "de": "Offenes Dachgeschoss mit Sichtbalken, Kaminofen, Wannenbad und Ankleide über einer ganzen Etage.",
+    "en": "Open attic floor with exposed beams, wood stove, bathroom with tub and a walk-in closet above a full storey."
+  },
+  "beschreibung": {
+    "de": "Die Wohnung erstreckt sich über das dritte Obergeschoss und das Dachgeschoss eines gepflegten Hauses mit acht Parteien. Unten liegen Eingang, Küche und drei Zimmer. Eine Holztreppe führt nach oben in einen offenen Raum unter dem Dach: Sichtbalken aus Fichte, ein heller Fliesenboden und ein Kaminofen in der Mitte. Am Giebel steht der Essplatz vor einem hohen Fenster, an der Traufseite liegen Wannenbad und Ankleide. Der Rundgang zeigt die obere Etage am Stück, so wie man sie bei einer Besichtigung abgehen würde.",
+    "en": "The apartment spans the third floor and the attic of a well-kept building with eight units. The lower level holds the entrance, kitchen and three rooms. A wooden staircase leads up to an open space under the roof: exposed spruce beams, a light tiled floor and a wood stove in the middle. The dining area sits at the gable in front of a tall window, while the bathroom with tub and the walk-in closet are under the eaves. The tour shows the upper floor in one continuous take, the way you would walk through it at a viewing."
+  },
+  "adresse": {
+    "strasse": "Beispielstraße 23",
+    "plz": "40477",
+    "ort": "Düsseldorf",
+    "stadtteil": "Pempelfort"
+  },
+  "angebot": {
+    "art": "kauf",
+    "kaufpreis": 749000,
+    "hausgeld": 410,
+    "provision": {
+      "de": "3,57 % inkl. MwSt.",
+      "en": "3.57 % incl. VAT"
+    }
+  },
+  "eckdaten": {
+    "wohnflaeche": 148,
+    "zimmer": 5,
+    "baujahr": 1996,
+    "etage": {
+      "de": "3. Obergeschoss und Dachgeschoss",
+      "en": "Third floor and attic"
+    },
+    "bezug": {
+      "de": "ab 1. Juni",
+      "en": "from 1 June"
+    },
+    "heizung": {
+      "de": "Gas-Zentralheizung, Kaminofen",
+      "en": "Gas central heating, wood stove"
+    },
+    "energie": {
+      "klasse": "C",
+      "wert": 94,
+      "art": {
+        "de": "Verbrauchsausweis",
+        "en": "Consumption certificate"
+      }
+    },
+    "stellplatz": {
+      "de": "Tiefgarage, 28.000 €",
+      "en": "Underground parking, €28,000"
+    }
+  },
+  "ausstattung": [
+    {
+      "de": "Kaminofen mit Edelstahlrohr",
+      "en": "Wood stove with steel flue"
+    },
+    {
+      "de": "Sichtbalken aus Fichte",
+      "en": "Exposed spruce beams"
+    },
+    {
+      "de": "Eckbadewanne im Dachbad",
+      "en": "Corner bathtub in the attic bathroom"
+    },
+    {
+      "de": "Ankleide mit Regalwand",
+      "en": "Walk-in closet with shelving wall"
+    },
+    {
+      "de": "Aufzug bis ins 3. Obergeschoss",
+      "en": "Lift to the third floor"
+    }
+  ],
+  "geschosse": [
+    {
+      "id": "og",
+      "name": {
+        "de": "3. Obergeschoss",
+        "en": "Third floor"
+      }
+    },
+    {
+      "id": "dg",
+      "name": {
+        "de": "Dachgeschoss",
+        "en": "Attic"
+      }
+    }
+  ],
+  "raeume": [
+    {
+      "id": "treppe",
+      "name": {
+        "de": "Treppe",
+        "en": "Staircase"
+      },
+      "geschoss": "dg",
+      "von": 0,
+      "halt": 2.5,
+      "form": [
+        [
+          4.6,
+          2.6
+        ],
+        [
+          7.8,
+          2.6
+        ],
+        [
+          7.8,
+          3.8
+        ],
+        [
+          4.6,
+          3.8
+        ]
+      ],
+      "deckenhoehe": 4.6,
+      "satz": {
+        "de": "Eine halbgewendelte Holztreppe verbindet die beiden Etagen.",
+        "en": "A quarter-turn wooden staircase links the two floors."
+      },
+      "text": {
+        "de": "Die Treppe aus Buche beginnt in der Diele des dritten Obergeschosses und endet mitten im offenen Dachraum. Die Stufen haben Trittauflagen, an der Wand sitzen kleine Stufenleuchten, die nachts den Weg zeigen. Oben schützt ein Geländer aus Holz und Edelstahl das Treppenauge.",
+        "en": "The beech staircase starts in the hall of the third floor and ends in the middle of the open attic. The treads have mats and small step lights in the wall show the way at night. At the top, a wood and steel railing surrounds the stairwell."
+      },
+      "merkmale": [
+        {
+          "de": "Buche mit Trittauflagen",
+          "en": "Beech with tread mats"
+        },
+        {
+          "de": "Stufenleuchten",
+          "en": "Step lights"
+        }
+      ],
+      "fotos": [
+        {
+          "datei": "fotos/treppe-1.webp",
+          "alt": {
+            "de": "Holztreppe mit weißem Geländer",
+            "en": "Wooden stairs with white railing"
+          },
+          "quelle": "Pexels 15758635"
+        }
+      ]
+    },
+    {
+      "id": "galerie",
+      "name": {
+        "de": "Galerie",
+        "en": "Landing"
+      },
+      "geschoss": "dg",
+      "von": 12,
+      "halt": 16.5,
+      "form": [
+        [
+          4,
+          0
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          8,
+          2.6
+        ],
+        [
+          4.6,
+          2.6
+        ],
+        [
+          4.6,
+          3.8
+        ],
+        [
+          8,
+          3.8
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          4,
+          6
+        ]
+      ],
+      "deckenhoehe": 3.4,
+      "satz": {
+        "de": "Oben kommt man unter den Sichtbalken an, gegenüber liegt die Tür zum Dachbalkon.",
+        "en": "Upstairs you arrive under the exposed beams, with the door to the roof balcony opposite."
+      },
+      "text": {
+        "de": "Die Galerie verbindet Wohnbereich und Essplatz und läuft einmal um das Treppenauge. Die Balken liegen offen, dazwischen sitzen zwei Dachfenster. Eine Glastür führt auf einen kleinen Balkon nach Süden, daneben ist Platz für eine Truhe oder einen Schreibtisch.",
+        "en": "The landing links the living area and the dining area and wraps around the stairwell. The beams are exposed with two roof windows between them. A glass door leads to a small south-facing balcony, with room beside it for a chest or a desk."
+      },
+      "merkmale": [
+        {
+          "de": "Balkon nach Süden",
+          "en": "South-facing balcony"
+        },
+        {
+          "de": "Zwei Dachfenster",
+          "en": "Two roof windows"
+        }
+      ],
+      "fotos": [
+        {
+          "datei": "fotos/galerie-1.webp",
+          "alt": {
+            "de": "Dachraum mit Schräge und Holztür",
+            "en": "Attic room with sloped ceiling and wooden door"
+          },
+          "quelle": "Pexels 29356271"
+        },
+        {
+          "datei": "fotos/galerie-2.webp",
+          "alt": {
+            "de": "Offener Dachraum mit Holzdecke",
+            "en": "Open attic with wooden ceiling"
+          },
+          "quelle": "Pexels 9876067"
+        }
+      ]
+    },
+    {
+      "id": "wohnen",
+      "name": {
+        "de": "Wohnbereich",
+        "en": "Living area"
+      },
+      "geschoss": "dg",
+      "von": 23,
+      "halt": 29,
+      "form": [
+        [
+          8,
+          0
+        ],
+        [
+          13,
+          0
+        ],
+        [
+          13,
+          6
+        ],
+        [
+          8,
+          6
+        ]
+      ],
+      "deckenhoehe": 3.4,
+      "satz": {
+        "de": "Sofaecke unter der Dachschräge, in der Mitte steht der Kaminofen.",
+        "en": "A corner sofa under the slope, with the wood stove in the middle."
+      },
+      "text": {
+        "de": "Der Wohnbereich liegt an der Traufseite. Die Schräge beginnt auf etwa einem Meter Höhe, darunter passt die Sofaecke genau hinein. Der Kaminofen steht frei auf einer Glasplatte und wärmt die ganze obere Etage. Ein Dachfenster über dem Sofa lässt sich ganz öffnen.",
+        "en": "The living area is on the eaves side. The slope starts at about one metre, and the corner sofa fits right beneath it. The wood stove stands free on a glass plate and heats the whole upper floor. A roof window above the sofa opens fully."
+      },
+      "merkmale": [
+        {
+          "de": "Kaminofen, freistehend",
+          "en": "Freestanding wood stove"
+        },
+        {
+          "de": "Dachfenster über dem Sofa",
+          "en": "Roof window above the sofa"
+        }
+      ],
+      "fotos": [
+        {
+          "datei": "fotos/wohnen-1.webp",
+          "alt": {
+            "de": "Wohnraum unter Holzbalken",
+            "en": "Living room under wooden beams"
+          },
+          "quelle": "Pexels 11899060"
+        },
+        {
+          "datei": "fotos/wohnen-2.webp",
+          "alt": {
+            "de": "Kaminofen vor großem Fenster",
+            "en": "Wood stove by a large window"
+          },
+          "quelle": "Pexels 38089746"
+        }
+      ]
+    },
+    {
+      "id": "ankleide",
+      "name": {
+        "de": "Ankleide",
+        "en": "Walk-in closet"
+      },
+      "geschoss": "dg",
+      "von": 35,
+      "halt": 41,
+      "form": [
+        [
+          3.8,
+          6
+        ],
+        [
+          6.4,
+          6
+        ],
+        [
+          6.4,
+          8.4
+        ],
+        [
+          3.8,
+          8.4
+        ]
+      ],
+      "deckenhoehe": 2.4,
+      "satz": {
+        "de": "Hinter der Tür neben dem Ofen liegt eine Ankleide mit Regalen bis unter die Schräge.",
+        "en": "Behind the door next to the stove is a walk-in closet with shelves up to the slope."
+      },
+      "text": {
+        "de": "Die Ankleide nutzt den Raum unter der Schräge, der sonst oft leer bleibt. Eine Regalwand mit Schuhböden läuft über die ganze Länge, gegenüber ist Platz für Kleiderstangen. Der Raum hat Licht an der Tür und eine Steckdose.",
+        "en": "The walk-in closet uses the space under the slope that often stays empty. A shelving wall with shoe racks runs the full length, with room for clothes rails opposite. There is a light by the door and a socket."
+      },
+      "merkmale": [
+        {
+          "de": "Regalwand mit Schuhböden",
+          "en": "Shelving wall with shoe racks"
+        }
+      ],
+      "fotos": [
+        {
+          "datei": "fotos/ankleide-1.webp",
+          "alt": {
+            "de": "Ankleide mit Schuhregal",
+            "en": "Walk-in closet with shoe rack"
+          },
+          "quelle": "Pexels 17386986"
+        },
+        {
+          "datei": "fotos/ankleide-2.webp",
+          "alt": {
+            "de": "Leere Ankleide mit Regalen",
+            "en": "Empty walk-in closet with shelves"
+          },
+          "quelle": "Pexels 39383574"
+        }
+      ]
+    },
+    {
+      "id": "bad",
+      "name": {
+        "de": "Bad",
+        "en": "Bathroom"
+      },
+      "geschoss": "dg",
+      "von": 61,
+      "halt": 67,
+      "form": [
+        [
+          0,
+          6
+        ],
+        [
+          3.8,
+          6
+        ],
+        [
+          3.8,
+          9.6
+        ],
+        [
+          0,
+          9.6
+        ]
+      ],
+      "deckenhoehe": 2.8,
+      "satz": {
+        "de": "Eckwanne unter der Schräge, Fenster mit Plissee und ein Handtuchheizkörper.",
+        "en": "A corner tub under the slope, a window with a pleated blind and a heated towel rail."
+      },
+      "text": {
+        "de": "Das Bad ist ganz weiß gefliest, eine Bordüre läuft auf halber Höhe um den Raum. Die Eckwanne steht auf einem Podest unter der Schräge, das Hänge-WC und der Handtuchheizkörper liegen an der geraden Wand. Neben dem Fenster ist ein Anschluss für die Waschmaschine.",
+        "en": "The bathroom is tiled in white, with a border running around the room at mid height. The corner tub sits on a platform under the slope, while the wall-hung toilet and the heated towel rail are on the straight wall. Next to the window there is a connection for a washing machine."
+      },
+      "merkmale": [
+        {
+          "de": "Eckbadewanne",
+          "en": "Corner bathtub"
+        },
+        {
+          "de": "Fenster mit Plissee",
+          "en": "Window with pleated blind"
+        },
+        {
+          "de": "Waschmaschinenanschluss",
+          "en": "Washing machine connection"
+        }
+      ],
+      "fotos": [
+        {
+          "datei": "fotos/bad-1.webp",
+          "alt": {
+            "de": "Bad unter der Schräge mit Eckwanne",
+            "en": "Attic bathroom with corner tub"
+          },
+          "quelle": "Pexels 6957078"
+        },
+        {
+          "datei": "fotos/bad-2.webp",
+          "alt": {
+            "de": "Wanne unter einem Dachfenster",
+            "en": "Tub under a roof window"
+          },
+          "quelle": "Pexels 6956625"
+        }
+      ]
+    },
+    {
+      "id": "essen",
+      "name": {
+        "de": "Essplatz",
+        "en": "Dining area"
+      },
+      "geschoss": "dg",
+      "von": 77,
+      "halt": 82.5,
+      "form": [
+        [
+          0,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          0,
+          6
+        ]
+      ],
+      "deckenhoehe": 3.4,
+      "satz": {
+        "de": "Am Giebel steht der Esstisch vor einem hohen Fenster.",
+        "en": "At the gable, the dining table stands in front of a tall window."
+      },
+      "text": {
+        "de": "Der Essplatz liegt am Giebel, hier ist der Dachraum am höchsten. Das Fenster reicht fast bis unter den First und geht nach Westen, abends fällt das Licht flach in den Raum. Neben dem Tisch ist Platz für eine Kommode oder ein Buffet.",
+        "en": "The dining area is at the gable, where the attic is highest. The window reaches almost to the ridge and faces west, so in the evening the light falls low across the room. Next to the table there is space for a chest of drawers or a sideboard."
+      },
+      "merkmale": [
+        {
+          "de": "Giebelfenster nach Westen",
+          "en": "West-facing gable window"
+        },
+        {
+          "de": "Platz für acht Personen",
+          "en": "Seats eight"
+        }
+      ],
+      "fotos": [
+        {
+          "datei": "fotos/essen-1.webp",
+          "alt": {
+            "de": "Holztisch mit Stühlen",
+            "en": "Wooden table with chairs"
+          },
+          "quelle": "Pexels 33753408"
+        },
+        {
+          "datei": "fotos/essen-2.webp",
+          "alt": {
+            "de": "Essplatz mit altem Schrank",
+            "en": "Dining area with an old cabinet"
+          },
+          "quelle": "Pexels 34995610"
+        }
+      ]
+    }
+  ],
+  "nebenraeume": [
+    {
+      "name": {
+        "de": "Küche",
+        "en": "Kitchen"
+      },
+      "geschoss": "og",
+      "form": [
+        [
+          0,
+          0
+        ],
+        [
+          4.5,
+          0
+        ],
+        [
+          4.5,
+          4.2
+        ],
+        [
+          0,
+          4.2
+        ]
+      ]
+    },
+    {
+      "name": {
+        "de": "Schlafen",
+        "en": "Bedroom"
+      },
+      "geschoss": "og",
+      "form": [
+        [
+          0,
+          4.2
+        ],
+        [
+          4.5,
+          4.2
+        ],
+        [
+          4.5,
+          9.6
+        ],
+        [
+          0,
+          9.6
+        ]
+      ]
+    },
+    {
+      "name": {
+        "de": "Diele",
+        "en": "Hall"
+      },
+      "geschoss": "og",
+      "form": [
+        [
+          4.5,
+          0
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          4.5,
+          5
+        ]
+      ]
+    },
+    {
+      "name": {
+        "de": "Duschbad",
+        "en": "Shower room"
+      },
+      "geschoss": "og",
+      "form": [
+        [
+          4.5,
+          5
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          8,
+          7.5
+        ],
+        [
+          4.5,
+          7.5
+        ]
+      ]
+    },
+    {
+      "name": {
+        "de": "Abstellraum",
+        "en": "Storage"
+      },
+      "geschoss": "og",
+      "form": [
+        [
+          4.5,
+          7.5
+        ],
+        [
+          8,
+          7.5
+        ],
+        [
+          8,
+          9.6
+        ],
+        [
+          4.5,
+          9.6
+        ]
+      ]
+    },
+    {
+      "name": {
+        "de": "Kind",
+        "en": "Child"
+      },
+      "geschoss": "og",
+      "form": [
+        [
+          8,
+          0
+        ],
+        [
+          13,
+          0
+        ],
+        [
+          13,
+          5
+        ],
+        [
+          8,
+          5
+        ]
+      ]
+    },
+    {
+      "name": {
+        "de": "Arbeiten",
+        "en": "Study"
+      },
+      "geschoss": "og",
+      "form": [
+        [
+          8,
+          5
+        ],
+        [
+          13,
+          5
+        ],
+        [
+          13,
+          9.6
+        ],
+        [
+          8,
+          9.6
+        ]
+      ]
+    },
+    {
+      "name": {
+        "de": "Abstellraum",
+        "en": "Storage"
+      },
+      "geschoss": "dg",
+      "form": [
+        [
+          3.8,
+          8.4
+        ],
+        [
+          6.4,
+          8.4
+        ],
+        [
+          6.4,
+          9.6
+        ],
+        [
+          3.8,
+          9.6
+        ]
+      ]
+    },
+    {
+      "name": {
+        "de": "Gästezimmer",
+        "en": "Guest room"
+      },
+      "geschoss": "dg",
+      "form": [
+        [
+          6.4,
+          6
+        ],
+        [
+          13,
+          6
+        ],
+        [
+          13,
+          9.6
+        ],
+        [
+          6.4,
+          9.6
+        ]
+      ]
+    }
+  ],
+  "lage": {
+    "lat": 51.2365,
+    "lng": 6.7865,
+    "radius": 400,
+    "text": {
+      "de": "Ruhige Seitenstraße zwischen Nordpark und Innenstadt, Bäcker und Wochenmarkt liegen um die Ecke.",
+      "en": "A quiet side street between the Nordpark and the city centre, with a bakery and the weekly market around the corner."
+    },
+    "wege": [
+      {
+        "ziel": {
+          "de": "Hofgarten",
+          "en": "Hofgarten park"
+        },
+        "minuten": 7,
+        "art": "fuss"
+      },
+      {
+        "ziel": {
+          "de": "U-Bahn",
+          "en": "Underground"
+        },
+        "minuten": 3,
+        "art": "fuss"
+      },
+      {
+        "ziel": {
+          "de": "Grundschule",
+          "en": "Primary school"
+        },
+        "minuten": 6,
+        "art": "fuss"
+      },
+      {
+        "ziel": {
+          "de": "Hauptbahnhof",
+          "en": "Central station"
+        },
+        "minuten": 12,
+        "art": "rad"
+      }
+    ]
+  },
+  "makler": {
+    "id": "lea-probe",
+    "name": "Lea Probe",
+    "firma": "Eichenhaus Immobilien",
+    "telefon": "+49 211 5550 4477",
+    "email": "lea@example.com",
+    "logo": "/makler/eichenhaus-immobilien.svg"
+  },
+  "termine": {
+    "dauer": 45
+  },
+  "quellen": {
+    "de": "Video: eigene Aufnahme in einem Zug, ohne Schnitt. Fotos: Pexels, Nummern am Bild. Freie Pexels-Lizenz.",
+    "en": "Video: own recording in one continuous take, uncut. Photos: Pexels, numbers on each image. Free Pexels licence."
+  }
+}

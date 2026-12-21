@@ -190,7 +190,10 @@ angebunden ist, steht die Meldung nur im Server-Log.
 
 ## Neues Objekt
 
-1. Video in 4K drehen, ruhig gehen und in jedem Raum 2–3 Sekunden stehen bleiben.
+1. Video in 4K drehen, in einem Zug ohne Schnitt: einmal durch die ganze Wohnung gehen, wie bei einer
+   Besichtigung, und in jedem Raum 2–3 Sekunden stehen bleiben. Das ganze Video wird zum Rundgang,
+   die Räume sind Haltepunkte darin. Bei langen Videos senkt `frames.sh` die Bildrate (höchstens
+   600 Bilder), die Tour blendet dann weich über.
 2. Ordner `public/objekte/<id>/` anlegen und eine vorhandene `objekt.json` als Vorlage kopieren.
    Die `id` wird zur Adresse.
 3. Einzelbilder erzeugen:
