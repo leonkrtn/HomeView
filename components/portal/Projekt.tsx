@@ -40,6 +40,27 @@ function Abschnitt({ id, titel, text, children }: { id: string; titel: string; t
   );
 }
 
+// ---------- Abschnitte ----------
+
+const ABSCHNITTE = [
+  { id: "objekt", text: "Objekt" },
+  { id: "angebot", text: "Preis und Daten" },
+  { id: "video", text: "Video" },
+  { id: "raeume", text: "Stockwerke und Räume" },
+  { id: "makler", text: "Ansprechpartner" },
+  { id: "unterlagen", text: "Unterlagen" },
+  { id: "einreichen", text: "Einreichen" },
+];
+
+/** Zu welchem Abschnitt gehört ein Eintrag aus fehlendes()? */
+function abschnittVon(f: string) {
+  if (/^Titel|^Postleitzahl/.test(f)) return "objekt";
+  if (/Kaufpreis|Kaltmiete|Wohnfläche|Zimmerzahl/.test(f)) return "angebot";
+  if (/^Video|^Uploads/.test(f)) return "video";
+  if (/^Ansprechpartner/.test(f)) return "makler";
+  return "raeume";
+}
+
 // ---------- Formular ----------
 
 export default function Projekt({ einreichung: e0 }: Props) {
@@ -207,11 +228,25 @@ export default function Projekt({ einreichung: e0 }: Props) {
     if (!confirm("Diesen Entwurf mit allen hochgeladenen Dateien löschen?")) return;
     try {
       await sende(`/api/konto/einreichungen/${id}`, "DELETE");
-      window.location.href = "/de/konto";
+      window.location.href = "/de/konto/projekte";
     } catch (e) {
       setMeldung({ ok: false, text: (e as Error).message });
     }
   };
+
+  // ---------- Abschnitt, der gerade zu sehen ist ----------
+  const [sichtbar, setSichtbar] = useState<string>(ABSCHNITTE[0].id);
+  useEffect(() => {
+    const beob = new IntersectionObserver((eintraege) => {
+      const oben = eintraege.filter((x) => x.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+      if (oben) setSichtbar(oben.target.id);
+    }, { rootMargin: "-15% 0px -70% 0px" });
+    for (const a of ABSCHNITTE) {
+      const el = document.getElementById(a.id);
+      if (el) beob.observe(el);
+    }
+    return () => beob.disconnect();
+  }, []);
 
   // ---------- Teile ----------
   const d = daten;
@@ -280,18 +315,25 @@ export default function Projekt({ einreichung: e0 }: Props) {
 
   return (
     <div className="p-projekt">
-      <div className="p-projekt-kopf">
+      <header className="app-kopf">
         <div>
-          <p className="p-leise"><a href="/de/konto">Zur Übersicht</a></p>
+          <p className="app-zurueck"><a href="/de/konto/projekte">Projekte</a></p>
           <h1>{d.titel || "Neues Projekt"}</h1>
-          <p className="p-leise">Stand: <strong className="p-stand" data-stand={stand}>{STAND_TEXT[stand]}</strong></p>
+          <div className="app-unter">
+            <span className="p-stand" data-stand={stand}>{STAND_TEXT[stand]}</span>
+            {!gesperrt && (
+              <span className={`p-speicher ${speicher.art}`} role="status" aria-live="polite">
+                {aktiv > 0 ? `${aktiv} Datei${aktiv > 1 ? "en" : ""} in der Warteschlange · ` : ""}{speicher.text}
+              </span>
+            )}
+          </div>
         </div>
         {!gesperrt && (
-          <p className={`p-speicher ${speicher.art}`} role="status" aria-live="polite">
-            {aktiv > 0 ? `${aktiv} Datei${aktiv > 1 ? "en" : ""} in der Warteschlange · ` : ""}{speicher.text}
-          </p>
+          <div className="app-aktionen">
+            <a className="p-knopf klein" href="#einreichen">{fehlt.length ? `Noch ${fehlt.length} offen` : stand === "eingereicht" ? "Eingereicht" : "Zum Einreichen"}</a>
+          </div>
         )}
-      </div>
+      </header>
 
       {gesperrt && (
         <p className="p-hinweis">
@@ -299,15 +341,19 @@ export default function Projekt({ einreichung: e0 }: Props) {
         </p>
       )}
 
-      <nav className="p-sprung" aria-label="Abschnitte">
-        <a href="#objekt">Objekt</a>
-        <a href="#angebot">Preis und Daten</a>
-        <a href="#video">Video</a>
-        <a href="#raeume">Stockwerke und Räume</a>
-        <a href="#makler">Ansprechpartner</a>
-        <a href="#unterlagen">Unterlagen</a>
-        <a href="#einreichen">Einreichen</a>
+      <div className="p-formular-raster">
+      <nav className="p-abschnitte" aria-label="Abschnitte">
+        {ABSCHNITTE.map((a) => {
+          const n = gesperrt ? 0 : fehlt.filter((f) => abschnittVon(f) === a.id).length;
+          return (
+            <a key={a.id} href={`#${a.id}`} aria-current={sichtbar === a.id ? "location" : undefined}>
+              <span>{a.text}</span>
+              {n > 0 && <span className="p-fehlt-zahl">{n} offen</span>}
+            </a>
+          );
+        })}
       </nav>
+      <div className="p-formular-inhalt">
 
       <fieldset className="p-ohne-rahmen" disabled={gesperrt}>
         <Abschnitt id="objekt" titel="Objekt" text="Diese Texte stehen auf der Startseite des Rundgangs.">
@@ -546,6 +592,8 @@ export default function Projekt({ einreichung: e0 }: Props) {
           </>
         )}
       </section>
+      </div>
+      </div>
     </div>
   );
 }

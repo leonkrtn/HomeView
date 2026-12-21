@@ -5,10 +5,8 @@
 //   anfragen/<id>.json
 //   konten/<id>.json
 //   einreichungen/<id>/einreichung.json
-//   einreichungen/<id>/dateien/<datei>.bin    Inhalt (wird in Stücken angehängt)
-//   einreichungen/<id>/dateien/<datei>.json   { empfangen, crc } für das ZIP
+//   einreichungen/<id>/dateien/<datei>.bin    Inhalt (wächst in Stücken; Größe und CRC führt der Speicher)
 import { randomBytes } from "node:crypto";
-import { crc32 } from "node:zlib";
 import { speicher } from "@/lib/speicher";
 import type { Anfrage, Konto, KontoOhneHash, Einreichung, Datei, DateiStand } from "./typen";
 
@@ -17,7 +15,7 @@ const ID = { a: /^a-[0-9a-f]{12}$/, k: /^k-[0-9a-f]{12}$/, e: /^e-[0-9a-f]{12}$/
 export const gueltigeId = (art: keyof typeof ID, id: string | undefined | null): id is string => !!id && ID[art].test(id);
 const jetzt = () => new Date().toISOString();
 
-// Mehrere Anfragen auf dasselbe Dokument nacheinander abarbeiten (sonst gehen Änderungen verloren).
+// Nur für das Anlegen von Konten (eine E-Mail, ein Konto); macht nur der Admin.
 const sperren = new Map<string, Promise<unknown>>();
 async function mitSperre<T>(schluessel: string, fn: () => Promise<T>): Promise<T> {
   const davor = sperren.get(schluessel) ?? Promise.resolve();
@@ -49,14 +47,18 @@ export async function legeAnfrageAn(a: Omit<Anfrage, "id" | "erstellt" | "stand"
 }
 export const anfragen = async () => (await alle<Anfrage>("anfragen")).sort(neuesteZuerst);
 export const anfrage = (id: string) => (gueltigeId("a", id) ? speicher().liesJson<Anfrage>(`anfragen/${id}.json`) : Promise.resolve(null));
-export function aendereAnfrage(id: string, fn: (a: Anfrage) => Anfrage | void) {
-  return mitSperre(`anfragen/${id}`, async () => {
-    const a = await anfrage(id);
-    if (!a) return null;
-    const neu = fn(a) ?? a;
-    await speicher().schreibeJson(`anfragen/${id}.json`, neu);
+/** Dokument ändern; gleichzeitige Änderungen gehen nicht verloren (Speicher.aendereJson). */
+function aendere<T>(schluessel: string, fn: (x: T) => T | void, vorher?: (x: T) => void) {
+  return speicher().aendereJson<T>(schluessel, (alt) => {
+    if (!alt) return null;
+    const neu = fn(alt) ?? alt;
+    vorher?.(neu);
     return neu;
   });
+}
+
+export function aendereAnfrage(id: string, fn: (a: Anfrage) => Anfrage | void) {
+  return gueltigeId("a", id) ? aendere<Anfrage>(`anfragen/${id}.json`, fn) : Promise.resolve(null);
 }
 export const loescheAnfrage = (id: string) => (gueltigeId("a", id) ? speicher().loesche(`anfragen/${id}.json`) : Promise.resolve());
 
@@ -78,13 +80,7 @@ export async function legeKontoAn(k: { email: string; name: string; firma: strin
   });
 }
 export function aendereKonto(id: string, fn: (k: Konto) => Konto | void) {
-  return mitSperre(`konten/${id}`, async () => {
-    const k = await konto(id);
-    if (!k) return null;
-    const neu = fn(k) ?? k;
-    await speicher().schreibeJson(`konten/${id}.json`, neu);
-    return neu;
-  });
+  return gueltigeId("k", id) ? aendere<Konto>(`konten/${id}.json`, fn) : Promise.resolve(null);
 }
 export const loescheKonto = (id: string) => (gueltigeId("k", id) ? speicher().loesche(`konten/${id}.json`) : Promise.resolve());
 
@@ -101,83 +97,54 @@ export async function legeEinreichungAn(e: Pick<Einreichung, "kontoId" | "anfrag
   return neu;
 }
 export function aendereEinreichung(id: string, fn: (e: Einreichung) => Einreichung | void) {
-  return mitSperre(`einreichungen/${id}`, async () => {
-    const e = await einreichung(id);
-    if (!e) return null;
-    const neu = fn(e) ?? e;
-    neu.geaendert = jetzt();
-    await speicher().schreibeJson(pfadE(id), neu);
-    return neu;
-  });
+  return gueltigeId("e", id) ? aendere<Einreichung>(pfadE(id), fn, (x) => { x.geaendert = jetzt(); }) : Promise.resolve(null);
 }
 export const loescheEinreichung = (id: string) => (gueltigeId("e", id) ? speicher().loesche(`einreichungen/${id}`) : Promise.resolve());
 
 // ---------- Dateien einer Einreichung ----------
 
-const pfadD = (e: string, d: string) => `einreichungen/${e}/dateien/${d}`;
-interface Fortschritt { empfangen: number; crc: number }
+const pfadD = (e: string, d: string) => `einreichungen/${e}/dateien/${d}.bin`;
 
 export async function meldeDateiAn(eId: string, d: Omit<Datei, "id" | "erstellt">) {
   const datei: Datei = { ...d, id: neueId("d"), erstellt: jetzt() };
-  const sp = speicher();
-  // Stand zuerst anlegen, dann eintragen: so ist eine eingetragene Datei nie ohne Stand
-  await sp.schreibeJson(`${pfadD(eId, datei.id)}.json`, { empfangen: 0, crc: 0 } satisfies Fortschritt);
   let ersetzt: Datei[] = [];
   const e = await aendereEinreichung(eId, (x) => {
     // Video, Logo und Porträt gibt es nur einmal: ein neues ersetzt das alte
-    if (d.art === "video" || d.art === "logo" || d.art === "portrait") {
-      ersetzt = x.dateien.filter((y) => y.art === d.art);
-      x.dateien = x.dateien.filter((y) => y.art !== d.art);
-    }
+    ersetzt = d.art === "video" || d.art === "logo" || d.art === "portrait" ? x.dateien.filter((y) => y.art === d.art) : [];
+    x.dateien = x.dateien.filter((y) => !ersetzt.includes(y));
     x.dateien.push(datei);
   });
-  if (!e) {
-    await sp.loesche(`${pfadD(eId, datei.id)}.json`);
-    return null;
-  }
+  if (!e) return null;
   // Nur genau die ersetzten Dateien wegräumen, nie den ganzen Ordner abgleichen (parallele Uploads)
-  for (const y of ersetzt) {
-    await sp.loesche(`${pfadD(eId, y.id)}.bin`);
-    await sp.loesche(`${pfadD(eId, y.id)}.json`);
-  }
+  for (const y of ersetzt) await speicher().loesche(pfadD(eId, y.id));
   return datei;
 }
 
+/** Wie viel von einer Datei da ist, und der CRC32 bis dahin. */
 export async function fortschritt(eId: string, dId: string) {
-  return speicher().liesJson<Fortschritt>(`${pfadD(eId, dId)}.json`);
+  const st = await speicher().stand(pfadD(eId, dId));
+  return { empfangen: st?.groesse ?? 0, crc: st?.crc ?? 0 };
 }
 
 /**
  * Ein Stück einer Datei anhängen. `versatz` muss genau der bisher empfangenen Menge entsprechen;
  * so lässt sich ein abgebrochener Upload fortsetzen, und nichts wird doppelt angehängt.
  */
-export function haengeStueckAn(eId: string, d: Datei, versatz: number, stueck: Uint8Array) {
-  return mitSperre(pfadD(eId, d.id), async () => {
-    const sp = speicher();
-    const f = (await fortschritt(eId, d.id)) ?? { empfangen: 0, crc: 0 };
-    if (versatz !== f.empfangen) return { ok: false as const, empfangen: f.empfangen };
-    if (f.empfangen + stueck.byteLength > d.groesse) return { ok: false as const, empfangen: f.empfangen, zuGross: true };
-    const groesse = await sp.haengeAn(`${pfadD(eId, d.id)}.bin`, stueck);
-    const neu: Fortschritt = { empfangen: groesse, crc: crc32(stueck, f.crc) };
-    await sp.schreibeJson(`${pfadD(eId, d.id)}.json`, neu);
-    return { ok: true as const, empfangen: neu.empfangen };
-  });
+export async function haengeStueckAn(eId: string, d: Datei, versatz: number, stueck: Uint8Array) {
+  const f = await fortschritt(eId, d.id);
+  if (versatz !== f.empfangen) return { ok: false as const, empfangen: f.empfangen };
+  if (f.empfangen + stueck.byteLength > d.groesse) return { ok: false as const, empfangen: f.empfangen, zuGross: true };
+  const r = await speicher().haengeAn(pfadD(eId, d.id), stueck, versatz);
+  return r.ok ? { ok: true as const, empfangen: r.groesse } : { ok: false as const, empfangen: r.groesse };
 }
 
 export async function entferneDatei(eId: string, dId: string) {
   await aendereEinreichung(eId, (x) => { x.dateien = x.dateien.filter((y) => y.id !== dId); });
-  const sp = speicher();
-  await sp.loesche(`${pfadD(eId, dId)}.bin`);
-  await sp.loesche(`${pfadD(eId, dId)}.json`);
+  await speicher().loesche(pfadD(eId, dId));
 }
 
 export async function dateienMitStand(e: Einreichung): Promise<(DateiStand & { crc: number })[]> {
-  return Promise.all(
-    e.dateien.map(async (d) => {
-      const f = await fortschritt(e.id, d.id);
-      return { ...d, empfangen: f?.empfangen ?? 0, crc: f?.crc ?? 0 };
-    }),
-  );
+  return Promise.all(e.dateien.map(async (d) => ({ ...d, ...(await fortschritt(e.id, d.id)) })));
 }
 
-export const dateiInhalt = (eId: string, dId: string) => speicher().lies(`${pfadD(eId, dId)}.bin`);
+export const dateiInhalt = (eId: string, dId: string) => speicher().lies(pfadD(eId, dId));

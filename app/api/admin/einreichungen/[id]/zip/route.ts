@@ -4,6 +4,8 @@ import { einreichungsZip } from "@/lib/portal/zipbau";
 import { speicherNichtBereit } from "@/lib/speicher";
 
 export const dynamic = "force-dynamic";
+// Große Videos brauchen beim Herunterladen eine Weile; auf Vercel sonst nach 60 s abgebrochen
+export const maxDuration = 300;
 
 /** ZIP mit objekt.json, Anleitung, Video, Fotos und Unterlagen; wird beim Herunterladen gebaut. */
 export async function GET(_req: Request, ctx: RouteContext<"/api/admin/einreichungen/[id]/zip">) {

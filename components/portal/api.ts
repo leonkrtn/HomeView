@@ -14,9 +14,9 @@ export async function sende<T = Record<string, unknown>>(url: string, methode: s
 }
 
 export const datum = (iso?: string) =>
-  iso ? new Date(iso).toLocaleDateString("de-DE", { day: "numeric", month: "short", year: "numeric" }) : "";
+  iso ? new Date(iso).toLocaleDateString("de-DE", { day: "numeric", month: "short", year: "numeric", timeZone: "Europe/Berlin" }) : "";
 export const datumZeit = (iso?: string) =>
-  iso ? new Date(iso).toLocaleString("de-DE", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "";
+  iso ? new Date(iso).toLocaleString("de-DE", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Berlin" }) : "";
 
 export function groesse(bytes: number) {
   if (bytes >= 1024 ** 3) return `${(bytes / 1024 ** 3).toLocaleString("de-DE", { maximumFractionDigits: 1 })} GB`;

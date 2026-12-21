@@ -52,7 +52,7 @@ die API-Routen ebenso.
 | `HOMEVIEW_TERMINE=an` | schaltet Terminbuchung (Knopf im Abschluss des Rundgangs), Verwaltung und alle Termin-Schnittstellen ein; braucht Supabase, siehe unten |
 | `NEXT_PUBLIC_KONTAKT_EMAIL` | Kontaktadresse auf der HomeView-Startseite; ohne sie steht dort `kontakt@example.com` |
 | `ADMIN_EMAIL`, `ADMIN_PASSWORT_HASH`, `HOMEVIEW_GEHEIMNIS` | Admin-Login und Sitzungen, siehe [Einreichungen](#einreichungen-konten-und-verwaltung) |
-| `HOMEVIEW_SPEICHER`, `HOMEVIEW_DATEN` | wo Anfragen, Konten, Uploads und Zahlen liegen (Standard: Ordner `.daten/`) |
+| `HOMEVIEW_SPEICHER`, `HOMEVIEW_DATEN`, `HOMEVIEW_BUCKET` | wo Anfragen, Konten, Uploads und Zahlen liegen: Supabase, sobald es eingerichtet ist, sonst Ordner `.daten/`; siehe [Speicher](#speicher) |
 
 ## Ablauf des Rundgangs
 
@@ -92,7 +92,7 @@ So kommen neue Objekte zu HomeView, ohne dass Dateien per Mail hin und her gehen
 
 1. **Anfrage** (`/de/anfrage`, verlinkt auf der Startseite): Kontaktdaten und ein paar Eckdaten
    zum Objekt, noch keine Dateien.
-2. **Annehmen** in der Verwaltung (`/de/admin`): legt ein Makler-Konto an (wenn es für die
+2. **Annehmen** in der Verwaltung (`/de/admin/anfragen`): legt ein Makler-Konto an (wenn es für die
    E-Mail noch keins gibt) und darin ein Projekt mit den Angaben aus der Anfrage. Das
    Startpasswort steht genau einmal auf dem Bildschirm und muss dem Makler weitergegeben werden,
    solange kein Mail-Dienst angebunden ist. Konten lassen sich auch von Hand anlegen; selbst
@@ -106,7 +106,7 @@ So kommen neue Objekte zu HomeView, ohne dass Dateien per Mail hin und her gehen
 4. **Einreichen**: geht erst, wenn das Nötige da ist (Titel, Ort, Preis, Fläche, Zimmer,
    Räume mit Maßen, Video, alle Uploads fertig). Bis der Admin auf „In Arbeit“ stellt, kann
    der Makler noch ändern.
-5. **ZIP** in der Verwaltung: wird beim Herunterladen gebaut und enthält `objekt.json`
+5. **ZIP** in der Verwaltung (`/de/admin/projekte`): wird beim Herunterladen gebaut und enthält `objekt.json`
    (fertig im Format von `lib/objekt.ts`), `ANLEITUNG.md` mit den Schritten zum Fertigmachen
    und den offenen Punkten, Video, Fotos mit festen Namen, Logo, Unterlagen und alle Eingaben
    als `einreichung.json`. Das ZIP an Claude geben und „mach den Rundgang fertig“ sagen reicht.
@@ -115,8 +115,18 @@ So kommen neue Objekte zu HomeView, ohne dass Dateien per Mail hin und her gehen
 6. **Online**: Rundgang veröffentlichen, dann in der Verwaltung den Stand „Online“ mit seiner
    ID setzen. Der Makler sieht im Konto den Link und die Zahlen.
 
-Stände für den Makler: Entwurf, Eingereicht, In Arbeit, Online. Die Verwaltung hat außerdem
-die Kontaktliste aller Anfragen und Konten (auch als CSV) und ordnet Konten Rundgänge zu.
+Stände für den Makler: Entwurf, Eingereicht, In Arbeit, Online.
+
+**Aufbau der Ansichten.** Verwaltung und Konto haben links eine Seitenleiste (am Handy eine
+Leiste oben), jede Seite einen Kopf mit Titel und Hauptaktion, Listen sind Tabellen.
+
+- Verwaltung: Übersicht (Kennzahlen, was zu erledigen ist, die älteste Sache zuerst, Entwürfe der
+  Makler), Anfragen, Projekte, Konten. Ein Klick auf eine Zeile öffnet rechts ein Blatt mit allen
+  Angaben und Aktionen; die Adresse bekommt `?id=…`, Links dorthin öffnen das Blatt direkt.
+  Kontaktliste als CSV unter Anfragen.
+- Konto: Übersicht (Zahlen über alle Rundgänge, offene Projekte mit dem nächsten Schritt),
+  Rundgänge mit Zahlen je Rundgang und Verlauf der letzten 30 Tage, Projekte, Zugang. Im
+  Projektformular führt links eine Leiste durch die Abschnitte und zeigt, wo noch etwas fehlt.
 
 **Zahlen im Konto**: Aufrufe (gesamt und 30 Tage), wie weit geschaut wird (Anteil je Raum und
 bis zum Ende), Klicks auf den Knopf zur Seite des Maklers, Handy oder Rechner. Der Rundgang
@@ -135,13 +145,32 @@ Ein neues Geheimnis meldet alle ab.
 
 ### Speicher
 
-Alles läuft über `lib/speicher/` (Schnittstelle `Speicher`). Eingebaut ist der Treiber `lokal`:
-Dateien unter `.daten/` (oder `HOMEVIEW_DATEN`). Das reicht für die Entwicklung und für einen
-eigenen Server. **Auf Vercel bleibt die Platte nicht erhalten**: Dort zeigen Anfrage, Konto und
-Verwaltung „Speicher nicht eingerichtet“, bis ein zweiter Treiber da ist (z. B. Supabase
-Storage, Vercel Blob oder S3). Dafür eine Datei in `lib/speicher/` anlegen, die die
-Schnittstelle umsetzt, in `speicher()` eintragen und mit `HOMEVIEW_SPEICHER` wählen. Die
-Uploads sind schon auf 4 MB je Anfrage ausgelegt, das passt zu Vercel.
+Alles läuft über `lib/speicher/` (Schnittstelle `Speicher`). Zwei Treiber sind eingebaut:
+
+- `supabase`: Daten in drei Tabellen, Dateien als Stücke in einem privaten Bucket. Für Vercel,
+  wo die Platte nicht erhalten bleibt.
+- `lokal`: Dateien unter `.daten/` (oder `HOMEVIEW_DATEN`). Für die Entwicklung und einen
+  eigenen Server.
+
+Ohne `HOMEVIEW_SPEICHER` gilt: `supabase`, sobald `NEXT_PUBLIC_SUPABASE_URL` und
+`SUPABASE_SECRET_KEY` gesetzt sind, sonst `lokal`.
+
+Supabase einrichten:
+
+1. Migration `supabase/migrations/20261223000000_einreichungen.sql` ausführen, im SQL-Editor des
+   Projekts oder mit `supabase db push`. Sie legt die Tabellen `homeview_dokument`,
+   `homeview_teil` und `homeview_zeile` an, die Funktionen dazu und den privaten Bucket
+   `homeview` (5 MB je Stück). Zugriff hat nur der Secret Key; `anon` und `authenticated`
+   kommen weder an die Tabellen noch an die Funktionen.
+2. In Vercel `NEXT_PUBLIC_SUPABASE_URL` und `SUPABASE_SECRET_KEY` setzen (dieselben wie für die
+   Termine). Anderer Bucket-Name: `HOMEVIEW_BUCKET`.
+
+Uploads gehen in Stücken von 4 MB, das passt zu Vercels Grenze je Anfrage. Der ZIP-Download
+streamt die Dateien aus dem Bucket und darf bis zu 300 Sekunden laufen (`maxDuration`); bei sehr
+großen Videos auf einem Tarif mit kürzerer Grenze das Video lieber direkt aus dem Bucket laden.
+
+Der Passwort-Hash trennt seine Teile mit `:`, nicht mit `$`, weil `.env`-Dateien `$` als
+Variable lesen.
 
 ### Benachrichtigung
 
