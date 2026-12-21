@@ -13,7 +13,7 @@ import Termin from "./Termin";
 import { Liste, Preiskopf, eckdaten, preise } from "./Fakten";
 
 const VH_PRO_SEK = 55;      // Scrollhöhe pro Videosekunde (in vh)
-const HALT_VH = 130;        // Scrollhöhe eines Haltepunkts
+const HALT_VH = 170;        // Scrollhöhe eines Haltepunkts (so lange stehen die Raum-Infos)
 const UEBERGANG_VH = 70;    // Fakten-Seite -> scharfes Bild
 const ENDE_VH = 70;         // letzter Raum -> unscharf
 const FREIGABE = 0.35;      // Anteil geladener Bilder, ab dem man losscrollen darf
@@ -61,6 +61,9 @@ export default function Rundgang({ objekt: o, frames, sprache }: { objekt: Objek
   const [frei, setFrei] = useState(false);
   const [hinweis, setHinweis] = useState(false);
   const [raum, setRaum] = useState(0);
+  const [infoSichtbar, setInfoSichtbar] = useState(false);
+  const festRef = useRef<HTMLDivElement>(null);
+  const miniRef = useRef<HTMLButtonElement>(null);
   const [modus, setModus] = useState<Zustand["modus"]>("intro");
   const [geschoss, setGeschoss] = useState(o.raeume[0]?.geschoss ?? o.geschosse[0].id);
   const [detail, setDetail] = useState<number | null>(null);
@@ -96,6 +99,23 @@ export default function Rundgang({ objekt: o, frames, sprache }: { objekt: Objek
     overlayRef.current = detail !== null || planOffen || faktenOffen || vollbild !== null;
     document.documentElement.classList.toggle("gesperrt", overlayRef.current);
   }, [detail, planOffen, faktenOffen, vollbild]);
+
+  // Raum-Infos enden immer oberhalb von Raumname und Mini-Grundriss, damit sich nichts überdeckt
+  useEffect(() => {
+    const setze = () => {
+      const b = buehne.current; if (!b) return;
+      const tops = [festRef.current, miniRef.current].filter(Boolean).map((el) => el!.getBoundingClientRect().top);
+      if (!tops.length) return;
+      b.style.setProperty("--unten-frei", `${Math.round(window.innerHeight - Math.min(...tops) + 28)}px`);
+    };
+    setze();
+    const ro = new ResizeObserver(setze);
+    if (festRef.current) ro.observe(festRef.current);
+    if (miniRef.current) ro.observe(miniRef.current);
+    window.addEventListener("resize", setze);
+    document.fonts?.ready.then(setze);
+    return () => { ro.disconnect(); window.removeEventListener("resize", setze); };
+  }, [raum, design, s]);
 
   const zeigeHinweis = useCallback(() => {
     setHinweis(true);
@@ -150,7 +170,7 @@ export default function Rundgang({ objekt: o, frames, sprache }: { objekt: Objek
           console.warn("Bild fehlt", i, e);
         }
         const anteil = Math.min(1, geladen / gesamt);
-        setFortschritt(Math.round(anteil * 100));
+        setFortschritt(Math.min(99, Math.round(anteil * 100)));
         if (!freiRef.current && anteil >= FREIGABE) {
           freiRef.current = true;
           setFrei(true);
@@ -171,7 +191,13 @@ export default function Rundgang({ objekt: o, frames, sprache }: { objekt: Objek
       );
       bedarf = true;
       await Promise.all(Array.from({ length: 6 }, arbeiter));
-      if (!abbruch.signal.aborted && anzahl === 0) setFehler(true);
+      if (abbruch.signal.aborted) return;
+      if (anzahl === 0) setFehler(true);
+      else {
+        // fertig: Balken auf 100 % und ausblenden, auch wenn einzelne Bilder gefehlt haben
+        setFortschritt(100);
+        if (!freiRef.current) { freiRef.current = true; setFrei(true); setHinweis(false); }
+      }
     })();
 
     // Haltezeit = Zeit des gewählten Standbilds, damit Bild und Standbild übereinstimmen
@@ -180,7 +206,6 @@ export default function Rundgang({ objekt: o, frames, sprache }: { objekt: Objek
     // --- Abschnitte aus dem DOM vermessen ---
     let abschnitte: Abschnitt[] = [];
     let maxFreiScroll = 0;
-    let haltTexte: HTMLElement[] = [];
     function vermessen() {
       const y = (el?: HTMLElement) => (el ? el.getBoundingClientRect().top + window.scrollY : 0);
       const h = (el?: HTMLElement) => el?.offsetHeight ?? 0;
@@ -199,7 +224,6 @@ export default function Rundgang({ objekt: o, frames, sprache }: { objekt: Objek
       liste.push({ art: "ende", oben: y(b.get("ende")), hoehe: h(b.get("ende")) });
       abschnitte = liste;
       maxFreiScroll = Math.max(0, liste[0].oben + liste[0].hoehe - window.innerHeight);
-      haltTexte = [...document.querySelectorAll<HTMLElement>(".halt-text")];
 
       const dpr = Math.min(window.devicePixelRatio || 1, 3);
       canvas.width = Math.round(window.innerWidth * dpr);
@@ -267,7 +291,7 @@ export default function Rundgang({ objekt: o, frames, sprache }: { objekt: Objek
     let ziel = zustand(window.scrollY);
     let zeit = ziel.zeit;
     let unscharf = ziel.unscharf;
-    let letzterRaum = -1, letzterModus = "", letztesGeschoss = "";
+    let letzterRaum = -1, letzterModus = "", letztesGeschoss = "", letzteSicht = false;
     let raf = 0;
 
     function naechstesBild(i: number) {
@@ -287,6 +311,13 @@ export default function Rundgang({ objekt: o, frames, sprache }: { objekt: Objek
       const zielUnscharf = overlayRef.current ? 1 : ziel.unscharf;
       const ud = zielUnscharf - unscharf;
       unscharf = Math.abs(ud) > 0.004 ? unscharf + ud * 0.25 : zielUnscharf;
+      // Zustand für die Oberfläche immer melden, auch wenn das Bild stillsteht (z. B. im Haltepunkt)
+      if (ziel.raum !== letzterRaum) { letzterRaum = ziel.raum; setRaum(ziel.raum); }
+      // Raum-Infos stehen fast den ganzen Haltepunkt über, kurz vor dem Weitergehen blenden sie aus
+      const sicht = ziel.halt && ziel.haltFort > 0.03 && ziel.haltFort < 0.94;
+      if (sicht !== letzteSicht) { letzteSicht = sicht; setInfoSichtbar(sicht); }
+      if (ziel.modus !== letzterModus) { letzterModus = ziel.modus; setModus(ziel.modus); }
+      if (ziel.geschoss !== letztesGeschoss) { letztesGeschoss = ziel.geschoss; setGeschoss(ziel.geschoss); }
       if (!bewegt && !bedarf && Math.abs(ud) <= 0.004 && zuletzt === zeit) return;
       bedarf = false;
 
@@ -320,9 +351,6 @@ export default function Rundgang({ objekt: o, frames, sprache }: { objekt: Objek
       // Fortschrittslinie
       if (linie.current) linie.current.style.setProperty("--fort", String(Math.min(1, zeit / dauer)));
 
-      if (ziel.raum !== letzterRaum) { letzterRaum = ziel.raum; setRaum(ziel.raum); }
-      if (ziel.modus !== letzterModus) { letzterModus = ziel.modus; setModus(ziel.modus); }
-      if (ziel.geschoss !== letztesGeschoss) { letztesGeschoss = ziel.geschoss; setGeschoss(ziel.geschoss); }
     }
 
     // --- Sperre, solange der Rundgang lädt ---
@@ -335,18 +363,6 @@ export default function Rundgang({ objekt: o, frames, sprache }: { objekt: Objek
         zeigeHinweis();
       }
       ziel = zustand(window.scrollY);
-      blendeTexte();
-    }
-    // Text am Haltepunkt läuft unter der Kopfzeile weich aus, statt sie zu überdecken
-    function blendeTexte() {
-      for (const el of haltTexte) {
-        const r = el.getBoundingClientRect();
-        if (r.bottom < 0 || r.top > window.innerHeight) continue;
-        const x = 84 - r.top;
-        const m = x > -70 ? `linear-gradient(to bottom, transparent ${x}px, #000 ${x + 70}px)` : "none";
-        el.style.maskImage = m;
-        el.style.setProperty("-webkit-mask-image", m);
-      }
     }
     function onWheel(e: WheelEvent) {
       if (overlayRef.current) return;
@@ -371,7 +387,6 @@ export default function Rundgang({ objekt: o, frames, sprache }: { objekt: Objek
     function onResize() {
       vermessen();
       ziel = zustand(window.scrollY);
-      blendeTexte();
     }
 
     vermessen();
@@ -455,7 +470,7 @@ export default function Rundgang({ objekt: o, frames, sprache }: { objekt: Objek
         </header>
 
         {r && (
-          <div className="raum-fest" key={raum} aria-live="polite">
+          <div className="raum-fest" key={raum} ref={festRef} aria-live="polite">
             <p className="raum-nr">
               <span>{String(raum + 1).padStart(2, "0")}</span>
               <span className="raum-nr-von">/ {String(n).padStart(2, "0")}</span>
@@ -469,10 +484,26 @@ export default function Rundgang({ objekt: o, frames, sprache }: { objekt: Objek
           </div>
         )}
 
-        <button type="button" className="mini" onClick={() => { setPlanGeschoss(geschoss); setPlanOffen(true); }} aria-label={w.ganzerGrundriss}>
+        <button type="button" className="mini" ref={miniRef} onClick={() => { setPlanGeschoss(geschoss); setPlanOffen(true); }} aria-label={w.ganzerGrundriss}>
           <Grundriss objekt={o} geschoss={geschoss} sprache={s} aktiv={r?.id} mitPunkt ref={punkt} />
           {o.geschosse.length > 1 && <span className="mini-geschoss">{t(o.geschosse.find((g) => g.id === geschoss)?.name, s)}</span>}
         </button>
+
+        {r && (
+          <aside className="halt-info" key={`info-${raum}`} data-sichtbar={infoSichtbar ? "" : undefined} aria-hidden={!infoSichtbar} aria-label={t(r.name, s)}>
+            <p className="halt-satz">{t(r.satz, s)}</p>
+            <ul className="merkmale">
+              {r.merkmale.map((m, k) => <li key={k}>{t(m, s)}</li>)}
+            </ul>
+            {r.fotos[0] && (
+              <button type="button" className="halt-foto" tabIndex={infoSichtbar ? 0 : -1} onClick={() => setDetail(raum)}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={pfad(o.id, r.fotos[0].datei)} alt={t(r.fotos[0].alt, s)} />
+                <span>{r.fotos.length} {r.fotos.length === 1 ? w.foto : w.fotos} · {w.details}</span>
+              </button>
+            )}
+          </aside>
+        )}
 
         <div className="spur" ref={linie} aria-hidden="true">
           {o.raeume.map((x, i) => (
@@ -490,6 +521,10 @@ export default function Rundgang({ objekt: o, frames, sprache }: { objekt: Objek
       {/* ---------- Fakten-Seite ---------- */}
       <section className="intro" ref={block("intro")}>
         <div className="intro-innen">
+          {o.makler.logo && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img className="makler-logo" src={o.makler.logo} alt={o.makler.firma ?? o.makler.name} />
+          )}
           {o.demo && <p className="demo">{w.demo}</p>}
           <p className="ort">{ort}</p>
           <h1>{t(o.titel, s)}</h1>
@@ -514,21 +549,7 @@ export default function Rundgang({ objekt: o, frames, sprache }: { objekt: Objek
         return (
           <div key={x.id} className="raum-abschnitt">
             <div className="abstand" ref={block(`rein-${i}`)} style={{ height: `${Math.max(0, x.halt - x.von) * VH_PRO_SEK}svh` }} />
-            <section className="halt" ref={block(`halt-${i}`)} style={{ height: `${HALT_VH}svh` }} aria-label={t(x.name, s)}>
-              <div className="halt-text">
-                <p className="halt-satz">{t(x.satz, s)}</p>
-                <ul className="merkmale">
-                  {x.merkmale.map((m, k) => <li key={k}>{t(m, s)}</li>)}
-                </ul>
-                {x.fotos[0] && (
-                  <button type="button" className="halt-foto" onClick={() => setDetail(i)}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={pfad(o.id, x.fotos[0].datei)} alt={t(x.fotos[0].alt, s)} loading="lazy" />
-                    <span>{x.fotos.length} {x.fotos.length === 1 ? w.foto : w.fotos} · {w.details}</span>
-                  </button>
-                )}
-              </div>
-            </section>
+            <div className="halt" ref={block(`halt-${i}`)} style={{ height: `${HALT_VH}svh` }} />
             <div className="abstand" ref={block(`raus-${i}`)} style={{ height: `${Math.max(0, nv - x.halt) * VH_PRO_SEK}svh` }} />
           </div>
         );
@@ -595,8 +616,12 @@ export default function Rundgang({ objekt: o, frames, sprache }: { objekt: Objek
         <div className="ende-block ende-makler">
           <div>
             <h3>{w.makler}</h3>
+            {o.makler.logo && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img className="makler-logo" src={o.makler.logo} alt={o.makler.firma ?? o.makler.name} />
+            )}
             <p className="makler-name">{o.makler.name}</p>
-            {o.makler.firma && <p className="leise">{o.makler.firma}</p>}
+            {o.makler.firma && !o.makler.logo && <p className="leise">{o.makler.firma}</p>}
           </div>
           <div className="makler-wege">
             {o.makler.telefon && <a href={`tel:${o.makler.telefon.replace(/\s/g, "")}`}>{w.anrufen} <span>{o.makler.telefon}</span></a>}

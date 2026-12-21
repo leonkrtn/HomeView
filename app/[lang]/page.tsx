@@ -58,7 +58,13 @@ export default async function Uebersicht({ params }: { params: Promise<{ lang: s
                     </span>
                   ))}
                 </p>
-                <a className="haupt" href={`/${s}/${o.id}`}>{w.rundgangStarten}</a>
+                <div className="ue-fuss-zeile">
+                  <a className="haupt" href={`/${s}/${o.id}`}>{w.rundgangStarten}</a>
+                  {o.makler.logo && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img className="ue-makler" src={o.makler.logo} alt={o.makler.firma ?? o.makler.name} loading="lazy" />
+                  )}
+                </div>
               </div>
             </li>
           );

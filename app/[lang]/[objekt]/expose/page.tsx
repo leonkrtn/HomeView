@@ -40,6 +40,10 @@ export default async function Expose({ params }: P) {
       </nav>
 
       <section className="ex-seite ex-titel">
+        {o.makler.logo && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img className="makler-logo" src={o.makler.logo} alt={o.makler.firma ?? o.makler.name} />
+        )}
         {o.demo && <p className="demo">{w.demo}</p>}
         <p className="ort">{ort}</p>
         <h1>{t(o.titel, s)}</h1>
