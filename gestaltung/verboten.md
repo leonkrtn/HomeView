@@ -60,11 +60,6 @@ oder jedem neuen Block diese Liste einmal durchgehen.
 19. **Keine Illustrationen, keine 3D-Grafiken, keine Fantasie-Screens.** Es werden echte
     Bilder aus echten Rundgängen gezeigt.
 
-    **Ausnahme: das 3D-Modell der Wohnung selbst.** Ein Modell, das aus dem Video genau dieser
-    Wohnung nachgebaut ist, zeigt das Objekt wie ein Grundriss, nur räumlich. Es darf den
-    Rundgang ersetzen (Flug durch das Modell) und ist als Nachbau gekennzeichnet („Maße
-    geschätzt“). Nie als Schmuck, nie ein Modell einer anderen oder erfundenen Wohnung.
-
 ## Bewegung
 
 20. **Nichts schwebt beim Darüberfahren hoch** (`translateY` plus größerer Schatten bei
