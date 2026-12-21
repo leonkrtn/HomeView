@@ -1,6 +1,6 @@
 // Startseite eines Rundgangs auf weißem Grund: Titel, Bild, Preis, Eckdaten, Beschreibung.
 // Ein einziger Aufbau für alle Objekte; der Makler bringt Logo und Akzentfarbe mit.
-import { type Objekt, type FramesMeta, type Sprache, t, haltUrl, flaeche } from "@/lib/objekt";
+import { type Objekt, type Darstellung, type FramesMeta, type Sprache, t, haltUrl, flaeche } from "@/lib/objekt";
 import { woerter } from "@/lib/i18n";
 import { Liste, Preiskopf, eckdaten, preise } from "./Fakten";
 
@@ -12,6 +12,8 @@ interface Props {
   frei: boolean;
   fehler: boolean;
   onStart: () => void;
+  darstellung: Darstellung;
+  onDarstellung: (d: Darstellung) => void;
 }
 
 /** Standbild des größten Raums aus dem Video (gehört sicher zur selben Wohnung). */
@@ -21,7 +23,7 @@ function titelbild(o: Objekt, frames: FramesMeta) {
   return r ? { src: haltUrl(o.id, "quer", r.id), raum: r } : null;
 }
 
-export default function Einstieg({ o, frames, s, fortschritt, frei, fehler, onStart }: Props) {
+export default function Einstieg({ o, frames, s, fortschritt, frei, fehler, onStart, darstellung, onDarstellung }: Props) {
   const w = woerter(s);
   const andere: Sprache = s === "de" ? "en" : "de";
   const bild = titelbild(o, frames);
@@ -46,7 +48,7 @@ export default function Einstieg({ o, frames, s, fortschritt, frei, fehler, onSt
           // eslint-disable-next-line @next/next/no-img-element
           ? <img className="ein-logo" src={o.makler.logo} alt={firma} />
           : <span className="ein-firma">{firma}</span>}
-        <a href={`/${andere}/${o.id}`} lang={andere} hrefLang={andere}>{w.sprache}</a>
+        <a href={`/${andere}/${o.id}${darstellung === "film" ? "?darstellung=film" : ""}`} lang={andere} hrefLang={andere}>{w.sprache}</a>
       </header>
 
       <div className="ein-titel">
@@ -58,6 +60,15 @@ export default function Einstieg({ o, frames, s, fortschritt, frei, fehler, onSt
         <div className="ein-start">
           {start}
           <p className="ein-umfang">{w.umfang(o.raeume.length, fotos)}</p>
+          {/* Wie der Rundgang aussieht: Infokarte oder Film (Inhalt direkt auf dem Video) */}
+          <div className="ein-ansicht" role="radiogroup" aria-label={w.ansicht}>
+            <span>{w.ansicht}</span>
+            {(["karte", "film"] as const).map((d) => (
+              <button key={d} type="button" role="radio" aria-checked={darstellung === d} onClick={() => onDarstellung(d)}>
+                {d === "karte" ? w.ansichtKarte : w.ansichtFilm}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 

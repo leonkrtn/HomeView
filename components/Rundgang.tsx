@@ -109,6 +109,14 @@ export default function Rundgang({ objekt: o, frames, sprache, termine = false }
     if (x === "film" || x === "karte") setDarstellung(x);
   }, []);
   const film = darstellung === "film";
+  /** Auswahl auf der Objektseite: Darstellung wechseln und im Link festhalten (Teilen, Neuladen). */
+  const waehleDarstellung = useCallback((d: Darstellung) => {
+    setDarstellung(d);
+    const url = new URL(window.location.href);
+    if (d === (o.darstellung ?? "karte")) url.searchParams.delete("darstellung");
+    else url.searchParams.set("darstellung", d);
+    window.history.replaceState(null, "", url);
+  }, [o.darstellung]);
   const filmRef = useRef(film);
   filmRef.current = film;
   const [vollbild, setVollbild] = useState<{ raum: number; foto: number } | null>(null);
@@ -176,6 +184,21 @@ export default function Rundgang({ objekt: o, frames, sprache, termine = false }
     let bedarf = true;   // neu zeichnen nötig
     let zuletzt = -1;    // zuletzt gezeichnete Zeit
     let stillDeckung = 0, zuletztStill = -1; // Deckkraft des Haltepunkt-Standbilds
+    // Unschärfe am Ende: Bild über zwei kleine Leinwände verkleinern und wieder groß ziehen
+    const klein1 = document.createElement("canvas"), klein2 = document.createElement("canvas");
+    const k1 = klein1.getContext("2d")!, k2 = klein2.getContext("2d")!;
+    function verwische(W: number, H: number, staerke: number) {
+      const w1 = Math.max(1, Math.round(W / 6)), h1 = Math.max(1, Math.round(H / 6));
+      const w2 = Math.max(1, Math.round(W / 28)), h2 = Math.max(1, Math.round(H / 28));
+      if (klein1.width !== w1 || klein1.height !== h1) { klein1.width = w1; klein1.height = h1; }
+      if (klein2.width !== w2 || klein2.height !== h2) { klein2.width = w2; klein2.height = h2; }
+      for (const c of [k1, k2]) { c.imageSmoothingEnabled = true; c.imageSmoothingQuality = "high"; }
+      k1.drawImage(canvas, 0, 0, W, H, 0, 0, w1, h1);
+      k2.drawImage(klein1, 0, 0, w1, h1, 0, 0, w2, h2);
+      ctx.globalAlpha = staerke;
+      ctx.drawImage(klein2, 0, 0, w2, h2, 0, 0, W, H);
+      ctx.globalAlpha = 1;
+    }
     let bildPos = -1;    // angezeigte Bildposition: folgt dem Scrollen, rastet im Stillstand auf ein ganzes Bild ein
 
     // Ab hier darf man weiter: die Sperr-Listener sind nicht passiv und bremsen auf dem Handy
@@ -336,6 +359,7 @@ export default function Rundgang({ objekt: o, frames, sprache, termine = false }
     let unschaerfe = ziel.unschaerfe, zuletztUnschaerfe = -1;
     let dunkel = ziel.dunkel, zuletztDunkel = -1;
     let zoom = ziel.zoom, zuletztZoom = -1;
+    let zuletztVerwischt = -1;
     let letzterRaum = -1, letzterModus = "";
     let raf = 0;
 
@@ -390,11 +414,12 @@ export default function Rundgang({ objekt: o, frames, sprache, termine = false }
       bildPos = bewegt || bildPos < 0 || Math.abs(bildZiel - bildPos) < 0.01 || Math.abs(bildZiel - bildPos) > 2
         ? bildZiel
         : bildPos + (bildZiel - bildPos) * 0.3;
-      if (!erzwingen && !bewegt && !bedarf && zuletzt === zeit && zuletztStill === stillDeckung && altPos === bildPos && zuletztZoom === zoom) return;
+      if (!erzwingen && !bewegt && !bedarf && zuletzt === zeit && zuletztStill === stillDeckung && altPos === bildPos && zuletztZoom === zoom && zuletztVerwischt === unschaerfe) return;
       bedarf = false;
 
       const W = canvas.width, H = canvas.height;
       const z = 1 + zoom * ZOOM;
+      let gezeichnet = true;
 
       if (still && stillDeckung >= 1) {
         ctx.clearRect(0, 0, W, H);
@@ -417,11 +442,13 @@ export default function Rundgang({ objekt: o, frames, sprache, termine = false }
           ctx.clearRect(0, 0, W, H);
           zeichneCover(ctx, still, W, H, 1, z);
         }
-        // sonst: altes Bild stehen lassen
+        else gezeichnet = false; // altes Bild stehen lassen (und nicht noch einmal verwischen)
       }
+      if (gezeichnet && unschaerfe > 0.005) verwische(W, H, Math.min(1, unschaerfe * 1.4));
       zuletzt = zeit;
       zuletztStill = stillDeckung;
       zuletztZoom = zoom;
+      zuletztVerwischt = unschaerfe;
     }
 
     function zeichne() {
@@ -722,7 +749,7 @@ export default function Rundgang({ objekt: o, frames, sprache, termine = false }
 
       {/* ---------- Startseite des Objekts ---------- */}
       <section className="intro" ref={block("intro")}>
-        <Einstieg o={o} frames={frames} s={s} fortschritt={fortschritt} frei={frei} fehler={fehler} onStart={starte} />
+        <Einstieg o={o} frames={frames} s={s} fortschritt={fortschritt} frei={frei} fehler={fehler} onStart={starte} darstellung={darstellung} onDarstellung={waehleDarstellung} />
       </section>
       <div className="abstand" ref={block("uebergang")} style={{ height: `${UEBERGANG_VH}svh` }} />
 
