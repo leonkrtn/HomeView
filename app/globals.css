@@ -259,11 +259,16 @@ p {
   z-index: 0;
   background: var(--grund);
 }
+/* Leinwand immer so hoch wie der größte Viewport: Blendet die Werkzeugleiste mobiler Browser
+   nach dem Scrollen ein oder aus, wird nur unten etwas mehr oder weniger verdeckt,
+   das Bild selbst wird nicht neu skaliert und springt nicht */
 .bild {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
   width: 100%;
   height: 100%;
+  height: 100lvh;
 }
 .weiss {
   position: absolute;

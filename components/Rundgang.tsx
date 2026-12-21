@@ -124,6 +124,7 @@ export default function Rundgang({ objekt: o, frames, sprache }: { objekt: Objek
     let geladen = 0, anzahl = 0;
     let bedarf = true;   // neu zeichnen nötig
     let zuletzt = -1;    // zuletzt gezeichnete Zeit
+    let stillDeckung = 0, zuletztStill = -1; // Deckkraft des Haltepunkt-Standbilds
 
     // --- Laden: erst die Standbilder der Haltepunkte, dann grob nach fein ---
     async function lade(url: string) {
@@ -214,8 +215,8 @@ export default function Rundgang({ objekt: o, frames, sprache }: { objekt: Objek
       // Leinwand nur neu anlegen, wenn sich die Größe wirklich ändert (das leert sie),
       // und sofort wieder zeichnen, damit nichts aufblitzt
       const dpr = Math.min(window.devicePixelRatio || 1, 3);
-      const bw = buehne.current?.clientWidth || window.innerWidth;
-      const bh = buehne.current?.clientHeight || window.innerHeight;
+      const bw = canvas.clientWidth || buehne.current?.clientWidth || window.innerWidth;
+      const bh = canvas.clientHeight || buehne.current?.clientHeight || window.innerHeight;
       const W = Math.round(bw * dpr), H = Math.round(bh * dpr);
       if (canvas.width !== W || canvas.height !== H) {
         canvas.width = W;
@@ -316,15 +317,19 @@ export default function Rundgang({ objekt: o, frames, sprache }: { objekt: Objek
       if (ziel.modus !== letzterModus) { letzterModus = ziel.modus; setModus(ziel.modus); }
       if (ziel.geschoss !== letztesGeschoss) { letztesGeschoss = ziel.geschoss; setGeschoss(ziel.geschoss); }
       if (weiss.current) weiss.current.style.opacity = String(deckung);
-      if (!erzwingen && !bewegt && !bedarf && zuletzt === zeit) return;
+      const raumDaten = o.raeume[ziel.raum];
+      const still = raumDaten && haltBilder[raumDaten.id];
+      // Standbild nur im Haltepunkt und erst, wenn das Video dort angekommen ist
+      const stillZiel = still && ziel.halt && !bewegt ? 1 : 0;
+      const ds = stillZiel - stillDeckung;
+      stillDeckung = Math.abs(ds) > 0.02 ? stillDeckung + ds * 0.18 : stillZiel;
+      if (!erzwingen && !bewegt && !bedarf && zuletzt === zeit && zuletztStill === stillDeckung) return;
       bedarf = false;
 
       const W = canvas.width, H = canvas.height;
       const fpos = Math.min(frames.count - 1, Math.max(0, zeit * frames.fps));
-      const raumDaten = o.raeume[ziel.raum];
-      const still = raumDaten && haltBilder[raumDaten.id];
 
-      if (ziel.halt && !bewegt && still) {
+      if (still && stillDeckung >= 1) {
         ctx.clearRect(0, 0, W, H);
         zeichneCover(ctx, still, W, H);
       } else {
@@ -333,8 +338,11 @@ export default function Rundgang({ objekt: o, frames, sprache }: { objekt: Objek
         if (ia >= 0) {
           ctx.clearRect(0, 0, W, H);
           zeichneCover(ctx, bilder[ia]!, W, H);
-          // Nur während der Bewegung und nur zwischen echten Nachbarn überblenden
-          if (bewegt && ia === a && bilder[b] && b !== a && mix > 0.02) zeichneCover(ctx, bilder[b]!, W, H, mix);
+          // Zwischen echten Nachbarn überblenden, auch im Stillstand: sonst springt das Bild
+          // beim Aufhören zurück auf das vorige ganze Bild
+          if (ia === a && bilder[b] && b !== a && mix > 0.02) zeichneCover(ctx, bilder[b]!, W, H, mix);
+          // Standbild im Haltepunkt sanft einblenden statt hart umzuschalten
+          if (still && stillDeckung > 0) zeichneCover(ctx, still, W, H, stillDeckung);
         } else if (still) {
           // noch kein Videobild da: Standbild des Raums statt leerer Fläche
           ctx.clearRect(0, 0, W, H);
@@ -343,6 +351,7 @@ export default function Rundgang({ objekt: o, frames, sprache }: { objekt: Objek
         // sonst: altes Bild stehen lassen
       }
       zuletzt = zeit;
+      zuletztStill = stillDeckung;
 
       // Punkt im Grundriss
       if (punkt.current && ziel.punkt) punkt.current.setAttribute("transform", `translate(${ziel.punkt[0]} ${ziel.punkt[1]})`);
