@@ -195,6 +195,7 @@ p {
 
 /* ---------- Rundgang: Bühne ---------- */
 .rundgang {
+  --leiste-h: 58px;
   position: relative;
   background: var(--grund);
   /* nichts darf seitlich überstehen; clip statt hidden, damit die Bühne kleben bleibt */
@@ -203,7 +204,6 @@ p {
 /* dvh folgt der Werkzeugleiste mobiler Browser, so bleibt nie ein leerer Streifen unter dem Bild */
 .buehne {
   --unschaerfe: 0;
-  --leiste-h: 58px;
   position: sticky;
   top: 0;
   height: 100vh;
@@ -238,23 +238,21 @@ p {
   pointer-events: none;
 }
 
-/* Alles auf dem Video nur während der Tour */
+/* Logo und Raumleiste nur während der Tour. Sie liegen fest über allem, auch über den Karten,
+   die durchs Bild scrollen. */
 .marke,
-.karte,
 .raumleiste {
-  transition: opacity 0.35s ease, transform 0.35s ease;
+  z-index: 2;
+  transition: opacity 0.35s ease;
 }
-.rundgang:not([data-modus="tour"]) :is(.marke, .karte, .raumleiste) {
+.rundgang:not([data-modus="tour"]) :is(.marke, .raumleiste) {
   opacity: 0;
   pointer-events: none;
-}
-.rundgang:not([data-modus="tour"]) .karte {
-  transform: translateY(14px);
 }
 
 /* Logo des Maklers oben links */
 .marke {
-  position: absolute;
+  position: fixed;
   top: max(16px, env(safe-area-inset-top));
   left: var(--rand);
   padding: 10px 14px;
@@ -269,11 +267,21 @@ p {
   width: auto;
 }
 
+/* ---------- Haltepunkt: das Video steht, die Karte des Raums scrollt einmal durchs Bild ----------
+   Oben eine Bildschirmhöhe Luft: Die Karte kommt genau dann unten herein (unter der Raumleiste
+   durch), wenn das Video im Raum ankommt. Der Haltepunkt endet, wenn sie oben hinaus ist: so lange wie die Karte, nicht länger. */
+.halt {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding: 100svh var(--rand) 0;
+}
+
 /* ---------- Infokarte: die ganze Karte ist ein Knopf ---------- */
 .karte {
-  position: absolute;
-  right: var(--rand);
-  bottom: calc(var(--leiste-h) + 30px + env(safe-area-inset-bottom));
+  pointer-events: auto;
   width: 380px;
   display: grid;
   padding: 20px 22px 0;
@@ -297,7 +305,6 @@ p {
   line-height: 1.1;
   font-weight: 500;
   letter-spacing: -0.025em;
-  animation: auftauchen 0.4s ease-out;
 }
 .karte-mass {
   margin-top: 6px;
@@ -309,25 +316,15 @@ p {
   padding: 0 0.2em;
   opacity: 0.6;
 }
-/* Aufklappen über die Zeilenhöhe: weich, ohne feste Höhe */
 .karte-mehr {
   display: grid;
-  grid-template-rows: 0fr;
-  opacity: 0;
-  transition: grid-template-rows 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.35s ease;
-}
-.karte[data-offen] .karte-mehr {
-  grid-template-rows: 1fr;
-  opacity: 1;
-}
-.karte-mehr-innen {
-  display: grid;
   gap: 14px;
-  min-height: 0;
-  overflow: hidden;
+  padding-top: 14px;
+}
+.karte-mehr:empty {
+  display: none;
 }
 .karte-satz {
-  padding-top: 14px;
   font-size: 16px;
   line-height: 1.45;
 }
@@ -391,16 +388,10 @@ p {
 .karte-fuss > :first-child + .pfeil {
   margin-left: auto;
 }
-@keyframes auftauchen {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-}
 
 /* ---------- Raumleiste unten: Fortschritt je Raum ---------- */
 .raumleiste {
-  position: absolute;
+  position: fixed;
   left: var(--rand);
   right: var(--rand);
   bottom: calc(16px + env(safe-area-inset-bottom));
@@ -540,21 +531,6 @@ p {
 .halt,
 .abstand {
   pointer-events: none;
-}
-/* So lange steht ein Raum mit seinen Infos. Auf dem Handy kürzer: dort ist ein Wisch viel
-   kürzer als ein Mausrad-Weg, bei gleicher Höhe wirkt der Rundgang wie stehengeblieben. */
-.halt {
-  height: 420svh;
-}
-@media (max-width: 760px) {
-  .ein-ausstattung {
-    grid-template-columns: 1fr;
-  }
-}
-@media (max-width: 760px) {
-  .halt {
-    height: 180svh;
-  }
 }
 
 /* ---------- Startseite des Objekts ---------- */
@@ -710,6 +686,11 @@ p {
   padding: 10px 0;
   border-top: 1px solid var(--linie);
   font-size: 15px;
+}
+@media (max-width: 760px) {
+  .ein-ausstattung {
+    grid-template-columns: 1fr;
+  }
 }
 .ein-zahlen .liste {
   margin-top: 24px;
@@ -1325,8 +1306,7 @@ p {
   letter-spacing: -0.02em;
   margin-bottom: 12px;
 }
-.st-vorteile p,
-.st-schritte p {
+.st-vorteile p {
   font-size: 16px;
   line-height: 1.55;
   color: var(--leise);
@@ -1337,43 +1317,6 @@ p {
   color: var(--leise);
 }
 
-.st-schritte {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 40px 32px;
-}
-.st-schritte li {
-  padding-top: 20px;
-  border-top: 1px solid var(--tinte);
-}
-.st-schritt-nr {
-  display: block;
-  margin-bottom: 28px;
-  font-size: 15px;
-  color: var(--leise);
-}
-.st-inhalt {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-  gap: 24px 48px;
-  margin-top: clamp(56px, 7vw, 96px);
-}
-.st-inhalt ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 32px;
-}
-.st-inhalt li {
-  padding: 14px 0;
-  border-top: 1px solid var(--linie);
-  font-size: 16px;
-}
 
 .st-kontakt {
   width: min(var(--breite) - 2 * var(--rand), 100% - 2 * var(--rand));
@@ -1414,13 +1357,8 @@ p {
   color: var(--leise);
 }
 @media (max-width: 960px) {
-  .st-vorteile,
-  .st-schritte,
-  .st-inhalt {
+  .st-vorteile {
     grid-template-columns: 1fr;
-  }
-  .st-schritt-nr {
-    margin-bottom: 16px;
   }
 }
 
@@ -1624,7 +1562,7 @@ p {
   body {
     font-size: 16px;
   }
-  .buehne {
+  .rundgang {
     --leiste-h: 30px;
   }
   .marke {
@@ -1636,11 +1574,11 @@ p {
     height: 22px;
   }
   /* Karte auf dem Handy reduziert: Name, Maße, ein Satz und der Weg zu den Fotos */
+  .halt {
+    padding: 100svh 12px 0;
+  }
   .karte {
-    left: 12px;
-    right: 12px;
-    width: auto;
-    bottom: calc(var(--leiste-h) + 22px + env(safe-area-inset-bottom));
+    width: 100%;
     padding: 14px 16px 0;
     border-radius: 16px;
   }
@@ -1654,8 +1592,10 @@ p {
   .karte-fotos {
     display: none;
   }
-  .karte-satz {
+  .karte-mehr {
     padding-top: 10px;
+  }
+  .karte-satz {
     font-size: 15px;
     display: -webkit-box;
     -webkit-line-clamp: 3;
@@ -1747,8 +1687,7 @@ p {
   }
   .st-held-unten,
   .st-abschnitt-kopf,
-  .st-beispiele,
-  .st-inhalt ul {
+  .st-beispiele {
     grid-template-columns: 1fr;
   }
   .st-knoepfe .st-knopf {

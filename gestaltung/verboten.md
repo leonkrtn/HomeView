@@ -14,9 +14,9 @@ oder jedem neuen Block diese Liste einmal durchgehen.
    nicht in graue oder farbige Pillen, Chips, Badges oder Kacheln.
    Stattdessen: Text in Zeilen, getrennt durch eine dünne Linie oder ein „·“.
 2. **Keine Karten-Raster für Aufzählungen.** Drei gleich große, grau hinterlegte, abgerundete
-   Kästen nebeneinander („Vorteil 1, 2, 3“, „Schritt 1, 2, 3“) sind verboten.
+   Kästen nebeneinander („Vorteil 1, 2, 3“) sind verboten.
    Stattdessen: Spalten mit einer Linie oben, Überschrift, Text. Ohne Hintergrund.
-3. **Keine Zahlen in Kreisen.** Schrittnummern stehen als normale Zahl in leiser Farbe da.
+3. **Keine Zahlen in Kreisen** und keine großen Ziffern als Schmuck vor Abschnitten.
 4. **Kein dunkler, abgerundeter Kasten als Abschluss („Jetzt starten“-Block).**
    Stattdessen: ein Abschnitt wie jeder andere, mit Linie oben und einem Knopf.
 5. **Runde, gefüllte Flächen nur für:** Knöpfe, Bilder und Elemente, die über dem Video schweben
@@ -82,3 +82,9 @@ oder jedem neuen Block diese Liste einmal durchgehen.
 30. **Kein Abschnitt ohne Aufgabe.** Jeder Block beantwortet eine Frage des Maklers oder des
     Interessenten. Füllabschnitte („Warum wir?“, „Unsere Werte“) fliegen raus.
 31. **Keine FAQ-Ziehharmonika** als Seitenfüller.
+32. **Keine Ablauf-Abschnitte „In drei Schritten zu …“**, egal wie gestaltet: nummerierte
+    Schritte „1 Video drehen, 2 … bekommen, 3 Link teilen“ sind das bekannteste Füllmuster
+    überhaupt. Wie die Zusammenarbeit läuft, steht in einem Satz dort, wo es gebraucht wird
+    (zum Beispiel beim Kontakt), oder gar nicht.
+33. **Keine Leistungs-Checklisten** („Was in jedem Paket steckt“, „Alles inklusive“). Was ein
+    Rundgang kann, zeigen die Beispiele.

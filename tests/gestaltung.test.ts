@@ -85,6 +85,12 @@ test("Texte ohne Emojis, Geviertstriche und Floskeln (Regel 16, 23, 24)", () => 
   }
 });
 
+test("kein Ablauf in Schritten, keine Leistungs-Checkliste (Regel 32 und 33)", () => {
+  const muster = /\b(in (zwei|drei|vier|fünf|2|3|4|5) (einfachen )?Schritten|in (two|three|four|five|2|3|4|5) (simple |easy )?steps|how it works|so funktioniert|was (in jedem|drin) .*steckt|alles inklusive|what'?s included)/i;
+  for (const { datei, text } of texte()) assert.doesNotMatch(text, muster, `Ablauf-Muster in ${datei}`);
+  assert.doesNotMatch(lies("app/[lang]/page.tsx"), /st-schritt|<ol/, "nummerierte Schritte auf der Startseite");
+});
+
 test("keine Ausrufezeichen in sichtbaren Texten (Regel 26)", () => {
   for (const { datei, text } of texte()) {
     // nur Inhalte von Zeichenketten prüfen, nicht Code wie !==

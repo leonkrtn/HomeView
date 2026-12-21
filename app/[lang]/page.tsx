@@ -43,7 +43,6 @@ export default async function Start({ params }: P) {
         <a href={`/${s}`} className="st-marke" aria-label="HomeView"><Logo /></a>
         <nav>
           <a href="#beispiele">{x.nav.beispiele}</a>
-          <a href="#ablauf">{x.nav.ablauf}</a>
           <a href={`/${andere}`} lang={andere} hrefLang={andere}>{w.sprache}</a>
           <a href="#kontakt" className="st-knopf klein">{x.nav.kontakt}</a>
         </nav>
@@ -107,27 +106,6 @@ export default async function Start({ params }: P) {
           ))}
         </ul>
         <p className="st-crm">{x.vorteile.crm}</p>
-      </section>
-
-      <section className="st-abschnitt st-ablauf" id="ablauf" aria-labelledby="ablauf-titel">
-        <div className="st-abschnitt-kopf">
-          <h2 id="ablauf-titel">{x.ablauf.titel}</h2>
-        </div>
-        <ol className="st-schritte">
-          {x.ablauf.schritte.map((v, i) => (
-            <li key={v.titel}>
-              <span className="st-schritt-nr" aria-hidden="true">{i + 1}</span>
-              <h3>{v.titel}</h3>
-              <p>{v.text}</p>
-            </li>
-          ))}
-        </ol>
-        <div className="st-inhalt">
-          <h3>{x.inhalt.titel}</h3>
-          <ul>
-            {x.inhalt.liste.map((v) => <li key={v}>{v}</li>)}
-          </ul>
-        </div>
       </section>
 
       <section className="st-kontakt" id="kontakt" aria-labelledby="kontakt-titel">
