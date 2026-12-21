@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { alleObjekte, DESIGNS, t, pfad, bildUrl, zahl, type Sprache } from "@/lib/objekte";
 import { woerter } from "@/lib/i18n";
 import { Preiskopf } from "@/components/Fakten";
+import Logo from "@/components/Logo";
 
-export const metadata: Metadata = { title: "Rundgänge" };
+export const metadata: Metadata = { title: { absolute: "HomeView" } };
 
 export default async function Uebersicht({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
@@ -14,10 +15,16 @@ export default async function Uebersicht({ params }: { params: Promise<{ lang: s
   return (
     <main className="uebersicht">
       <header className="ue-kopf">
-        <h1>{w.uebersichtTitel}</h1>
-        <p>{w.uebersichtText}</p>
-        <a href={`/${andere}`} lang={andere}>{w.sprache}</a>
+        <h1><Logo /></h1>
+        <nav>
+          <a href={`/${s}/verwaltung`}>{s === "de" ? "Für Makler" : "For agents"}</a>
+          <a href={`/${andere}`} lang={andere}>{w.sprache}</a>
+        </nav>
       </header>
+      <section className="ue-intro">
+        <h2>{w.uebersichtTitel}</h2>
+        <p>{w.uebersichtText}</p>
+      </section>
       <ol className="ue-liste">
         {liste.map(({ objekt: o, frames }, i) => {
           const r = o.raeume[0];
@@ -25,7 +32,7 @@ export default async function Uebersicht({ params }: { params: Promise<{ lang: s
             ? pfad(o.id, `frames/halt/quer/${r.id}.webp`)
             : bildUrl(o.id, "1920", Math.floor(r.halt * frames.fps));
           return (
-            <li key={o.id} data-design={o.design} className="ue-objekt">
+            <li key={o.id} className="ue-objekt">
               <a href={`/${s}/${o.id}`} className="ue-bild">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={bild} alt="" loading={i < 2 ? "eager" : "lazy"} />

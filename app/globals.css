@@ -1235,34 +1235,93 @@ p {
   font-size: clamp(48px, 7.4vw, 120px);
 }
 
+/* ---------- HomeView: Logo und Hausschrift ---------- */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  font-family: var(--f-geist), system-ui, sans-serif;
+  font-weight: 300;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  color: #151515;
+}
+/* Verhältnis wie im Original: Bildmarke gut doppelt so hoch wie die Versalhöhe */
+.logo-marke {
+  height: 1.45em;
+  width: auto;
+  flex: none;
+}
+.logo-schrift b {
+  font-weight: 650;
+}
+
 /* ---------- Übersicht ---------- */
+body:has(.uebersicht),
+body:has(.verwaltung) {
+  background: #f6f6f4;
+}
 .uebersicht {
+  --papier: #f6f6f4;
+  --papier-rgb: 246 246 244;
+  --tinte: #151515;
+  --leise: #64645f;
+  --linie: rgb(21 21 21 / 0.14);
+  --akzent: #151515;
+  --radius: 6px;
+  --f-text: var(--f-geist), system-ui, sans-serif;
+  --f-titel: var(--f-geist), system-ui, sans-serif;
+  --f-label: var(--f-geist), system-ui, sans-serif;
+  --f-zahl: var(--f-geist), system-ui, sans-serif;
+  --titel-gewicht: 600;
+  --titel-sperr: -0.03em;
+  --label-sperr: 0;
+  --label-gross: none;
   max-width: 1240px;
   margin: 0 auto;
-  padding: 56px 28px 80px;
-  font-family: var(--f-franklin), system-ui, sans-serif;
-  background: #f5f4f0;
+  padding: 28px 28px 80px;
+  font-family: var(--f-text);
+  font-size: 16px;
+  color: var(--tinte);
 }
 .ue-kopf {
-  display: grid;
-  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr) auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   gap: 24px;
-  align-items: end;
-  padding-bottom: 24px;
-  border-bottom: 1px solid #151515;
 }
 .ue-kopf h1 {
-  font-family: var(--f-bodoni), Georgia, serif;
-  font-size: clamp(44px, 6vw, 88px);
-  line-height: 1;
-  font-weight: 500;
+  font-size: 24px;
 }
-.ue-kopf p {
-  color: #5d5b56;
-  max-width: 32em;
+.ue-kopf nav {
+  display: flex;
+  gap: 22px;
+  font-size: 14px;
 }
-.ue-kopf a {
-  font-size: 13px;
+.ue-kopf nav a {
+  text-decoration: none;
+  color: var(--leise);
+}
+.ue-kopf nav a:hover {
+  color: var(--tinte);
+}
+.ue-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: end;
+  padding: clamp(56px, 9vw, 120px) 0 28px;
+  border-bottom: 1px solid var(--tinte);
+}
+.ue-intro h2 {
+  font-size: clamp(40px, 5.6vw, 76px);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  font-weight: 600;
+}
+.ue-intro p {
+  color: var(--leise);
+  max-width: 30em;
 }
 .ue-liste {
   list-style: none;
@@ -1274,8 +1333,7 @@ p {
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   gap: clamp(24px, 4vw, 56px);
   padding: 44px 0;
-  border-bottom: 1px solid rgb(0 0 0 / 0.14);
-  background: none;
+  border-bottom: 1px solid var(--linie);
 }
 .ue-objekt:nth-child(even) .ue-bild {
   order: 2;
@@ -1292,18 +1350,29 @@ p {
   align-content: start;
 }
 .ue-design {
-  font-family: var(--f-label);
-  font-size: 12px;
-  letter-spacing: var(--label-sperr);
-  text-transform: var(--label-gross);
-  color: var(--akzent);
+  font-size: 13px;
+  color: var(--leise);
+}
+.ue-design .zahl {
+  color: var(--tinte);
+  font-weight: 500;
+  margin-right: 6px;
 }
 .ue-text h2 {
-  font-size: clamp(30px, 3.2vw, 46px);
-  line-height: 1.05;
+  font-size: clamp(28px, 2.9vw, 40px);
+  line-height: 1.06;
 }
 .ue-text h2 a {
   text-decoration: none;
+}
+.uebersicht .preis-wert {
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.uebersicht .preis-art {
+  font-size: 13px;
+  color: var(--leise);
 }
 .ue-ort {
   color: var(--leise);
@@ -1315,9 +1384,14 @@ p {
 .ue-andere {
   font-size: 14px;
 }
+.ue-andere a {
+  text-underline-offset: 3px;
+}
 .ue-text .haupt {
   justify-self: start;
   margin-top: 8px;
+  font-weight: 500;
+  padding: 12px 20px;
 }
 .ue-fuss {
   padding-top: 28px;
@@ -1444,26 +1518,45 @@ p {
 .verwaltung {
   max-width: 1080px;
   margin: 0 auto;
-  padding: 40px 24px 80px;
-  font-family: var(--f-plexcond), system-ui, sans-serif;
-  --papier: #f4f5f6;
-  --tinte: #14181d;
-  --leise: #5a626c;
-  --linie: rgb(20 24 29 / 0.16);
-  --akzent: #1f5c8a;
-  --f-zahl: var(--f-plexmono), monospace;
-  --f-label: var(--f-plexmono), monospace;
+  padding: 28px 24px 80px;
+  font-family: var(--f-geist), system-ui, sans-serif;
+  font-size: 16px;
+  --papier: #f6f6f4;
+  --tinte: #151515;
+  --leise: #64645f;
+  --linie: rgb(21 21 21 / 0.14);
+  --akzent: #151515;
+  --radius: 6px;
+  --f-text: var(--f-geist), system-ui, sans-serif;
+  --f-titel: var(--f-geist), system-ui, sans-serif;
+  --f-zahl: var(--f-geist), system-ui, sans-serif;
+  --f-label: var(--f-geist), system-ui, sans-serif;
   color: var(--tinte);
 }
+.verwaltung-kopf {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: clamp(40px, 6vw, 72px);
+  font-size: 14px;
+}
+.verwaltung-kopf .logo {
+  font-size: 22px;
+  text-decoration: none;
+}
+.verwaltung-kopf a {
+  color: var(--leise);
+  text-decoration: none;
+}
 .verwaltung h1 {
-  font-family: var(--f-plexcond), sans-serif;
   font-weight: 600;
-  font-size: 34px;
+  font-size: clamp(30px, 4vw, 44px);
+  letter-spacing: -0.035em;
   margin-bottom: 8px;
 }
 .verwaltung h2 {
-  font-family: var(--f-plexcond), sans-serif;
   font-weight: 600;
+  letter-spacing: -0.02em;
   font-size: 20px;
   margin: 36px 0 12px;
 }
@@ -1490,6 +1583,7 @@ p {
 .verwaltung textarea {
   font: inherit;
   padding: 7px 9px;
+  border-radius: var(--radius);
   border: 1px solid var(--linie);
   background: #fff;
 }
@@ -1501,12 +1595,13 @@ p {
 }
 .verwaltung .knopf {
   border: 1px solid var(--tinte);
+  border-radius: var(--radius);
   background: #fff;
   padding: 6px 12px;
   font-size: 13px;
 }
 .verwaltung code {
-  font-family: var(--f-plexmono), monospace;
+  font-family: var(--f-geistmono), ui-monospace, monospace;
   font-size: 13px;
   background: rgb(0 0 0 / 0.05);
   padding: 2px 5px;
@@ -1590,9 +1685,12 @@ p {
   .overlay {
     padding: 10px;
   }
-  .ue-kopf,
+  .ue-intro,
   .ue-objekt {
     grid-template-columns: 1fr;
+  }
+  .ue-kopf h1 {
+    font-size: 20px;
   }
   .ue-objekt:nth-child(even) .ue-bild {
     order: 0;

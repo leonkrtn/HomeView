@@ -5,7 +5,7 @@ import { schriftKlassen } from "@/lib/schriften";
 import "../globals.css";
 
 export const metadata: Metadata = {
-  title: { default: "Rundgänge", template: "%s · Rundgang" },
+  title: { default: "HomeView", template: "%s · HomeView" },
 };
 
 export const viewport: Viewport = {

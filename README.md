@@ -106,6 +106,10 @@ Makler wählen ein Design, sie gestalten nicht frei. Alle Schriften sind frei (G
 
 Jedes Objekt lässt sich mit `?design=<name>` in einem anderen Design ansehen.
 
+Die HomeView-Seiten (Übersicht, Verwaltung) nutzen die Hausschrift Geist und das Logo aus
+`components/Logo.tsx`. Die Bildmarke liegt einzeln als `public/homeview-bildmarke.svg`, das
+Favicon als `app/icon.svg`.
+
 ## Terminverwaltung mit Supabase
 
 ### Einrichten
