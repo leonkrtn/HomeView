@@ -17,9 +17,11 @@ type P = { params: Promise<{ lang: string; objekt: string }> };
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { lang, objekt } = await params;
   const d = await ladeObjekt(objekt);
-  return d ? { title: `Exposé · ${t(d.objekt.titel, lang as Sprache)}` } : {};
+  return d ? { title: `${woerter(lang as Sprache).gesamtansicht} · ${t(d.objekt.titel, lang as Sprache)}` } : {};
 }
 
+/** Gesamtansicht: das ganze Objekt auf einer ruhigen Seite, auch zum Ausdrucken als PDF.
+ *  Erreichbar aus der Lightbox jedes Raums im Rundgang. */
 export default async function Expose({ params }: P) {
   const { lang, objekt } = await params;
   const d = await ladeObjekt(objekt);
@@ -33,7 +35,7 @@ export default async function Expose({ params }: P) {
   return (
     <main className="expose" style={o.akzent ? ({ "--akzent": o.akzent } as React.CSSProperties) : undefined}>
       <nav className="expose-nav nicht-drucken">
-        <a href={`/${s}/${o.id}`}>{w.zurueck}</a>
+        <a href={`/${s}/${o.id}`} className="expose-zurueck">{w.zurueck}</a>
         <DruckKnopf text={w.exposeDrucken} />
       </nav>
 
@@ -77,19 +79,22 @@ export default async function Expose({ params }: P) {
       {o.raeume.map((r, i) => {
         const b = box(r.form);
         return (
-          <section key={r.id} className="ex-seite ex-raum">
-            <h2>{t(r.name, s)}</h2>
-            <p className="raum-mass zahl">{qm(flaeche(r.form), s, 2)} · {zahl(b.w, s, 2)} × {zahl(b.h, s, 2)} m{r.deckenhoehe ? ` · ${w.deckenhoehe} ${zahl(r.deckenhoehe, s, 2)} m` : ""}</p>
-            <div className="ex-zwei">
+          <section key={r.id} id={r.id} className="ex-seite ex-raum">
+            <header className="ex-raum-kopf">
+              <p className="ex-raum-zaehler">{w.raumVon(i + 1, o.raeume.length)}</p>
+              <h2>{t(r.name, s)}</h2>
+              <p className="ex-raum-mass zahl">{qm(flaeche(r.form), s, 2)} · {zahl(b.w, s, 2)} × {zahl(b.h, s, 2)} m{r.deckenhoehe ? ` · ${w.deckenhoehe} ${zahl(r.deckenhoehe, s, 2)} m` : ""}</p>
+            </header>
+            <div className="ex-zwei ex-raum-inhalt">
               <RaumPlan form={r.form} sprache={s} label={t(r.name, s)} />
               <div>
-                <p className="halt-satz">{t(r.satz, s)}</p>
+                <p className="ex-raum-satz">{t(r.satz, s)}</p>
                 <p>{t(r.text, s)}</p>
                 <ul className="merkmale">{r.merkmale.map((m, k) => <li key={k}>{t(m, s)}</li>)}</ul>
               </div>
             </div>
             <div className="ex-fotos">
-              {r.fotos.slice(0, 2).map((f) => (
+              {r.fotos.map((f) => (
                 <figure key={f.datei}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={pfad(o.id, f.datei)} alt={t(f.alt, s)} />

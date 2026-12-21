@@ -10,7 +10,7 @@ Wohnungen als die Videos.
 ```
 app/[lang]/page.tsx                  HomeView-Startseite für Makler      /de, /en
 app/[lang]/[objekt]/page.tsx         Rundgang                            /de/<id>
-app/[lang]/[objekt]/expose/page.tsx  Exposé zum Drucken (nicht verlinkt) /de/<id>/expose
+app/[lang]/[objekt]/expose/page.tsx  Gesamtansicht des Objekts, auch als PDF  /de/<id>/expose
 app/[lang]/verwaltung/page.tsx       Terminverwaltung (ausgeschaltet)    /de/verwaltung
 app/api/…                            Termine, Kalender-Feed, REST-API, Cron (ausgeschaltet)
 components/Rundgang.tsx              Tour-Engine (Canvas, Scroll, Haltepunkte, Karte, Raumleiste, Abschluss)
@@ -77,6 +77,29 @@ die API-Routen ebenso.
    Maklers und ein Knopf zurück auf seine Seite (`makler.website`), bei Beispielobjekten zurück
    zur Übersicht.
 
+### Zwei Darstellungen
+
+Schritt 3 bis 5 oben beschreiben die Darstellung **karte** (Standard). Daneben gibt es
+**film**. Gewählt wird je Objekt mit `"darstellung": "film"` in der `objekt.json`; zum
+Ausprobieren reicht ein Link mit `?darstellung=film` (oder `?darstellung=karte`), zum Beispiel
+`/de/gartenwohnung?darstellung=film`.
+
+In der Darstellung **film**:
+
+- läuft das Video ruhiger (80 statt 55 vh Scrollweg pro Videosekunde);
+- steigt beim Betreten eines Raums sein Name groß über dem noch laufenden Video auf. Dann hält
+  das Video an, und der Inhalt scrollt in weißer Schrift direkt über das Bild: Raum x von y,
+  Fläche und Maße, Satz, Stichworte, Link „Alle Fotos und Plan“;
+- wird das Bild nur dunkler, solange Text darüber steht, und fährt im Haltepunkt langsam heran
+  und wieder zurück, gesteuert vom Scrollen (`ZOOM`, `DUNKEL` in `components/Rundgang.tsx`);
+- folgen die Fotos groß, abwechselnd rechts und links (höchstens vier je Raum). Der Haltepunkt
+  endet, wenn das letzte Foto oben hinaus ist;
+- öffnet ein Knopf „Mehr zu diesem Raum“ (Rechner unten rechts, Handy unten mittig) die
+  Raumansicht als Lightbox, die weich auf- und zugeht. Unten in der Lightbox geht es zur
+  **Gesamtansicht** des Objekts (`/de/<id>/expose`): alle Räume mit Plan, Text und Fotos,
+  Grundriss, Daten, Lage und Ansprechpartner, auch als PDF;
+- zeigt das Handy über dem Video nur Raumname und Maße, alles andere steckt in der Lightbox.
+
 ## Neues Objekt
 
 1. Video in 4K drehen, ruhig gehen und in jedem Raum 2–3 Sekunden stehen bleiben.
@@ -109,6 +132,7 @@ Texte sind immer `{ "de": "…", "en": "…" }`. Längen in Metern.
 |---|---|
 | `id`, `demo` | Ordnername; `demo: true` blendet „Beispielobjekt, alle Angaben erfunden“ ein |
 | `akzent` | Akzentfarbe des Maklers (Knöpfe, Raumplan) |
+| `darstellung` | `karte` (Standard) oder `film`, siehe „Zwei Darstellungen“ |
 | `titel`, `kurz`, `beschreibung` | Überschrift, ein Satz, Fließtext |
 | `adresse` | `strasse`, `plz`, `ort`, `stadtteil` |
 | `angebot` | Kauf: `art: "kauf"`, `kaufpreis`, optional `hausgeld`, `provision`. Miete: `art: "miete"`, `kaltmiete`, `nebenkosten`, `heizkosten`, `kaution`, `provision` |
