@@ -44,7 +44,8 @@ export default async function Start({ params }: P) {
         <nav>
           <a href="#beispiele">{x.nav.beispiele}</a>
           <a href={`/${andere}`} lang={andere} hrefLang={andere}>{w.sprache}</a>
-          <a href="#kontakt" className="st-knopf klein">{x.nav.kontakt}</a>
+          <a href="/de/anmelden">{x.nav.anmelden}</a>
+          <a href={`/${s}/anfrage`} className="st-knopf klein">{x.nav.kontakt}</a>
         </nav>
       </header>
 
@@ -111,8 +112,8 @@ export default async function Start({ params }: P) {
       <section className="st-kontakt" id="kontakt" aria-labelledby="kontakt-titel">
         <h2 id="kontakt-titel">{x.kontakt.titel}</h2>
         <p>{x.kontakt.text}</p>
-        <a className="st-knopf" href={mail}>{x.kontakt.knopf} <Pfeil /></a>
-        <p className="st-kontakt-adresse"><a href={mail}>{KONTAKT_EMAIL}</a></p>
+        <a className="st-knopf" href={`/${s}/anfrage`}>{x.kontakt.knopf} <Pfeil /></a>
+        <p className="st-kontakt-adresse">{x.kontakt.mail} <a href={mail}>{KONTAKT_EMAIL}</a></p>
       </section>
 
       <footer className="st-fuss">

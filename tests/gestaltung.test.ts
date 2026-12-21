@@ -32,7 +32,7 @@ function texte() {
 const RUND_ERLAUBT = [
   /knopf/, /\.haupt/, /schliessen/, /vollbild/,               // Knöpfe
   /img/, /bild/, /film/, /foto/, /logo/,                      // Bilder
-  /\.karte(?![\w-])/, /raumleiste/, /abschluss/, /\.marke(?![\w-])/, /lade-hinweis/, // über dem Video
+  /raumleiste/, /abschluss/, /\.marke(?![\w-])/, /lade-hinweis/, // über dem Video
   /\.blatt(?![\w-])/, /\.overlay/, /termin/,                           // Dialoge
   /\.verwaltung/,                                             // interne Seite, abgeschaltet
 ];

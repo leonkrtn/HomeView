@@ -74,16 +74,11 @@ export interface Makler {
   website?: string;
 }
 
-export type Darstellung = "karte" | "film";
-
 export interface Objekt {
   id: string;
   demo?: boolean;
   /** Akzentfarbe des Maklers (Knöpfe, Fortschritt, Raumplan). */
   akzent?: string;
-  /** Darstellung des Rundgangs: "karte" (Standard, Infokarte scrollt durchs Bild) oder "film"
-   *  (Inhalt direkt auf dem Video, Fotos groß, Lightbox). Zum Ausprobieren: ?darstellung=film */
-  darstellung?: Darstellung;
   titel: T;
   kurz: T;
   beschreibung: T;

@@ -3,21 +3,19 @@
 // Raum für Raum mit Haltepunkten. Nach dem letzten Raum wird das Bild unscharf, darüber stehen
 // Logo und Website des Maklers.
 //
-// Zwei Darstellungen (objekt.json "darstellung", zum Ausprobieren ?darstellung=film):
-// - karte (Standard): Im Haltepunkt scrollt eine weiße Infokarte durchs Bild.
-// - film: Beim Betreten steigt der Raumname groß über dem laufenden Video auf, dann hält das
-//   Video an, fährt langsam heran, und Text und Fotos scrollen direkt über das Bild. Mehr zum
-//   Raum in einer Lightbox, von dort zur Gesamtansicht des Objekts.
+// Beim Betreten steigt der Raumname groß über dem laufenden Video auf, dann hält das Video an,
+// fährt langsam heran, und Text und Fotos scrollen direkt über das Bild. Mehr zum Raum in einer
+// Lightbox, von dort zur Gesamtansicht des Objekts.
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
-import { type Objekt, type Darstellung, type FramesMeta, type Sprache, t, bildUrl, haltUrl, pfad, flaeche, box, zahl, meter, qm } from "@/lib/objekt";
+import { type Objekt, type FramesMeta, type Sprache, t, bildUrl, haltUrl, pfad, flaeche, box, zahl, meter, qm } from "@/lib/objekt";
 import { woerter } from "@/lib/i18n";
 import { RaumPlan } from "./Grundriss";
 import { Liste } from "./Fakten";
 import Einstieg from "./Einstieg";
 import Termin from "./Termin";
 
-// Scrollhöhe pro Videosekunde (in vh). Im Film ruhiger, wie langsames Gehen.
-const VH_PRO_SEK: Record<Darstellung, number> = { karte: 55, film: 80 };
+// Scrollhöhe pro Videosekunde (in vh): ruhig, wie langsames Gehen.
+const VH_PRO_SEK = 80;
 // Ein Haltepunkt ist genau so lang, wie Text und Fotos des Raums brauchen, um einmal durchs Bild
 // zu scrollen (.halt in globals.css). Ohne Inhalt kein Anhalten: Stillstand ohne etwas, das sich
 // bewegt, fühlt sich an wie ein hängender Rundgang.
@@ -102,23 +100,6 @@ export default function Rundgang({ objekt: o, frames, sprache, termine = false }
   const [modus, setModus] = useState<Modus>("intro");
   const [detail, setDetail] = useState<number | null>(null);
   const [detailZu, setDetailZu] = useState(false); // Lightbox schließt gerade (Animation läuft)
-  // Darstellung aus objekt.json; ?darstellung=film|karte überschreibt sie zum Ausprobieren
-  const [darstellung, setDarstellung] = useState<Darstellung>(o.darstellung ?? "karte");
-  useEffect(() => {
-    const x = new URLSearchParams(window.location.search).get("darstellung");
-    if (x === "film" || x === "karte") setDarstellung(x);
-  }, []);
-  const film = darstellung === "film";
-  /** Auswahl auf der Objektseite: Darstellung wechseln und im Link festhalten (Teilen, Neuladen). */
-  const waehleDarstellung = useCallback((d: Darstellung) => {
-    setDarstellung(d);
-    const url = new URL(window.location.href);
-    if (d === (o.darstellung ?? "karte")) url.searchParams.delete("darstellung");
-    else url.searchParams.set("darstellung", d);
-    window.history.replaceState(null, "", url);
-  }, [o.darstellung]);
-  const filmRef = useRef(film);
-  filmRef.current = film;
   const [vollbild, setVollbild] = useState<{ raum: number; foto: number } | null>(null);
   const [terminOffen, setTerminOffen] = useState(false);
   const [fehler, setFehler] = useState(false);
@@ -149,7 +130,7 @@ export default function Rundgang({ objekt: o, frames, sprache, termine = false }
     setDetailZu(true);
     window.clearTimeout(zuTimer.current);
     const ruhig = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const dauerMs = filmRef.current && !ruhig ? 340 : 0; // nur die Lightbox hat eine Schließ-Animation
+    const dauerMs = ruhig ? 0 : 340; // so lange läuft die Schließ-Animation der Lightbox
     zuTimer.current = window.setTimeout(() => { setDetail(null); setDetailZu(false); }, dauerMs);
   }, []);
   const oeffneDetail = useCallback((i: number) => {
@@ -159,6 +140,34 @@ export default function Rundgang({ objekt: o, frames, sprache, termine = false }
   }, []);
   // Raumwechsel in der Lightbox: wieder oben anfangen
   useEffect(() => { blattRef.current?.scrollTo({ top: 0 }); }, [detail]);
+
+  // ---------- Zahlen für das Makler-Konto (ohne Cookies, Kennung gilt nur für diesen Aufruf) ----------
+  const zaehlung = useRef<{ s: string; g: "handy" | "rechner"; weit: number; ende: boolean } | null>(null);
+  const melde = useCallback((e: "aufruf" | "raum" | "ende" | "klick", r?: number) => {
+    const z = zaehlung.current;
+    if (!z) return;
+    const body = JSON.stringify({ o: o.id, e, s: z.s, g: z.g, ...(r !== undefined ? { r } : {}) });
+    try {
+      if (!navigator.sendBeacon?.("/api/statistik", new Blob([body], { type: "text/plain" })))
+        fetch("/api/statistik", { method: "POST", body, keepalive: true }).catch(() => {});
+    } catch { /* Zählen darf den Rundgang nie stören */ }
+  }, [o.id]);
+  useEffect(() => {
+    const zufall = crypto.getRandomValues(new Uint32Array(3));
+    zaehlung.current = {
+      s: Array.from(zufall, (x) => x.toString(36)).join("").slice(0, 24).padEnd(8, "0"),
+      g: window.matchMedia("(max-width: 760px), (pointer: coarse)").matches ? "handy" : "rechner",
+      weit: -1,
+      ende: false,
+    };
+    melde("aufruf");
+  }, [melde]);
+  useEffect(() => {
+    const z = zaehlung.current;
+    if (!z) return;
+    if (modus === "tour" && raum > z.weit) { z.weit = raum; melde("raum", raum); }
+    if (modus === "abschluss" && !z.ende) { z.ende = true; melde("ende"); }
+  }, [modus, raum, melde]);
 
   const zeigeHinweis = useCallback(() => {
     setHinweis(true);
@@ -325,7 +334,7 @@ export default function Rundgang({ objekt: o, frames, sprache, termine = false }
           z = { ...z, zeit: a.t0 + (a.t1 - a.t0) * f, raum: a.raum, modus: "tour", offen: false };
         } else if (a.art === "halt") {
           // langsam heran und am Ende wieder zurück, damit das Video ohne Sprung weiterläuft
-          z = { ...z, zeit: haltZeit[a.raum], raum: a.raum, modus: "tour", offen: true, zoom: filmRef.current ? 0.5 - 0.5 * Math.cos(2 * Math.PI * f) : 0 };
+          z = { ...z, zeit: haltZeit[a.raum], raum: a.raum, modus: "tour", offen: true, zoom: 0.5 - 0.5 * Math.cos(2 * Math.PI * f) };
         } else if (a.art === "abschluss") {
           z = { ...z, zeit: dauer, raum: n - 1, modus: "tour" };
         }
@@ -552,20 +561,12 @@ export default function Rundgang({ objekt: o, frames, sprache, termine = false }
   /** Zu einem Raum springen: so, dass sein Name im oberen Drittel steht und das Video schon hält. */
   const springe = useCallback((i: number, sanft = false) => {
     const halt = bloecke.current.get(`halt-${i}`);
-    const inhalt = bloecke.current.get(`text-${i}`) ?? bloecke.current.get(`karte-${i}`);
+    const inhalt = bloecke.current.get(`text-${i}`);
     if (!halt || !inhalt) return;
     const vh = window.innerHeight;
     const k = inhalt.getBoundingClientRect(), h = halt.getBoundingClientRect();
     const oben = h.top + window.scrollY + 2;
-    let ziel: number;
-    if (inhalt.classList.contains("karte")) {
-      // Karte mitten ins Bild
-      const unten = h.bottom + window.scrollY - vh * 0.5;
-      ziel = Math.min(Math.max(k.top + window.scrollY - Math.max(vh * 0.12, (vh - k.height) / 2), oben), Math.max(oben, unten));
-    } else {
-      // Raumname ins obere Drittel
-      ziel = Math.max(oben, k.top + window.scrollY - vh * 0.3);
-    }
+    const ziel = Math.max(oben, k.top + window.scrollY - vh * 0.3);
     window.scrollTo({ top: ziel, behavior: (sanft ? "smooth" : "instant") as ScrollBehavior });
   }, []);
 
@@ -588,52 +589,7 @@ export default function Rundgang({ objekt: o, frames, sprache, termine = false }
   const rueckweg = o.makler.website ?? (o.demo ? `/${s}` : null);
   const rueckText = o.makler.website ? w.zurueckZu(firma) : w.zurUebersicht;
 
-  /** Infokarte eines Raums: die ganze Karte ist ein Knopf zur Raumansicht. */
-  const karte = (i: number) => {
-    const x = o.raeume[i];
-    const m = mass(i);
-    return (
-      <button
-        type="button"
-        className="karte"
-        ref={block(`karte-${i}`)}
-        onClick={() => oeffneDetail(i)}
-        aria-label={`${t(x.name, s)}: ${w.raumAnsehen}`}
-      >
-        <span className="karte-zaehler">
-          {w.raumVon(i + 1, n)}
-          {o.geschosse.length > 1 && <> · {geschossName(x.geschoss)}</>}
-        </span>
-        <span className="karte-name">{t(x.name, s)}</span>
-        <span className="karte-mass zahl">{m.qm} <i>·</i> {m.seiten}</span>
-        <span className="karte-mehr">
-          {x.satz && <span className="karte-satz">{t(x.satz, s)}</span>}
-          {x.merkmale.length > 0 && (
-            <span className="karte-merkmale">
-              {x.merkmale.map((y, k) => <span key={k}>{t(y, s)}</span>)}
-            </span>
-          )}
-          {x.fotos.length > 0 && (
-            <span className="karte-fotos">
-              {x.fotos.slice(0, 3).map((f, k) => (
-                <span key={f.datei} data-mehr={k === 2 && x.fotos.length > 3 ? `+${x.fotos.length - 3}` : undefined}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={pfad(o.id, f.datei)} alt="" loading="lazy" />
-                </span>
-              ))}
-            </span>
-          )}
-        </span>
-        <span className="karte-fuss">
-          <span>{w.raumAnsehen}</span>
-          {x.fotos.length > 0 && <span className="karte-anzahl">{x.fotos.length} {x.fotos.length === 1 ? w.foto : w.fotos}</span>}
-          <Pfeil />
-        </span>
-      </button>
-    );
-  };
-
-  /** Darstellung film: Inhalt eines Raums, direkt über dem Video: Name, Maße, Satz, Stichworte, dann die Fotos. */
+  /** Inhalt eines Raums, direkt über dem Video: Name, Maße, Satz, Stichworte, dann die Fotos. */
   const raumInhalt = (i: number) => {
     const x = o.raeume[i];
     const m = mass(i);
@@ -676,7 +632,7 @@ export default function Rundgang({ objekt: o, frames, sprache, termine = false }
   };
 
   return (
-    <div className="rundgang" data-darstellung={darstellung} data-modus={modus} data-overlay={offen ? "" : undefined} style={stil}>
+    <div className="rundgang" data-modus={modus} data-overlay={offen ? "" : undefined} style={stil}>
       {/* ---------- feste Bühne ---------- */}
       <div className="buehne" ref={buehne}>
         <canvas className="bild" ref={leinwand} aria-hidden="true" />
@@ -696,7 +652,7 @@ export default function Rundgang({ objekt: o, frames, sprache, termine = false }
               </button>
             )}
             {rueckweg && (
-              <a className={termine ? "leise-knopf" : "haupt"} href={rueckweg} tabIndex={modus === "abschluss" ? 0 : -1}>
+              <a className={termine ? "leise-knopf" : "haupt"} href={rueckweg} tabIndex={modus === "abschluss" ? 0 : -1} onClick={() => melde("klick")}>
                 {rueckText} {!termine && <Pfeil />}
               </a>
             )}
@@ -736,8 +692,8 @@ export default function Rundgang({ objekt: o, frames, sprache, termine = false }
         </ol>
       </nav>
 
-      {/* Film: Knopf zur Lightbox des aktuellen Raums, am Rechner unten rechts, am Handy unten mittig */}
-      {film && <button
+      {/* Knopf zur Lightbox des aktuellen Raums, am Rechner unten rechts, am Handy unten mittig */}
+      <button
         type="button"
         className="raum-mehr-knopf"
         onClick={() => oeffneDetail(raum)}
@@ -745,11 +701,11 @@ export default function Rundgang({ objekt: o, frames, sprache, termine = false }
         tabIndex={modus === "tour" ? 0 : -1}
       >
         {w.mehrZumRaum} <Pfeil />
-      </button>}
+      </button>
 
       {/* ---------- Startseite des Objekts ---------- */}
       <section className="intro" ref={block("intro")}>
-        <Einstieg o={o} frames={frames} s={s} fortschritt={fortschritt} frei={frei} fehler={fehler} onStart={starte} darstellung={darstellung} onDarstellung={waehleDarstellung} />
+        <Einstieg o={o} frames={frames} s={s} fortschritt={fortschritt} frei={frei} fehler={fehler} onStart={starte} />
       </section>
       <div className="abstand" ref={block("uebergang")} style={{ height: `${UEBERGANG_VH}svh` }} />
 
@@ -758,9 +714,9 @@ export default function Rundgang({ objekt: o, frames, sprache, termine = false }
         const nv = i + 1 < n ? o.raeume[i + 1].von : dauer;
         return (
           <div key={x.id} className="raum-abschnitt">
-            <div className="abstand" ref={block(`rein-${i}`)} style={{ height: `${Math.max(0, x.halt - x.von) * VH_PRO_SEK[darstellung]}svh` }} />
-            <div className="halt" ref={block(`halt-${i}`)}>{film ? raumInhalt(i) : karte(i)}</div>
-            <div className="abstand" ref={block(`raus-${i}`)} style={{ height: `${Math.max(0, nv - x.halt) * VH_PRO_SEK[darstellung]}svh` }} />
+            <div className="abstand" ref={block(`rein-${i}`)} style={{ height: `${Math.max(0, x.halt - x.von) * VH_PRO_SEK}svh` }} />
+            <div className="halt" ref={block(`halt-${i}`)}>{raumInhalt(i)}</div>
+            <div className="abstand" ref={block(`raus-${i}`)} style={{ height: `${Math.max(0, nv - x.halt) * VH_PRO_SEK}svh` }} />
           </div>
         );
       })}
@@ -771,7 +727,7 @@ export default function Rundgang({ objekt: o, frames, sprache, termine = false }
         const d = o.raeume[detail];
         const m = mass(detail);
         return (
-          <div className={film ? "overlay lightbox" : "overlay"} data-zu={detailZu ? "" : undefined} role="dialog" aria-modal="true" aria-label={t(d.name, s)} onClick={(e) => e.target === e.currentTarget && schliesseDetail()}>
+          <div className="overlay lightbox" data-zu={detailZu ? "" : undefined} role="dialog" aria-modal="true" aria-label={t(d.name, s)} onClick={(e) => e.target === e.currentTarget && schliesseDetail()}>
             <article className="blatt" ref={blattRef}>
               <div className="blatt-inhalt" key={detail}>
                 <header className="blatt-kopf">
@@ -835,13 +791,13 @@ export default function Rundgang({ objekt: o, frames, sprache, termine = false }
                   )}
                 </nav>
 
-                {film && <a className="blatt-gesamt" href={`/${s}/${o.id}/expose`}>
+                <a className="blatt-gesamt" href={`/${s}/${o.id}/expose`}>
                   <span>
                     <strong>{w.gesamtansicht}</strong>
                     {w.gesamtansichtText}
                   </span>
                   <Pfeil />
-                </a>}
+                </a>
               </div>
             </article>
           </div>

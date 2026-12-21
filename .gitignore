@@ -5,3 +5,7 @@ node_modules/
 next-env.d.ts
 *.tsbuildinfo
 .vercel
+
+# Anfragen, Konten, Einreichungen und Statistik (Speicher "lokal")
+.daten/
+.env*.local

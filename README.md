@@ -36,7 +36,8 @@ public/objekte/<id>/                 objekt.json, frames/, fotos/
 npm install
 npm run dev        # http://localhost:3000
 npm run build && npm start
-npm test           # Tests der onOffice-Anbindung, ohne Netz
+npm test           # Gestaltung, Einreichungen, onOffice; ohne Netz
+npm run passwort -- "<passwort>"   # Hash für den Admin-Login
 ```
 
 ### Was im ersten Schritt an ist
@@ -50,6 +51,8 @@ die API-Routen ebenso.
 |---|---|
 | `HOMEVIEW_TERMINE=an` | schaltet Terminbuchung (Knopf im Abschluss des Rundgangs), Verwaltung und alle Termin-Schnittstellen ein; braucht Supabase, siehe unten |
 | `NEXT_PUBLIC_KONTAKT_EMAIL` | Kontaktadresse auf der HomeView-Startseite; ohne sie steht dort `kontakt@example.com` |
+| `ADMIN_EMAIL`, `ADMIN_PASSWORT_HASH`, `HOMEVIEW_GEHEIMNIS` | Admin-Login und Sitzungen, siehe [Einreichungen](#einreichungen-konten-und-verwaltung) |
+| `HOMEVIEW_SPEICHER`, `HOMEVIEW_DATEN` | wo Anfragen, Konten, Uploads und Zahlen liegen (Standard: Ordner `.daten/`) |
 
 ## Ablauf des Rundgangs
 
@@ -60,46 +63,95 @@ die API-Routen ebenso.
    kurz ein Hinweis. Danach hängt nichts mehr am Scrollen, auch auf dem Handy nicht.
 2. **Übergang**: Sobald das Ende der Startseite in der oberen Bildhälfte steht, blendet das
    Weiß in das Video über.
-3. **Rundgang**: Scrollen spielt das Video vor und zurück. Angehalten wird nur, solange sich
-   dabei etwas bewegt: Kommt das Video in einem Raum an, steht es auf einem scharfen Standbild,
-   und die Infokarte des Raums scrollt von unten einmal durchs Bild (Raum x von y, Name,
-   Fläche, Maße, Satz, Stichworte, drei Fotos). Ist sie oben hinaus, läuft das Video weiter. Der
-   Haltepunkt ist also genau so lang wie die Karte (`.halt` in `app/globals.css`), am Rechner
-   etwa 1,4 Bildschirmhöhen, auf dem Handy etwa 1,3. Die ganze Karte ist ein Knopf zur
-   Raumansicht. Auf dem Handy bleibt sie reduziert: Name, Maße, ein Satz und der Weg zu den
-   Fotos. Bleibt man stehen, rastet das Bild auf ein ganzes Einzelbild ein.
+3. **Rundgang**: Scrollen spielt das Video vor und zurück, ruhig wie langsames Gehen (80 vh
+   Scrollweg pro Videosekunde). Beim Betreten eines Raums steigt sein Name groß über dem noch
+   laufenden Video auf. Dann hält das Video an, und der Inhalt scrollt in weißer Schrift direkt
+   über das Bild: Raum x von y, Fläche und Maße, Satz, Stichworte, Link „Alle Fotos und Plan“.
+   Danach folgen die Fotos groß, abwechselnd rechts und links (höchstens vier je Raum).
+   Angehalten wird nur, solange sich dabei etwas bewegt: Ist das letzte Foto oben hinaus, läuft
+   das Video weiter. Solange Text über dem Bild steht, wird es dunkler, und im Haltepunkt fährt
+   es langsam heran und wieder zurück (`ZOOM`, `DUNKEL` in `components/Rundgang.tsx`). Bleibt
+   man stehen, rastet das Bild auf ein ganzes Einzelbild ein. Auf dem Handy stehen über dem
+   Video nur Raumname und Maße.
 4. **Raumleiste** unten: ein Abschnitt je Raum, der sich mit dem Video füllt; Antippen springt
-   zum Raum. Auf dem Handy nur der Fortschritt, der Name steht in der Karte.
-5. **Raumansicht**: Blatt von rechts mit Satz, allen Fotos (Antippen öffnet sie groß, Pfeile
-   blättern), Text, Stichworten, bemaßtem Raumplan und Daten, dazu der Weg zum Raum davor und
-   danach.
+   zum Raum. Auf dem Handy nur der Fortschritt.
+5. **Raumansicht**: Der Knopf „Mehr zu diesem Raum“ (Rechner unten rechts, Handy unten mittig)
+   öffnet eine Lightbox, die weich auf- und zugeht: Satz, alle Fotos (Antippen öffnet sie groß,
+   Pfeile blättern), Text, Stichworte, bemaßter Raumplan und Daten, dazu der Weg zum Raum davor
+   und danach. Unten geht es zur **Gesamtansicht** des Objekts (`/de/<id>/expose`): alle Räume
+   mit Plan, Text und Fotos, Grundriss, Daten, Lage und Ansprechpartner, auch als PDF.
 6. **Abschluss**: Nach dem letzten Raum wird das Bild unscharf. Darüber stehen das Logo des
    Maklers und ein Knopf zurück auf seine Seite (`makler.website`), bei Beispielobjekten zurück
    zur Übersicht.
 
-### Zwei Darstellungen
+Oben auf der Startseite jedes Objekts führt ein Link zurück zur HomeView-Startseite.
 
-Schritt 3 bis 5 oben beschreiben die Darstellung **karte** (Standard). Daneben gibt es
-**film**. Auf der Startseite jedes Objekts steht unter „Rundgang starten“ die Auswahl
-„Ansicht: Mit Infokarte · Als Film“. Die Wahl landet im Link (`?darstellung=film`), so bleibt
-sie beim Neuladen und beim Teilen erhalten. Welche Ansicht ein Objekt von sich aus zeigt,
-steht in `"darstellung"` in der `objekt.json`.
+## Einreichungen, Konten und Verwaltung
 
-In der Darstellung **film**:
+So kommen neue Objekte zu HomeView, ohne dass Dateien per Mail hin und her gehen:
 
-- läuft das Video ruhiger (80 statt 55 vh Scrollweg pro Videosekunde);
-- steigt beim Betreten eines Raums sein Name groß über dem noch laufenden Video auf. Dann hält
-  das Video an, und der Inhalt scrollt in weißer Schrift direkt über das Bild: Raum x von y,
-  Fläche und Maße, Satz, Stichworte, Link „Alle Fotos und Plan“;
-- wird das Bild nur dunkler, solange Text darüber steht, und fährt im Haltepunkt langsam heran
-  und wieder zurück, gesteuert vom Scrollen (`ZOOM`, `DUNKEL` in `components/Rundgang.tsx`);
-- folgen die Fotos groß, abwechselnd rechts und links (höchstens vier je Raum). Der Haltepunkt
-  endet, wenn das letzte Foto oben hinaus ist;
-- öffnet ein Knopf „Mehr zu diesem Raum“ (Rechner unten rechts, Handy unten mittig) die
-  Raumansicht als Lightbox, die weich auf- und zugeht. Unten in der Lightbox geht es zur
-  **Gesamtansicht** des Objekts (`/de/<id>/expose`): alle Räume mit Plan, Text und Fotos,
-  Grundriss, Daten, Lage und Ansprechpartner, auch als PDF;
-- zeigt das Handy über dem Video nur Raumname und Maße, alles andere steckt in der Lightbox.
+1. **Anfrage** (`/de/anfrage`, verlinkt auf der Startseite): Kontaktdaten und ein paar Eckdaten
+   zum Objekt, noch keine Dateien.
+2. **Annehmen** in der Verwaltung (`/de/admin`): legt ein Makler-Konto an (wenn es für die
+   E-Mail noch keins gibt) und darin ein Projekt mit den Angaben aus der Anfrage. Das
+   Startpasswort steht genau einmal auf dem Bildschirm und muss dem Makler weitergegeben werden,
+   solange kein Mail-Dienst angebunden ist. Konten lassen sich auch von Hand anlegen; selbst
+   registrieren kann sich niemand.
+3. **Projekt ausfüllen** im Konto (`/de/konto`): alle Angaben für die `objekt.json`
+   (Texte, Adresse, Preise, Eckdaten, Stockwerke, Räume mit Maßen, Text und Stichworten,
+   Nebenräume, Ansprechpartner, Farbe), dazu Video, Fotos je Raum, Logo, Porträt und
+   Unterlagen. Speichert von selbst. Dateien gehen in Stücken von 4 MB hoch; bricht die
+   Verbindung ab, wählt man dieselbe Datei noch einmal und es geht an der Stelle weiter.
+   Mit Konto legt der Makler weitere Projekte direkt an.
+4. **Einreichen**: geht erst, wenn das Nötige da ist (Titel, Ort, Preis, Fläche, Zimmer,
+   Räume mit Maßen, Video, alle Uploads fertig). Bis der Admin auf „In Arbeit“ stellt, kann
+   der Makler noch ändern.
+5. **ZIP** in der Verwaltung: wird beim Herunterladen gebaut und enthält `objekt.json`
+   (fertig im Format von `lib/objekt.ts`), `ANLEITUNG.md` mit den Schritten zum Fertigmachen
+   und den offenen Punkten, Video, Fotos mit festen Namen, Logo, Unterlagen und alle Eingaben
+   als `einreichung.json`. Das ZIP an Claude geben und „mach den Rundgang fertig“ sagen reicht.
+   Offen bleibt, was nur mit dem Video geht: Einzelbilder, Zeiten der Räume, Lage der Räume im
+   Grundriss, Koordinaten, englische Texte.
+6. **Online**: Rundgang veröffentlichen, dann in der Verwaltung den Stand „Online“ mit seiner
+   ID setzen. Der Makler sieht im Konto den Link und die Zahlen.
+
+Stände für den Makler: Entwurf, Eingereicht, In Arbeit, Online. Die Verwaltung hat außerdem
+die Kontaktliste aller Anfragen und Konten (auch als CSV) und ordnet Konten Rundgänge zu.
+
+**Zahlen im Konto**: Aufrufe (gesamt und 30 Tage), wie weit geschaut wird (Anteil je Raum und
+bis zum Ende), Klicks auf den Knopf zur Seite des Maklers, Handy oder Rechner. Der Rundgang
+meldet das an `/api/statistik`, ohne Cookies und ohne IP-Adressen; jeder Seitenaufruf bekommt
+eine zufällige Kennung, die nur für ihn gilt.
+
+### Einrichten
+
+```
+npm run passwort -- "<admin-passwort>"
+```
+
+gibt `ADMIN_PASSWORT_HASH` und ein frisches `HOMEVIEW_GEHEIMNIS` aus. Beides zusammen mit
+`ADMIN_EMAIL` als Umgebungsvariablen setzen (Vercel oder `.env.local`), nie ins Repository.
+Ein neues Geheimnis meldet alle ab.
+
+### Speicher
+
+Alles läuft über `lib/speicher/` (Schnittstelle `Speicher`). Eingebaut ist der Treiber `lokal`:
+Dateien unter `.daten/` (oder `HOMEVIEW_DATEN`). Das reicht für die Entwicklung und für einen
+eigenen Server. **Auf Vercel bleibt die Platte nicht erhalten**: Dort zeigen Anfrage, Konto und
+Verwaltung „Speicher nicht eingerichtet“, bis ein zweiter Treiber da ist (z. B. Supabase
+Storage, Vercel Blob oder S3). Dafür eine Datei in `lib/speicher/` anlegen, die die
+Schnittstelle umsetzt, in `speicher()` eintragen und mit `HOMEVIEW_SPEICHER` wählen. Die
+Uploads sind schon auf 4 MB je Anfrage ausgelegt, das passt zu Vercel.
+
+### Benachrichtigung
+
+`lib/benachrichtigung.ts` meldet neue Anfragen und Einreichungen. Solange kein Mail-Dienst
+angebunden ist, steht die Meldung nur im Server-Log.
+
+### Adressen
+
+`/de/anfrage`, `/de/anmelden`, `/de/konto`, `/de/admin`. Rundgänge dürfen deshalb nicht
+`anfrage`, `anmelden`, `konto` oder `admin` heißen.
 
 ## Neues Objekt
 
@@ -133,7 +185,6 @@ Texte sind immer `{ "de": "…", "en": "…" }`. Längen in Metern.
 |---|---|
 | `id`, `demo` | Ordnername; `demo: true` blendet „Beispielobjekt, alle Angaben erfunden“ ein |
 | `akzent` | Akzentfarbe des Maklers (Knöpfe, Raumplan) |
-| `darstellung` | `karte` (Standard) oder `film`, siehe „Zwei Darstellungen“ |
 | `titel`, `kurz`, `beschreibung` | Überschrift, ein Satz, Fließtext |
 | `adresse` | `strasse`, `plz`, `ort`, `stadtteil` |
 | `angebot` | Kauf: `art: "kauf"`, `kaufpreis`, optional `hausgeld`, `provision`. Miete: `art: "miete"`, `kaltmiete`, `nebenkosten`, `heizkosten`, `kaution`, `provision` |
