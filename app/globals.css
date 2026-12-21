@@ -523,6 +523,281 @@ p {
   transform: translateX(4px);
 }
 
+.abschluss .textknopf {
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  font-size: 14px;
+  color: var(--leise);
+  cursor: pointer;
+}
+.abschluss .textknopf:hover {
+  color: var(--tinte);
+}
+
+/* ---------- Inserat am Ende: alles wie in einer Anzeige ---------- */
+.inserat {
+  position: relative;
+  z-index: 3;
+  background: var(--grund);
+  color: var(--tinte);
+  padding: clamp(28px, 5vw, 64px) var(--rand) 120px;
+}
+.ins-innen {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+.ins-galerie {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  aspect-ratio: 2.4;
+}
+.ins-galerie[data-anzahl="0"] {
+  grid-template-columns: 1fr;
+}
+.ins-galerie[data-anzahl="1"],
+.ins-galerie[data-anzahl="2"] {
+  grid-template-columns: 2fr 1fr;
+}
+.ins-bild {
+  position: relative;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--flaeche);
+  cursor: zoom-in;
+}
+.ins-bild img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.2s;
+}
+.ins-bild:hover img {
+  opacity: 0.9;
+}
+.ins-titelbild {
+  grid-row: 1 / -1;
+}
+.ins-galerie[data-anzahl="1"] .ins-bild:not(.ins-titelbild) {
+  grid-row: 1 / -1;
+}
+.ins-mehr {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  background: rgb(20 20 20 / 0.48);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+}
+.ins-raster {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+  margin-top: clamp(28px, 4vw, 44px);
+}
+.ins-ort {
+  color: var(--leise);
+  font-size: 15px;
+}
+.ins-titel {
+  margin-top: 6px;
+  font-size: clamp(28px, 3.4vw, 42px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+.ins-kern {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px clamp(28px, 5vw, 64px);
+  margin: 26px 0 0;
+  padding: 20px 0;
+  border-top: 1px solid var(--linie);
+  border-bottom: 1px solid var(--linie);
+}
+.ins-kern dt {
+  color: var(--leise);
+  font-size: 14px;
+}
+.ins-kern dd {
+  margin: 2px 0 0;
+  font-size: clamp(24px, 2.6vw, 32px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.ins-block {
+  margin-top: 40px;
+}
+.ins-block h3 {
+  margin-bottom: 12px;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.ins-text {
+  max-width: 40em;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+.ins-klein {
+  margin-top: 12px;
+  font-size: 14px;
+}
+.inserat .ausstattung li {
+  padding: 8px 0;
+  border-top: 1px solid var(--linie);
+}
+.ins-raeume {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+.ins-raeume th {
+  padding: 8px 12px 8px 0;
+  color: var(--leise);
+  font-size: 13px;
+  font-weight: 400;
+  text-align: left;
+}
+.ins-raeume td {
+  padding: 10px 12px 10px 0;
+  border-top: 1px solid var(--linie);
+}
+.ins-raeume .zahl {
+  text-align: right;
+  padding-right: 0;
+}
+.ins-raeume button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--tinte);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--linie);
+  cursor: pointer;
+}
+.ins-raeume button:hover {
+  text-decoration-color: currentColor;
+}
+.ins-plaene {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 28px;
+}
+.ins-plaene figure {
+  margin: 0;
+}
+.ins-plaene .grundriss {
+  max-height: 460px;
+}
+.ins-plaene figcaption {
+  margin-top: 8px;
+  color: var(--leise);
+  font-size: 14px;
+}
+.ins-kontakt {
+  position: sticky;
+  top: 24px;
+}
+.ins-kontakt-innen {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  padding-top: 18px;
+  border-top: 2px solid var(--tinte);
+}
+.ins-logo {
+  max-height: 48px;
+  max-width: 220px;
+  width: auto;
+  margin-bottom: 14px;
+}
+.ins-firma {
+  margin-bottom: 10px;
+  font-size: 20px;
+  font-weight: 600;
+}
+.ins-kontakt h3 {
+  color: var(--leise);
+  font-size: 14px;
+  font-weight: 400;
+}
+.ins-name {
+  font-size: 19px;
+  font-weight: 500;
+}
+.ins-wege {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  width: 100%;
+  margin-top: 16px;
+}
+.ins-wege .haupt {
+  width: 100%;
+}
+.ins-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin-top: 18px;
+  font-size: 14px;
+}
+.ins-links a,
+.ins-links button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--leise);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--linie);
+  cursor: pointer;
+}
+.ins-links a:hover,
+.ins-links button:hover {
+  color: var(--tinte);
+}
+@media (max-width: 900px) {
+  .ins-raster {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ins-kontakt {
+    position: static;
+  }
+}
+@media (max-width: 640px) {
+  .inserat {
+    padding-top: 0;
+  }
+  .ins-galerie {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    aspect-ratio: auto;
+    margin: 0 calc(-1 * var(--rand));
+    padding: 0 var(--rand);
+  }
+  .ins-bild {
+    flex: 0 0 82%;
+    aspect-ratio: 4 / 3;
+    scroll-snap-align: center;
+  }
+}
+
 /* Hinweis beim Versuch weiterzuscrollen, solange der Rundgang lädt */
 .lade-hinweis {
   position: absolute;
@@ -2896,6 +3171,15 @@ html.gesperrt {
   white-space: nowrap;
   pointer-events: none;
 }
+.p-verlauf-wert[data-seite="rechts"] {
+  transform: translate(-100%, calc(-100% - 8px));
+}
+.p-verlauf-wert[data-seite="links"] {
+  transform: translate(0, calc(-100% - 8px));
+}
+.app .p-verlauf-wert {
+  border-radius: 8px;
+}
 .p-verlauf-wert strong {
   font-weight: 500;
 }
@@ -3056,4 +3340,301 @@ html.gesperrt {
     padding-left: 18px;
     padding-right: 18px;
   }
+}
+
+/* ---------- Konto und Verwaltung: Boxen statt Linien (Ausnahme in gestaltung/verboten.md) ---------- */
+.app {
+  --box-rand: rgb(20 20 20 / 0.09);
+  --box-trenn: rgb(20 20 20 / 0.06);
+  background: var(--flaeche);
+}
+.app .app-leiste {
+  background: #fff;
+  border-right: 0;
+}
+.app .app-leiste nav a {
+  border-left: 0;
+  border-radius: 8px;
+}
+.app .app-leiste nav a:hover {
+  background: var(--flaeche);
+}
+.app .app-leiste nav a[aria-current="page"] {
+  background: color-mix(in srgb, var(--akzent) 10%, #fff);
+  color: var(--akzent);
+}
+.app .app-wer {
+  border-top: 0;
+  padding-top: 0;
+}
+.app .app-kopf {
+  border-bottom: 0;
+  margin-bottom: 8px;
+  padding-bottom: 18px;
+}
+
+/* Die Box */
+.app .p-box,
+.app .p-tabelle-rahmen,
+.app .p-leer,
+.app .p-kennzahlen > *,
+.app .p-verlauf,
+.app .p-daten,
+.app .p-formular-inhalt .p-abschnitt,
+.app .p-fehler:not(small),
+.app .p-ok,
+.app .p-hinweis,
+.app .p-passwort {
+  border: 1px solid var(--box-rand);
+  border-radius: 10px;
+  background: #fff;
+}
+
+/* Kennzahlen */
+.app .p-kennzahlen {
+  gap: 12px;
+}
+.app .p-kennzahlen > * {
+  padding: 16px 18px 18px;
+}
+.app .p-kennzahlen > a:hover {
+  border-color: rgb(20 20 20 / 0.22);
+}
+.app .p-kennzahlen > a:hover .p-kz-name {
+  text-decoration: none;
+}
+
+/* Bereiche */
+.app .p-bereich {
+  margin-top: 36px;
+}
+.app .p-bereich > h2 + *,
+.app .p-bereich > .p-bereich-kopf + *,
+.app .p-bereich > .p-leise + * {
+  margin-top: 12px;
+}
+.app .p-box {
+  padding: 22px 24px;
+}
+
+/* Tabellen in der Box: Kopf grau, Zeilen nur leicht getrennt */
+.app .p-tabelle-rahmen {
+  margin-top: 12px;
+  overflow: hidden;
+  overflow-x: auto;
+}
+.app .p-tabelle th {
+  padding-top: 12px;
+  padding-bottom: 12px;
+  border-bottom: 0;
+  background: #faf9f7;
+}
+.app .p-tabelle td {
+  border-bottom: 0;
+  border-top: 1px solid var(--box-trenn);
+}
+.app .p-tabelle td:first-child,
+.app .p-tabelle th:first-child {
+  padding-left: 20px;
+}
+.app .p-tabelle td:last-child,
+.app .p-tabelle th:last-child {
+  padding-right: 20px;
+}
+.app .p-tabelle tr.p-klickbar:hover td,
+.app .p-tabelle tr[aria-selected="true"] td {
+  background: #faf9f7;
+}
+.app .p-leer {
+  margin-top: 12px;
+  padding: 22px 24px;
+}
+
+/* Reiter als Schalter in einer Box */
+.app .p-werkzeug {
+  align-items: center;
+  margin-bottom: 0;
+}
+.app .app-reiter {
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--box-rand);
+  border-bottom: 1px solid var(--box-rand);
+  border-radius: 10px;
+  background: #fff;
+}
+.app .app-reiter button {
+  margin: 0;
+  padding: 7px 14px;
+  border: 0;
+  border-radius: 7px;
+}
+.app .app-reiter button[aria-selected="true"] {
+  background: var(--flaeche);
+}
+.app .p-suche input {
+  border-color: var(--box-rand);
+  border-radius: 10px;
+  background: #fff;
+}
+
+/* Angaben als Box mit Zeilen */
+.app .p-daten {
+  padding: 4px 18px;
+}
+.app .p-daten > div {
+  border-bottom: 0;
+  border-top: 1px solid var(--box-trenn);
+}
+.app .p-daten > div:first-child {
+  border-top: 0;
+}
+
+/* Meldungen als Box */
+.app .p-fehler:not(small),
+.app .p-ok,
+.app .p-hinweis,
+.app .p-passwort {
+  padding: 14px 18px;
+}
+.app .p-fehler:not(small) {
+  border-color: rgb(179 38 30 / 0.35);
+}
+.app .p-ok,
+.app .p-passwort {
+  border-color: color-mix(in srgb, var(--akzent) 40%, transparent);
+}
+
+/* Verlauf */
+.app .p-verlauf {
+  max-width: none;
+  padding: 18px 20px 14px;
+}
+
+/* Detailblatt: grauer Grund, Inhalte in Boxen */
+.app .p-seitenblatt {
+  background: var(--flaeche);
+}
+.app .p-seitenblatt-kopf,
+.app .p-seitenblatt-fuss {
+  border: 0;
+  background: #fff;
+}
+.app .p-seitenblatt-inhalt h3 {
+  margin-top: 22px;
+  margin-bottom: 8px;
+}
+.app .p-seitenblatt-inhalt .p-nachricht,
+.app .p-seitenblatt-inhalt .p-haken,
+.app .p-seitenblatt-inhalt .p-verweisliste,
+.app .p-seitenblatt-inhalt .p-staende,
+.app .p-seitenblatt-inhalt .p-online,
+.app .p-seitenblatt-inhalt > .p-formular {
+  margin-top: 0;
+  padding: 14px 18px;
+  border: 1px solid var(--box-rand);
+  border-radius: 10px;
+  background: #fff;
+}
+.app .p-seitenblatt-inhalt > .p-formular {
+  margin-top: 18px;
+}
+.app .p-staende + .p-online {
+  margin-top: 8px;
+}
+.app .p-haken li,
+.app .p-verweisliste li {
+  border-bottom: 0;
+  border-top: 1px solid var(--box-trenn);
+}
+.app .p-haken li:first-child,
+.app .p-verweisliste li:first-child {
+  border-top: 0;
+}
+.app .p-verweise {
+  margin-top: 14px;
+}
+
+/* Projektformular: jeder Abschnitt eine Box, Räume als Box in der Box */
+.app .p-formular-inhalt .p-abschnitt {
+  margin-top: 16px;
+  padding: 26px 28px 30px;
+}
+.app .p-formular-inhalt > .p-abschnitt:first-child,
+.app .p-formular-inhalt > fieldset > .p-abschnitt:first-child {
+  margin-top: 0;
+  padding-top: 26px;
+  border: 1px solid var(--box-rand);
+}
+.app .p-formular-inhalt .p-abschnitt h2 {
+  font-size: 22px;
+}
+.app .p-abschnitte a {
+  border-left: 0;
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+.app .p-abschnitte a:hover {
+  background: rgb(20 20 20 / 0.04);
+}
+.app .p-abschnitte a[aria-current="location"] {
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--box-rand);
+}
+.app .p-raeume {
+  display: grid;
+  gap: 12px;
+}
+.app .p-raum,
+.app .p-raum:last-child {
+  padding: 18px 20px 22px;
+  border: 0;
+  border-radius: 8px;
+  background: #faf9f7;
+}
+.app .p-datei,
+.app .p-datei:last-child {
+  border: 0;
+  padding: 6px 0;
+}
+.app .portal input:not([type="radio"]):not([type="checkbox"]):not([type="color"]),
+.app.portal input:not([type="radio"]):not([type="checkbox"]):not([type="color"]),
+.app.portal select,
+.app.portal textarea {
+  border-radius: 8px;
+  background: #fff;
+}
+.app .p-speicher {
+  border: 0;
+}
+
+@media (max-width: 960px) {
+  .app .app-leiste {
+    border-bottom: 0;
+  }
+  .app .p-abschnitte {
+    gap: 4px;
+    border-bottom: 0;
+  }
+  .app .p-abschnitte a {
+    margin-bottom: 0;
+    border-bottom: 0;
+  }
+}
+@media (max-width: 760px) {
+  .app .p-formular-inhalt .p-abschnitt {
+    padding: 20px 18px 24px;
+  }
+  .app .p-box {
+    padding: 18px;
+  }
+}
+.app .p-unter-box {
+  margin-top: 10px;
+}
+.app .p-box > .p-formular {
+  margin-top: 0;
+}
+.app .p-box .p-zeile:last-child {
+  margin-top: 22px;
 }

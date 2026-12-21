@@ -35,6 +35,7 @@ const RUND_ERLAUBT = [
   /raumleiste/, /abschluss/, /\.marke(?![\w-])/, /lade-hinweis/, // über dem Video
   /\.blatt(?![\w-])/, /\.overlay/, /termin/,                           // Dialoge
   /\.verwaltung/,                                             // interne Seite, abgeschaltet
+  /^\.app[\s.-]/m,                                            // Konto und Verwaltung: Boxen
 ];
 
 test("keine runden, hinterlegten Info-Blöcke (Regel 1 bis 5)", () => {

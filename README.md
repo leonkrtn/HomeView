@@ -82,7 +82,14 @@ die API-Routen ebenso.
    mit Plan, Text und Fotos, Grundriss, Daten, Lage und Ansprechpartner, auch als PDF.
 6. **Abschluss**: Nach dem letzten Raum wird das Bild unscharf. Darüber stehen das Logo des
    Maklers und ein Knopf zurück auf seine Seite (`makler.website`), bei Beispielobjekten zurück
-   zur Übersicht.
+   zur Übersicht, darunter „Alle Angaben zum Objekt“ und „Rundgang von vorn“.
+7. **Inserat**: Scrollt man weiter, schiebt sich eine Seite wie aus einem normalen Inserat über
+   das unscharfe Bild (`components/Inserat.tsx`): Standbild und die ersten Fotos oben (Antippen
+   öffnet sie groß, die Pfeile blättern durch alle Fotos des Objekts), Adresse, Titel, Preis,
+   Zimmer und Fläche, Kosten, Eckdaten mit Energieausweis, Beschreibung, Ausstattung, Räume im
+   Überblick (öffnen die Raumansicht), Grundriss je Geschoss und Lage. Rechts steht der
+   Ansprechpartner mit Anrufen, E-Mail und Website und bleibt beim Scrollen stehen; am Handy
+   kommt er nach den Angaben.
 
 Oben auf der Startseite jedes Objekts führt ein Link zurück zur HomeView-Startseite.
 
@@ -118,7 +125,9 @@ So kommen neue Objekte zu HomeView, ohne dass Dateien per Mail hin und her gehen
 Stände für den Makler: Entwurf, Eingereicht, In Arbeit, Online.
 
 **Aufbau der Ansichten.** Verwaltung und Konto haben links eine Seitenleiste (am Handy eine
-Leiste oben), jede Seite einen Kopf mit Titel und Hauptaktion, Listen sind Tabellen.
+Leiste oben), jede Seite einen Kopf mit Titel und Hauptaktion, Listen sind Tabellen. Inhalte
+stehen in weißen Boxen mit leichter Rundung auf hellgrauem Grund, ohne lose Trennlinien (die
+Ausnahme ist in `gestaltung/verboten.md` unter Regel 5 festgehalten).
 
 - Verwaltung: Übersicht (Kennzahlen, was zu erledigen ist, die älteste Sache zuerst, Entwürfe der
   Makler), Anfragen, Projekte, Konten. Ein Klick auf eine Zeile öffnet rechts ein Blatt mit allen

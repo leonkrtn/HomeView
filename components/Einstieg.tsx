@@ -15,7 +15,7 @@ interface Props {
 }
 
 /** Standbild des größten Raums aus dem Video (gehört sicher zur selben Wohnung). */
-function titelbild(o: Objekt, frames: FramesMeta) {
+export function titelbild(o: Objekt, frames: FramesMeta) {
   const raeume = [...o.raeume].sort((a, b) => flaeche(b.form) - flaeche(a.form));
   const r = raeume.find((x) => frames.halt?.[x.id]?.varianten.includes("quer"));
   return r ? { src: haltUrl(o.id, "quer", r.id), raum: r } : null;

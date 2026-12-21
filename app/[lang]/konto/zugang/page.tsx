@@ -20,12 +20,12 @@ export default async function Seite({ params }: { params: Promise<{ lang: string
           <div><dt>E-Mail für die Anmeldung</dt><dd>{konto.email}</dd></div>
           {konto.letzteAnmeldung && <div><dt>Letzte Anmeldung</dt><dd>{datumZeit(konto.letzteAnmeldung)}</dd></div>}
         </dl>
-        <p className="p-leise">Soll sich etwas davon ändern, schreiben Sie uns kurz.</p>
+        <p className="p-leise p-unter-box">Soll sich etwas davon ändern, schreiben Sie uns kurz.</p>
       </section>
       <section className="p-bereich">
         <h2>Passwort ändern</h2>
         <p className="p-leise">Danach sind alle anderen Geräte abgemeldet.</p>
-        <PasswortAendern />
+        <div className="p-box p-schmal"><PasswortAendern /></div>
       </section>
     </KontoSeite>
   );

@@ -22,6 +22,13 @@ oder jedem neuen Block diese Liste einmal durchgehen.
 5. **Runde, gefüllte Flächen nur für:** Knöpfe, Bilder und Elemente, die über dem Video schweben
    (Raumkarte, Raumleiste, Abschluss, Makler-Logo, Ladehinweis) sowie Dialoge. Sonst nichts.
    Neue Ausnahmen kommen erst in diese Liste und in den Test, dann in den Code.
+
+   **Ausnahme: Konto und Verwaltung** (alles hinter der Anmeldung, im Rahmen `.app`). Dort ist
+   die Seite ein Werkzeug, kein Schaufenster: Inhalte stehen in weißen Boxen mit leichter
+   Rundung (8 bis 10 px) und feinem Rand auf hellgrauem Grund, statt von losen Linien getrennt
+   zu werden. Tabellen, Kennzahlen, Formularabschnitte und Meldungen sind je eine Box. Auch dort
+   bleiben verboten: Pillen und Chips für Stichworte, farbige Kacheln, Schatten, Verläufe und
+   mehr als eine Box in einer Box in einer Box.
 6. **Keine Schatten auf Elementen, die auf weißem Grund liegen.** Schatten nur, wo etwas über
    dem Video oder über einer Abdunklung schwebt.
 7. **Keine Rahmen um Rahmen.** Kein Kasten in einem Kasten in einem Kasten.
