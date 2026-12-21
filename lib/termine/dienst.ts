@@ -5,6 +5,7 @@ import { t } from "@/lib/objekt";
 import { freieSlots, STANDARD_REGELN, type Regel, type Zeitraum, type Tag } from "./slots";
 import { supabaseAktiv, dienstClient, TERMIN_FELDER, type MaklerZeile, type TerminZeile } from "./supabase";
 import { sendeWebhook } from "./webhook";
+import { meldeAnOnOffice } from "@/lib/onoffice/abgleich";
 
 export interface Verfuegbar {
   demo: boolean;
@@ -120,7 +121,10 @@ export async function bucheTermin(a: Anfrage): Promise<{ ok: true; demo: boolean
     return { ok: false, fehler: "Speichern fehlgeschlagen", status: 500 };
   }
   const { storno_token, ...termin } = data as unknown as TerminZeile & { storno_token: string };
-  await sendeWebhook(m, "termin.angefragt", termin);
+  await Promise.all([
+    sendeWebhook(m, "termin.angefragt", termin),
+    meldeAnOnOffice(m, "termin.angefragt", termin, z.objekt),
+  ]);
   return { ok: true, demo: false, id: termin.id, absagen: storno_token };
 }
 
@@ -134,9 +138,14 @@ export async function setzeStatus(maklerId: string, terminId: string, status: Te
     .select(TERMIN_FELDER)
     .maybeSingle();
   if (error || !data) return null;
-  const { data: m } = await db.from("makler").select("webhook_url, webhook_secret").eq("id", maklerId).single();
-  if (m) await sendeWebhook(m, status === "abgesagt" ? "termin.abgesagt" : status === "bestaetigt" ? "termin.bestaetigt" : "termin.angefragt", data as TerminZeile);
-  return data as TerminZeile;
+  const { data: m } = await db.from("makler").select("id, zeitzone, webhook_url, webhook_secret").eq("id", maklerId).single();
+  const termin = data as TerminZeile;
+  const ereignis = status === "abgesagt" ? "termin.abgesagt" : status === "bestaetigt" ? "termin.bestaetigt" : "termin.angefragt";
+  if (m) {
+    const objekt = (await ladeObjekt(termin.objekt_id))?.objekt ?? null;
+    await Promise.all([sendeWebhook(m, ereignis, termin), meldeAnOnOffice(m, ereignis, termin, objekt)]);
+  }
+  return termin;
 }
 
 export async function storniere(token: string) {

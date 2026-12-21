@@ -1,3 +1,4 @@
+import { termineAn, ausgeschaltet } from "@/lib/funktionen";
 import { dienstClient, supabaseAktiv } from "@/lib/termine/supabase";
 import { belegteZeiten } from "@/lib/termine/ical";
 import { lokalZuUtc } from "@/lib/termine/zeit";
@@ -10,6 +11,7 @@ export const maxDuration = 60;
  * Läuft per Vercel Cron (vercel.json) und ist mit CRON_SECRET geschützt.
  */
 export async function GET(req: Request) {
+  if (!termineAn) return ausgeschaltet();
   const geheim = process.env.CRON_SECRET;
   if (!geheim || req.headers.get("authorization") !== `Bearer ${geheim}`) return new Response("nicht berechtigt", { status: 401 });
   if (!supabaseAktiv()) return Response.json({ ok: true, demo: true });

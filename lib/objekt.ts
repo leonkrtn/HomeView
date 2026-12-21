@@ -7,9 +7,6 @@ export const SPRACHEN: Sprache[] = ["de", "en"];
 /** Zweisprachiger Text. */
 export type T = { de: string; en: string };
 
-export type Design = "magazin" | "bauplan" | "wohnlich" | "mix";
-export const DESIGNS: Design[] = ["magazin", "bauplan", "wohnlich", "mix"];
-
 /** Punkt im Grundriss, in Metern. */
 export type Punkt = [number, number];
 
@@ -73,13 +70,14 @@ export interface Makler {
   email?: string;
   foto?: string;
   logo?: string;
+  /** Seite des Maklers, auf die der Knopf am Ende des Rundgangs zurückführt (am besten die Exposé-Seite des Objekts). */
+  website?: string;
 }
 
 export interface Objekt {
   id: string;
   demo?: boolean;
-  design: Design;
-  /** Akzentfarbe des Maklers, überschreibt die des Designs. */
+  /** Akzentfarbe des Maklers (Knöpfe, Fortschritt, Raumplan). */
   akzent?: string;
   titel: T;
   kurz: T;
@@ -104,6 +102,8 @@ export interface Objekt {
   lage: { lat: number; lng: number; radius: number; text: T; wege: Weg[] };
   makler: Makler;
   termine?: { dauer?: number };
+  /** Zuordnung zum Objekt in onOffice: Datensatz-ID oder externe Objektnummer. */
+  onoffice?: { id?: number; objektnr?: string };
   quellen?: T;
 }
 

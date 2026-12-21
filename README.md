@@ -4,25 +4,28 @@ Next.js-Website mit scrollgesteuerten Video-Rundgängen durch Wohnungen und Häu
 ein Ordner mit einem Datenblatt (`objekt.json`), Einzelbildern aus dem Video und Raumfotos. Seiten,
 Exposé und Terminbuchung entstehen daraus automatisch, auf Deutsch und Englisch.
 
-Die vier Objekte unter `public/objekte/` sind Beispiele mit erfundenen Angaben, jedes in einem
-der vier Designs. Videos und Fotos stammen von Pexels (freie Lizenz); die Fotos zeigen andere
+Die vier Objekte unter `public/objekte/` sind Beispiele mit erfundenen Angaben. Videos und Fotos stammen von Pexels (freie Lizenz); die Fotos zeigen andere
 Wohnungen als die Videos.
 
 ```
-app/[lang]/page.tsx                  Startseite mit Video und Vorschauen /de, /en
-app/[lang]/[objekt]/page.tsx         Rundgang                           /de/<id>
-app/[lang]/[objekt]/expose/page.tsx  Exposé zum Drucken bzw. als PDF    /de/<id>/expose
-app/[lang]/verwaltung/page.tsx       Terminverwaltung für Makler        /de/verwaltung
-app/api/…                            Termine, Kalender-Feed, REST-API, Cron
-components/Rundgang.tsx              Tour-Engine (Canvas, Scroll, Haltepunkte, Blätter, Laden)
-components/Einstieg.tsx              Fakten-Seite, je Design ein eigener Aufbau
+app/[lang]/page.tsx                  HomeView-Startseite für Makler      /de, /en
+app/[lang]/[objekt]/page.tsx         Rundgang                            /de/<id>
+app/[lang]/[objekt]/expose/page.tsx  Exposé zum Drucken (nicht verlinkt) /de/<id>/expose
+app/[lang]/verwaltung/page.tsx       Terminverwaltung (ausgeschaltet)    /de/verwaltung
+app/api/…                            Termine, Kalender-Feed, REST-API, Cron (ausgeschaltet)
+components/Rundgang.tsx              Tour-Engine (Canvas, Scroll, Haltepunkte, Karte, Raumleiste, Abschluss)
+components/Einstieg.tsx              Startseite des Objekts
 components/Grundriss.tsx             Grundriss und bemaßter Raumplan aus Raumpolygonen
 lib/objekt.ts                        Datentypen und Hilfsfunktionen
+lib/startseite.ts                    Texte der HomeView-Startseite, Kontaktadresse
+lib/funktionen.ts                    Schalter für Funktionen, die im ersten Schritt aus sind
 lib/termine/                         freie Zeiten, Buchung, Supabase, Webhooks, iCal
-supabase/                            Migration und Beispieldaten
+lib/onoffice/                        Anbindung an onOffice enterprise
+supabase/                            Migrationen und Beispieldaten
+tests/                               Tests der onOffice-Anbindung (npm test)
 tools/frames.sh                      Video → WebP-Einzelbilder in drei Varianten
 tools/haltepunkte.py                 schärfstes Standbild je Raum
-tools/vorschau.js                    Vorschaubilder der Fakten-Seiten für die Startseite
+tools/onoffice.ts                    Verbindung zu onOffice prüfen, Objektdaten übernehmen
 public/objekte/<id>/                 objekt.json, frames/, fotos/
 ```
 
@@ -32,29 +35,43 @@ public/objekte/<id>/                 objekt.json, frames/, fotos/
 npm install
 npm run dev        # http://localhost:3000
 npm run build && npm start
+npm test           # Tests der onOffice-Anbindung, ohne Netz
 ```
 
-Ohne Supabase-Zugangsdaten läuft alles im Demo-Modus: Termine lassen sich auswählen und
-„buchen“, werden aber nicht gespeichert.
+### Was im ersten Schritt an ist
+
+Besucher kommen über einen Link des Maklers auf den Rundgang und sehen Startseite, Räume, Infos
+und Fotos. Mehr nicht: Terminbuchung, Verwaltung und alle Termin-Schnittstellen (REST, Kalender,
+Webhook, onOffice) sind im Code fertig, aber ausgeschaltet. Die Verwaltung antwortet mit 404,
+die API-Routen ebenso.
+
+| Umgebungsvariable | Wirkung |
+|---|---|
+| `HOMEVIEW_TERMINE=an` | schaltet Terminbuchung (Knopf im Abschluss des Rundgangs), Verwaltung und alle Termin-Schnittstellen ein; braucht Supabase, siehe unten |
+| `NEXT_PUBLIC_KONTAKT_EMAIL` | Kontaktadresse auf der HomeView-Startseite; ohne sie steht dort `kontakt@example.com` |
 
 ## Ablauf des Rundgangs
 
-1. **Fakten-Seite** auf weißem Grund, je Design anders aufgebaut. Unten ein flacher Ladebalken,
-   der den echten Ladestand zeigt und bei 100 % verschwindet. Wer weiterscrollen will, bevor
-   35 % geladen sind, sieht kurz einen Hinweis darüber.
-2. **Übergang**: Sobald das Ende der Fakten-Seite in der oberen Bildhälfte steht, blendet das
-   Weiß in das scharfe Video über.
-3. **Rundgang**: Scrollen spielt das Video vor und zurück. In jedem Raum hält die Tour auf einem
-   scharfen Standbild an. Name, m² und Maße stehen in einem deckenden Block am Rand, darüber
-   Satz, Stichworte und Foto, solange man im Raum ist. Magazin und Magazin und Plan zeigen die
-   Infos rechts, Bauplan und Wohnlich links, der kleine Grundriss steht auf der anderen Seite.
-   Auf dem Handy nur das Wichtigste.
-4. **Raum im Detail**: deckendes Blatt am Rand mit bemaßtem Raumplan, Daten, längerem Text und
-   allen Fotos untereinander (Antippen öffnet sie groß). Das Video bleibt daneben scharf.
-5. **Grundriss**: klein mit mitlaufendem Punkt, groß mit Geschoss-Umschalter; Antippen eines
-   Raums springt dorthin.
-6. **Ende**: zurück ins Weiß, dann großer Preis, alle Daten, Grundrisse, Lage mit Karte,
-   Terminbuchung, Makler und Exposé.
+1. **Startseite des Objekts** auf weißem Grund: Logo des Maklers, Ort, Titel, ein Satz, großes
+   Standbild aus dem Video, Preis, Eckdaten, Beschreibung und Ausstattung. Der Knopf „Rundgang
+   starten“ zeigt beim Laden den echten Fortschritt und fährt danach sanft in den ersten Raum.
+   Wer weiterscrollen will, bevor 35 % geladen sind, sieht kurz einen Hinweis.
+2. **Übergang**: Sobald das Ende der Startseite in der oberen Bildhälfte steht, blendet das
+   Weiß in das Video über.
+3. **Rundgang**: Scrollen spielt das Video vor und zurück. In jedem Raum hält die Tour lange auf
+   einem scharfen Standbild an (`HALT_VH` in `components/Rundgang.tsx`). Unten rechts steht die
+   Infokarte mit Raum x von y, Name, Fläche und Maßen. Kurz vor dem Haltepunkt klappt sie auf:
+   Satz, Stichworte und drei Fotos. Die ganze Karte ist ein Knopf, unten steht „Fotos und
+   Details“ mit der Anzahl der Fotos. Auf dem Handy bleibt die Karte reduziert: Name, Maße, ein
+   Satz und der Weg zu den Fotos.
+4. **Raumleiste** unten: ein Abschnitt je Raum, der sich mit dem Video füllt; Antippen springt
+   zum Raum. Auf dem Handy nur der Fortschritt, der Name steht in der Karte.
+5. **Raumansicht**: Blatt von rechts mit Satz, allen Fotos (Antippen öffnet sie groß, Pfeile
+   blättern), Text, Stichworten, bemaßtem Raumplan und Daten, dazu der Weg zum Raum davor und
+   danach.
+6. **Abschluss**: Nach dem letzten Raum wird das Bild unscharf. Darüber stehen das Logo des
+   Maklers und ein Knopf zurück auf seine Seite (`makler.website`), bei Beispielobjekten zurück
+   zur Übersicht.
 
 ## Neues Objekt
 
@@ -73,9 +90,12 @@ Ohne Supabase-Zugangsdaten läuft alles im Demo-Modus: Termine lassen sich ausw�
    python3 tools/haltepunkte.py video.mp4 public/objekte/<id>
    ```
 5. Raumfotos nach `fotos/` legen (WebP, etwa 1800 px breit).
-6. `npm run build`: Startseite, Rundgang und Exposé sind in beiden Sprachen dabei.
-7. Vorschau für die Startseite erzeugen, bei laufendem Server: `node tools/vorschau.js
-   http://localhost:3000`, danach neu bauen. Ohne Vorschau zeigt die Startseite ein Standbild.
+6. `makler.website` auf die Seite des Maklers setzen, am besten die Exposé-Seite des Objekts.
+7. `npm run build`: Der Rundgang ist in beiden Sprachen dabei, die HomeView-Startseite zeigt
+   das Objekt mit dem Standbild des größten Raums.
+
+Arbeitet der Makler mit onOffice, lassen sich Titel, Adresse, Preise, Eckdaten und Texte von
+dort übernehmen, siehe [onOffice](#onoffice).
 
 ## objekt.json
 
@@ -84,8 +104,7 @@ Texte sind immer `{ "de": "…", "en": "…" }`. Längen in Metern.
 | Feld | Inhalt |
 |---|---|
 | `id`, `demo` | Ordnername; `demo: true` blendet „Beispielobjekt, alle Angaben erfunden“ ein |
-| `design` | `magazin`, `bauplan`, `wohnlich` oder `mix` |
-| `akzent` | optional: Akzentfarbe des Maklers, überschreibt die des Designs |
+| `akzent` | Akzentfarbe des Maklers (Knöpfe, Raumplan) |
 | `titel`, `kurz`, `beschreibung` | Überschrift, ein Satz, Fließtext |
 | `adresse` | `strasse`, `plz`, `ort`, `stadtteil` |
 | `angebot` | Kauf: `art: "kauf"`, `kaufpreis`, optional `hausgeld`, `provision`. Miete: `art: "miete"`, `kaltmiete`, `nebenkosten`, `heizkosten`, `kaution`, `provision` |
@@ -95,42 +114,34 @@ Texte sind immer `{ "de": "…", "en": "…" }`. Längen in Metern.
 | `raeume[]` | `id`, `name`, `geschoss`, `von`, `halt`, `form` (Polygon `[[x, y], …]` in Metern), `deckenhoehe`, `satz` (in der Tour), `text` (in der Detailansicht), `merkmale`, `fotos[]` (`datei`, `alt`, `quelle`) |
 | `nebenraeume` | Räume, die nur im Grundriss erscheinen: `name`, `geschoss`, `form` |
 | `lage` | `lat`, `lng`, `radius` (Meter, ungefähre Lage), `text`, `wege[]` (`ziel`, `minuten`, `art`) |
-| `makler` | `id` (= `slug` in Supabase), `name`, `firma`, `telefon`, `email`, optional `foto`, `logo` |
+| `makler` | `id` (= `slug` in Supabase), `name`, `firma`, `telefon`, `email`, optional `foto`, `logo`, `website` (Ziel des Knopfs im Abschluss) |
 | `termine` | `dauer` einer Besichtigung in Minuten |
+| `onoffice` | optional: `id` (Datensatz-ID) oder `objektnr` (externe Objektnummer) des Objekts in onOffice |
 | `quellen` | Quellenzeile für Exposé und Seitenende |
 
 Fläche, Maße und Grundriss werden aus `form` berechnet. L-förmige Räume sind einfach Polygone
 mit mehr Ecken.
 
-## Designs
+## Gestaltung
 
-Makler wählen ein Design, sie gestalten nicht frei. Es gibt nur drei Schriften, alle frei
-(SIL Open Font License, Google Fonts): Schibsted Grotesk, Chivo und Familjen Grotesk.
+Es gibt ein einziges Design. Makler gestalten nicht selbst; sie bringen Logo (`makler.logo`) und
+Akzentfarbe (`akzent`) mit. Schrift ist überall Schibsted Grotesk (SIL Open Font License,
+Google Fonts). Die Bilder der Startseite und der HomeView-Übersicht sind Standbilder aus dem
+Video, gehören also sicher zur selben Wohnung.
 
-Die Designs unterscheiden sich im Aufbau der Fakten-Seite, nicht nur in der Schrift. Jedes
-nutzt höchstens zwei Gestaltungsmittel.
-
-| Design | Schriften | Fakten-Seite | Mittel |
-|---|---|---|---|
-| `magazin` | Schibsted Grotesk | großes Standbild läuft rechts aus der Seite, der Titel ragt hinein; Eckdaten als Fließtext, nach großem Abstand ein sehr großer Preis | großer Titel, Weißraum |
-| `bauplan` | Chivo | Grundriss auf der halben Seite, Daten im Schriftfeld unten rechts wie auf einer Planzeichnung | Linien, Zahlen in fester Breite |
-| `wohnlich` | Familjen Grotesk | kleinere Schrift, Standbilder in verschiedenen Größen leicht versetzt, kein Zwei-Spalten-Raster | weiche Ecken, Versatz |
-| `mix` | Schibsted Grotesk, Zahlen in Chivo | riesiger Preis, Zahlen auf Haarlinien, Bild läuft links aus der Seite | Haarlinien, große Zahlen |
-
-Die Bilder der Fakten-Seite sind Standbilder aus dem Video, gehören also sicher zur selben
-Wohnung. Jedes Objekt lässt sich mit `?design=<name>` in einem anderen Design ansehen.
-
-Die HomeView-Seiten (Startseite, Verwaltung) nutzen das Logo aus `components/Logo.tsx`
-(Bildmarke und Schriftzug) und Schibsted Grotesk für Schriftzug und Text. Das Startvideo
-`public/start/rundgaenge.mp4` ist ein Zusammenschnitt der vier Beispielvideos. Das Favicon liegt als `app/icon.svg`.
+Die HomeView-Seiten nutzen das Logo aus `components/Logo.tsx` (Bildmarke und Schriftzug). Das
+Startvideo `public/start/rundgaenge.mp4` ist ein Zusammenschnitt der vier Beispielvideos. Das
+Favicon liegt als `app/icon.svg`.
 
 ## Terminverwaltung mit Supabase
+
+Im ersten Schritt ausgeschaltet; alles hier gilt erst mit `HOMEVIEW_TERMINE=an`.
 
 ### Einrichten
 
 1. Supabase-Projekt anlegen.
-2. Migration einspielen: `supabase db push` (Supabase CLI) oder den Inhalt von
-   `supabase/migrations/20261221000000_terminverwaltung.sql` im SQL-Editor ausführen.
+2. Migrationen einspielen: `supabase db push` (Supabase CLI) oder die Dateien aus
+   `supabase/migrations/` der Reihe nach im SQL-Editor ausführen.
 3. Makler anlegen: `supabase/seed.sql` anpassen (echte E-Mail-Adressen) und ausführen.
    `slug` muss zu `makler.id` in der `objekt.json` passen.
 4. Unter Authentication die E-Mail-Anmeldung (Magic Link) aktivieren und die Website-Adresse
@@ -144,6 +155,7 @@ Die HomeView-Seiten (Startseite, Verwaltung) nutzen das Logo aus `components/Log
    | `NEXT_PUBLIC_SUPABASE_KEY` | Publishable Key (früher „anon“) |
    | `SUPABASE_SECRET_KEY` | Secret Key (früher „service_role“), nur auf dem Server |
    | `CRON_SECRET` | beliebige lange Zeichenkette für den Kalender-Import |
+   | `HOMEVIEW_TERMINE` | `an` |
 
 ### Datenmodell
 
@@ -163,7 +175,8 @@ greifen nie direkt auf die Datenbank zu; Buchungen laufen über die API-Routen m
 |---|---|
 | iCal-Feed `/api/kalender/<feed_token>.ics` | Termine in Google Kalender, Outlook, Apple Kalender abonnieren |
 | iCal-Import (`ics_import_url`) | belegte Zeiten aus dem Kalender des Maklers übernehmen; täglich per Vercel-Cron |
-| Webhook (`webhook_url`) | POST bei `termin.angefragt`, `termin.bestaetigt`, `termin.abgesagt`; signiert mit HMAC-SHA256 im Header `x-rundgang-signatur: sha256=…`. Passt zu Zapier, Make, n8n und CRM-Systemen wie onOffice oder FlowFact über deren Webhook-Eingang |
+| Webhook (`webhook_url`) | POST bei `termin.angefragt`, `termin.bestaetigt`, `termin.abgesagt`; signiert mit HMAC-SHA256 im Header `x-rundgang-signatur: sha256=…`. Passt zu Zapier, Make, n8n und CRM-Systemen mit Webhook-Eingang |
+| onOffice (`onoffice_zugang`) | direkt in onOffice: Interessent und Aktivität, siehe unten |
 | REST `GET /api/v1/termine?seit=…&status=…` | Termine abrufen, mit `Authorization: Bearer tk_…` |
 | REST `PATCH /api/v1/termine/<id>` | Status setzen, Body `{ "status": "bestaetigt" }` |
 
@@ -176,12 +189,69 @@ API-Schlüssel und Feed-Token erzeugt der Makler in der Verwaltung; gespeichert 
 - Der iCal-Import löst keine Serientermine (RRULE) auf, nur einzelne Termine.
 - Der Cron läuft täglich, weil der Vercel-Hobby-Tarif nicht öfter erlaubt.
 
+## onOffice
+
+Die Anbindung an onOffice enterprise liegt in `lib/onoffice/`. Sie ist fertig gebaut, wird aber
+erst mit der Terminbuchung aktiv (`HOMEVIEW_TERMINE=an`) und nur für Makler, die einen Zugang
+hinterlegt haben. Es gibt dafür bewusst keine Oberfläche.
+
+| Datei | Inhalt |
+|---|---|
+| `lib/onoffice/client.ts` | Anfragen an `https://api.onoffice.de/api/stable/api.php`, Signatur HMAC-SHA256 Version 2 wie im offiziellen PHP-SDK von onOffice |
+| `lib/onoffice/abbildung.ts` | Termin → Adresse und Aktivität, onOffice-Objekt → `objekt.json`; ohne Netz testbar |
+| `lib/onoffice/abgleich.ts` | Abgleich bei Anfrage, Bestätigung und Absage; Fehler halten die Buchung nie auf |
+| `supabase/migrations/20261222000000_onoffice.sql` | Tabelle `onoffice_zugang`, Spalte `termin.onoffice_adresse_id` |
+| `tools/onoffice.ts` | Verbindung prüfen, Objektdaten übernehmen |
+| `tests/onoffice.test.ts` | Signatur gegen das Testbeispiel des SDK, Abbildungen, Anfrage gegen einen lokalen Server |
+
+### Was passiert
+
+- **Anfrage** (`termin.angefragt`): Der Interessent wird als Adresse angelegt, mit
+  Dublettenprüfung (`checkDuplicate`); eine vorhandene Adresse wird nicht überschrieben
+  (`noOverrideByDuplicate`). Ihre ID merkt sich der Termin. Dazu kommt eine Aktivität an Adresse
+  und Objekt mit Zeit, Objekt, Kontakt und Nachricht.
+- **Bestätigung und Absage**: je eine weitere Aktivität an derselben Adresse.
+- Das Objekt in onOffice findet HomeView über `onoffice.id` oder `onoffice.objektnr` in der
+  `objekt.json`. Fehlt beides, hängt die Aktivität nur an der Adresse.
+- Ergebnis oder Fehlermeldung steht danach in `onoffice_zugang.letzte_meldung`.
+
+### Einrichten für einen Makler
+
+1. In onOffice einen API-Benutzer anlegen (Extras → Einstellungen → API-Benutzer) und Token und
+   Secret notieren. Der Benutzer braucht Rechte auf Adressen, Objekte und Aktivitäten.
+2. Verbindung prüfen:
+   ```
+   ONOFFICE_TOKEN=… ONOFFICE_SECRET=… npm run onoffice -- test
+   ```
+3. Zugang hinterlegen (SQL-Editor von Supabase; die Tabelle ist nur mit dem Secret Key lesbar):
+   ```sql
+   insert into public.onoffice_zugang (makler_id, token, secret, aktivitaet_art)
+   select id, '<token>', '<secret>', 'Besichtigung' from public.makler where slug = '<makler-slug>';
+   ```
+   `aktivitaet_art` und `aktivitaet_typ` müssen so heißen wie im onOffice-Konto des Maklers,
+   sonst leer lassen.
+4. In jeder `objekt.json` des Maklers `"onoffice": { "objektnr": "…" }` eintragen.
+
+### Objektdaten aus onOffice übernehmen
+
+```
+ONOFFICE_TOKEN=… ONOFFICE_SECRET=… npm run onoffice -- objekt <Objektnummer oder ID> [ordner-id]
+```
+
+gibt das Grundgerüst einer `objekt.json` aus: Titel, Adresse, Preise, Wohnfläche, Zimmer,
+Baujahr, Beschreibung, Lage, Ausstattung und die Zuordnung `onoffice`. Räume, Fotos, Makler,
+Geschosse und englische Texte kommen danach dazu.
+
+### Stand
+
+Aufbau und Signatur der Anfragen sowie die Feldnamen stammen aus dem offiziellen SDK und dem
+WordPress-Plugin von onOffice. Gegen ein echtes onOffice-Konto ist die Anbindung noch nicht
+getestet; das ist der erste Schritt, sobald ein Testzugang da ist. Termine im Kalender von
+onOffice legt sie noch nicht an, nur Adressen und Aktivitäten.
+
 ## Medien und Größe
 
 Die vier Beispielobjekte belegen rund 270 MB in `public/objekte`. Für viele Objekte lohnt sich
 ein Speicher außerhalb des Repos, etwa ein öffentlicher Supabase-Storage-Bucket mit derselben
 Ordnerstruktur. Dann `NEXT_PUBLIC_MEDIEN_BASIS` auf dessen Adresse setzen; `objekt.json` und
 `frames.json` bleiben im Repo.
-
-Die Karte nutzt Kacheln von OpenStreetMap. Für viel Verkehr einen eigenen Kachel-Anbieter
-eintragen (`components/Karte.tsx`), die OSM-Server sind dafür nicht gedacht.

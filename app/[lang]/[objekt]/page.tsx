@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { objektIds, ladeObjekt, SPRACHEN, t, type Sprache } from "@/lib/objekte";
 import Rundgang from "@/components/Rundgang";
+import { termineAn } from "@/lib/funktionen";
 
 export async function generateStaticParams() {
   const ids = await objektIds();
@@ -24,5 +25,5 @@ export default async function Seite({ params }: P) {
   const { lang, objekt } = await params;
   const d = await ladeObjekt(objekt);
   if (!d) notFound();
-  return <Rundgang objekt={d.objekt} frames={d.frames} sprache={lang as Sprache} />;
+  return <Rundgang objekt={d.objekt} frames={d.frames} sprache={lang as Sprache} termine={termineAn} />;
 }
