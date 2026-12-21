@@ -15,3 +15,11 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Gestaltung
+
+Before building or restyling any page or block, read `gestaltung/verboten.md`. It lists patterns
+that are banned on HomeView pages (rounded pill chips and tinted info cards, gradients, emojis,
+icons above headings, marketing phrases, em dashes and more), each with what to do instead.
+`npm test` runs `tests/gestaltung.test.ts`, which checks the rules that can be checked
+automatically. If it fails, change the code, not the test.
