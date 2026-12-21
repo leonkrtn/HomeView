@@ -96,6 +96,7 @@ export default function Verlauf({ tage }: { tage: { tag: string; aufrufe: number
           {aktiv !== null && (
             <div
               className="p-verlauf-wert"
+              data-seite={aktiv > tage.length * 0.75 ? "rechts" : aktiv < tage.length * 0.25 ? "links" : undefined}
               role="status"
               style={{ left: `${((links + aktiv * breite + breite / 2) / B) * 100}%`, top: `${(y(tage[aktiv].aufrufe) / H) * 100}%` }}
             >

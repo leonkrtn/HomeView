@@ -13,6 +13,7 @@ import { RaumPlan } from "./Grundriss";
 import { Liste } from "./Fakten";
 import Einstieg from "./Einstieg";
 import Termin from "./Termin";
+import Inserat from "./Inserat";
 
 // Scrollhöhe pro Videosekunde (in vh): ruhig, wie langsames Gehen.
 const VH_PRO_SEK = 80;
@@ -100,7 +101,8 @@ export default function Rundgang({ objekt: o, frames, sprache, termine = false }
   const [modus, setModus] = useState<Modus>("intro");
   const [detail, setDetail] = useState<number | null>(null);
   const [detailZu, setDetailZu] = useState(false); // Lightbox schließt gerade (Animation läuft)
-  const [vollbild, setVollbild] = useState<{ raum: number; foto: number } | null>(null);
+  // alle: aus dem Inserat geöffnet, dann blättert man durch alle Fotos des Objekts
+  const [vollbild, setVollbild] = useState<{ raum: number; foto: number; alle?: boolean } | null>(null);
   const [terminOffen, setTerminOffen] = useState(false);
   const [fehler, setFehler] = useState(false);
 
@@ -540,13 +542,22 @@ export default function Rundgang({ objekt: o, frames, sprache, termine = false }
     };
   }, [o, frames, n, dauer, zeigeHinweis]);
 
+  /** Nächstes oder voriges Foto: im Raum, oder aus dem Inserat über alle Räume hinweg. */
+  const blaettere = useCallback((v: { raum: number; foto: number; alle?: boolean }, d: number) => {
+    if (!v.alle) {
+      const anzahl = o.raeume[v.raum].fotos.length;
+      return { ...v, foto: (v.foto + d + anzahl) % anzahl };
+    }
+    const flach = o.raeume.flatMap((r, i) => r.fotos.map((_, k) => ({ raum: i, foto: k })));
+    const j = flach.findIndex((x) => x.raum === v.raum && x.foto === v.foto);
+    return { ...flach[(j + d + flach.length) % flach.length], alle: true };
+  }, [o]);
+
   // Esc schließt das oberste Blatt
   useEffect(() => {
     const k = (e: KeyboardEvent) => {
       if (vollbild && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
-        const anzahl = o.raeume[vollbild.raum].fotos.length;
-        const d = e.key === "ArrowLeft" ? -1 : 1;
-        setVollbild({ raum: vollbild.raum, foto: (vollbild.foto + d + anzahl) % anzahl });
+        setVollbild(blaettere(vollbild, e.key === "ArrowLeft" ? -1 : 1));
         return;
       }
       if (e.key !== "Escape") return;
@@ -556,7 +567,7 @@ export default function Rundgang({ objekt: o, frames, sprache, termine = false }
     };
     window.addEventListener("keydown", k);
     return () => window.removeEventListener("keydown", k);
-  }, [vollbild, detail, o, schliesseDetail]);
+  }, [vollbild, detail, blaettere, schliesseDetail]);
 
   /** Zu einem Raum springen: so, dass sein Name im oberen Drittel steht und das Video schon hält. */
   const springe = useCallback((i: number, sanft = false) => {
@@ -578,6 +589,9 @@ export default function Rundgang({ objekt: o, frames, sprache, termine = false }
   }, [zeigeHinweis]);
 
   const offen = detail !== null || vollbild !== null || terminOffen;
+  const inserat = useRef<HTMLElement>(null);
+  const zumInserat = () => inserat.current?.scrollIntoView({ behavior: "smooth" });
+  const vonVorn = () => window.scrollTo({ top: 0, behavior: "smooth" });
   const stil = (o.akzent ? { "--akzent": o.akzent } : {}) as CSSProperties;
   const firma = o.makler.firma ?? o.makler.name;
   const mass = (i: number) => {
@@ -656,7 +670,10 @@ export default function Rundgang({ objekt: o, frames, sprache, termine = false }
                 {rueckText} {!termine && <Pfeil />}
               </a>
             )}
-            <button type="button" className="leise-knopf" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} tabIndex={modus === "abschluss" ? 0 : -1}>
+            <button type="button" className="leise-knopf" onClick={zumInserat} tabIndex={modus === "abschluss" ? 0 : -1}>
+              {w.alleAngaben}
+            </button>
+            <button type="button" className="textknopf" onClick={vonVorn} tabIndex={modus === "abschluss" ? 0 : -1}>
               {w.vonVorn}
             </button>
           </div>
@@ -721,6 +738,21 @@ export default function Rundgang({ objekt: o, frames, sprache, termine = false }
         );
       })}
       <div className="abstand" ref={block("abschluss")} style={{ height: `${ABSCHLUSS_VH}svh` }} />
+
+      {/* ---------- Inserat: alles noch einmal wie in einer Anzeige ---------- */}
+      <Inserat
+        ref={inserat}
+        o={o}
+        frames={frames}
+        s={s}
+        termine={termine}
+        rueckweg={rueckweg}
+        onFoto={(raum, foto) => setVollbild({ raum, foto, alle: true })}
+        onRaum={oeffneDetail}
+        onTermin={() => setTerminOffen(true)}
+        onKlick={() => melde("klick")}
+        onVonVorn={vonVorn}
+      />
 
       {/* ---------- Raumansicht: Fotos zuerst, dann Plan und Daten ---------- */}
       {detail !== null && (() => {
@@ -822,13 +854,16 @@ export default function Rundgang({ objekt: o, frames, sprache, termine = false }
       {vollbild && (() => {
         const fotos = o.raeume[vollbild.raum].fotos;
         const f = fotos[vollbild.foto];
-        const geh = (d: number) => setVollbild({ raum: vollbild.raum, foto: (vollbild.foto + d + fotos.length) % fotos.length });
+        const geh = (d: number) => setVollbild(blaettere(vollbild, d));
+        const flach = o.raeume.flatMap((r, i) => r.fotos.map((_, k) => ({ raum: i, foto: k })));
+        const nr = vollbild.alle ? flach.findIndex((x) => x.raum === vollbild.raum && x.foto === vollbild.foto) + 1 : vollbild.foto + 1;
+        const gesamt = vollbild.alle ? flach.length : fotos.length;
         return (
           <div className="overlay vollbild" role="dialog" aria-modal="true" aria-label={t(f.alt, s)} onClick={(e) => e.target === e.currentTarget && setVollbild(null)}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={pfad(o.id, f.datei)} alt={t(f.alt, s)} />
-            <p className="vollbild-text">{t(f.alt, s)} <span className="zahl">{vollbild.foto + 1} / {fotos.length}</span></p>
-            {fotos.length > 1 && (
+            <p className="vollbild-text">{vollbild.alle && <>{t(o.raeume[vollbild.raum].name, s)} · </>}{t(f.alt, s)} <span className="zahl">{nr} / {gesamt}</span></p>
+            {gesamt > 1 && (
               <>
                 <button type="button" className="vollbild-geh zurueck" onClick={() => geh(-1)} aria-label={w.fotoVorher}><Pfeil /></button>
                 <button type="button" className="vollbild-geh weiter" onClick={() => geh(1)} aria-label={w.fotoDanach}><Pfeil /></button>
