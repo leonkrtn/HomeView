@@ -22,7 +22,8 @@ lib/funktionen.ts                    Schalter für Funktionen, die im ersten Sch
 lib/termine/                         freie Zeiten, Buchung, Supabase, Webhooks, iCal
 lib/onoffice/                        Anbindung an onOffice enterprise
 supabase/                            Migrationen und Beispieldaten
-tests/                               Tests der onOffice-Anbindung (npm test)
+tests/                               Tests: onOffice-Anbindung und Gestaltungsregeln (npm test)
+gestaltung/verboten.md               was auf den Seiten nicht vorkommen darf
 tools/frames.sh                      Video → WebP-Einzelbilder in drei Varianten
 tools/haltepunkte.py                 schärfstes Standbild je Raum
 tools/onoffice.ts                    Verbindung zu onOffice prüfen, Objektdaten übernehmen
@@ -55,11 +56,14 @@ die API-Routen ebenso.
 1. **Startseite des Objekts** auf weißem Grund: Logo des Maklers, Ort, Titel, ein Satz, großes
    Standbild aus dem Video, Preis, Eckdaten, Beschreibung und Ausstattung. Der Knopf „Rundgang
    starten“ zeigt beim Laden den echten Fortschritt und fährt danach sanft in den ersten Raum.
-   Wer weiterscrollen will, bevor 35 % geladen sind, sieht kurz einen Hinweis.
+   Weiterscrollen geht, sobald jedes achte Bild oder 35 % der Daten geladen sind; vorher kommt
+   kurz ein Hinweis. Danach hängt nichts mehr am Scrollen, auch auf dem Handy nicht.
 2. **Übergang**: Sobald das Ende der Startseite in der oberen Bildhälfte steht, blendet das
    Weiß in das Video über.
 3. **Rundgang**: Scrollen spielt das Video vor und zurück. In jedem Raum hält die Tour lange auf
-   einem scharfen Standbild an (`HALT_VH` in `components/Rundgang.tsx`). Unten rechts steht die
+   einem scharfen Standbild an (Höhe von `.halt` in `app/globals.css`: am Rechner 420svh, auf
+   dem Handy 180svh, weil ein Wisch dort viel weniger Weg ist). Bleibt man stehen, rastet das Bild
+   auf ein ganzes Einzelbild ein, statt zwei halb überblendet zu zeigen. Unten rechts steht die
    Infokarte mit Raum x von y, Name, Fläche und Maßen. Kurz vor dem Haltepunkt klappt sie auf:
    Satz, Stichworte und drei Fotos. Die ganze Karte ist ein Knopf, unten steht „Fotos und
    Details“ mit der Anzahl der Fotos. Auf dem Handy bleibt die Karte reduziert: Name, Maße, ein
@@ -128,6 +132,9 @@ Es gibt ein einziges Design. Makler gestalten nicht selbst; sie bringen Logo (`m
 Akzentfarbe (`akzent`) mit. Schrift ist überall Schibsted Grotesk (SIL Open Font License,
 Google Fonts). Die Bilder der Startseite und der HomeView-Übersicht sind Standbilder aus dem
 Video, gehören also sicher zur selben Wohnung.
+
+Was verboten ist (runde, hinterlegte Info-Blöcke, Verläufe, Emojis, Floskeln und mehr), steht
+in `gestaltung/verboten.md`; `npm test` prüft den automatisch prüfbaren Teil.
 
 Die HomeView-Seiten nutzen das Logo aus `components/Logo.tsx` (Bildmarke und Schriftzug). Das
 Startvideo `public/start/rundgaenge.mp4` ist ein Zusammenschnitt der vier Beispielvideos. Das

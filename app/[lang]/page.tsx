@@ -133,7 +133,7 @@ export default async function Start({ params }: P) {
       <section className="st-kontakt" id="kontakt" aria-labelledby="kontakt-titel">
         <h2 id="kontakt-titel">{x.kontakt.titel}</h2>
         <p>{x.kontakt.text}</p>
-        <a className="st-knopf hell" href={mail}>{x.kontakt.knopf} <Pfeil /></a>
+        <a className="st-knopf" href={mail}>{x.kontakt.knopf} <Pfeil /></a>
         <p className="st-kontakt-adresse"><a href={mail}>{KONTAKT_EMAIL}</a></p>
       </section>
 

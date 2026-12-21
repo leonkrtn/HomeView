@@ -11,10 +11,12 @@ import Einstieg from "./Einstieg";
 import Termin from "./Termin";
 
 const VH_PRO_SEK = 55;      // Scrollhöhe pro Videosekunde (in vh)
-const HALT_VH = 420;        // Scrollhöhe eines Haltepunkts: so lange steht der Raum mit allen Infos
+// Scrollhöhe eines Haltepunkts steht in globals.css (.halt): am Rechner lang, auf dem Handy kürzer,
+// damit sich das Wischen dort nicht wie Stehenbleiben anfühlt
 const UEBERGANG_VH = 45;    // nach der Startseite steht das erste Bild noch kurz, bevor es losgeht
 const ABSCHLUSS_VH = 160;   // nach dem letzten Raum: Bild wird unscharf, Makler erscheint
-const FREIGABE = 0.35;      // Anteil geladener Bilder, ab dem man losscrollen darf
+const FREIGABE = 0.35;      // Anteil geladener Bytes, ab dem man losscrollen darf
+const GROB = 8;             // oder: jedes 8. Bild ist da, dann ist der ganze Weg schon grob abgedeckt
 
 type Abschnitt =
   | { art: "intro"; oben: number; hoehe: number }
@@ -118,6 +120,9 @@ export default function Rundgang({ objekt: o, frames, sprache, termine = false }
   // ---------- Hauptschleife: Laden, Scroll-Zuordnung, Zeichnen ----------
   useEffect(() => {
     const canvas = leinwand.current!, ctx = canvas.getContext("2d")!;
+    // Bilder werden fast immer skaliert: ohne das glättet der Browser nur grob, das Bild wirkt weich und krisselig
+    const glaetten = () => { ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high"; };
+    glaetten();
     const abbruch = new AbortController();
     const urls: string[] = [];
     const hochkant = () => window.innerHeight > window.innerWidth * 1.05;
@@ -130,6 +135,16 @@ export default function Rundgang({ objekt: o, frames, sprache, termine = false }
     let bedarf = true;   // neu zeichnen nötig
     let zuletzt = -1;    // zuletzt gezeichnete Zeit
     let stillDeckung = 0, zuletztStill = -1; // Deckkraft des Haltepunkt-Standbilds
+    let bildPos = -1;    // angezeigte Bildposition: folgt dem Scrollen, rastet im Stillstand auf ein ganzes Bild ein
+
+    // Ab hier darf man weiter: die Sperr-Listener sind nicht passiv und bremsen auf dem Handy
+    // jedes Wischen, darum kommen sie sofort weg
+    function gibFrei() {
+      freiRef.current = true;
+      setFrei(true);
+      setHinweis(false);
+      entsperren();
+    }
 
     // --- Laden: erst die Standbilder der Haltepunkte, dann grob nach fein ---
     async function lade(url: string) {
@@ -148,6 +163,8 @@ export default function Rundgang({ objekt: o, frames, sprache, termine = false }
     for (const schritt of [16, 8, 4, 2, 1]) {
       for (let i = 0; i < frames.count; i += schritt) if (!gesehen.has(i)) { gesehen.add(i); reihenfolge.push(i); }
     }
+    // grober Durchgang: alle Bilder im Abstand GROB, das sind die ersten in der Reihenfolge
+    const grobAnzahl = Math.ceil(frames.count / GROB);
     let naechster = 0;
     async function arbeiter() {
       while (naechster < reihenfolge.length && !abbruch.signal.aborted) {
@@ -163,11 +180,7 @@ export default function Rundgang({ objekt: o, frames, sprache, termine = false }
         }
         const anteil = Math.min(1, geladen / gesamt);
         setFortschritt(Math.min(99, Math.round(anteil * 100)));
-        if (!freiRef.current && anteil >= FREIGABE) {
-          freiRef.current = true;
-          setFrei(true);
-          setHinweis(false);
-        }
+        if (!freiRef.current && (anteil >= FREIGABE || anzahl >= grobAnzahl)) gibFrei();
         bedarf = true;
       }
     }
@@ -188,7 +201,7 @@ export default function Rundgang({ objekt: o, frames, sprache, termine = false }
       else {
         // fertig: auf 100 %, auch wenn einzelne Bilder gefehlt haben
         setFortschritt(100);
-        if (!freiRef.current) { freiRef.current = true; setFrei(true); setHinweis(false); }
+        if (!freiRef.current) gibFrei();
       }
     })();
 
@@ -225,6 +238,7 @@ export default function Rundgang({ objekt: o, frames, sprache, termine = false }
       if (canvas.width !== W || canvas.height !== H) {
         canvas.width = W;
         canvas.height = H;
+        glaetten(); // neue Größe setzt den Zustand der Leinwand zurück
         zuletzt = -1;
         bedarf = true;
         male(true);
@@ -310,23 +324,31 @@ export default function Rundgang({ objekt: o, frames, sprache, termine = false }
       const stillZiel = still && imHalt && !bewegt ? 1 : 0;
       const ds = stillZiel - stillDeckung;
       stillDeckung = Math.abs(ds) > 0.02 ? stillDeckung + ds * 0.18 : stillZiel;
-      if (!erzwingen && !bewegt && !bedarf && zuletzt === zeit && zuletztStill === stillDeckung) return;
+      // Im Stillstand nie zwischen zwei Bildern stehen bleiben: halb überblendet sieht man beide, also doppelt
+      const fpos = Math.min(frames.count - 1, Math.max(0, zeit * frames.fps));
+      const bildZiel = bewegt ? fpos : Math.round(fpos);
+      const altPos = bildPos;
+      bildPos = bewegt || bildPos < 0 || Math.abs(bildZiel - bildPos) < 0.01 || Math.abs(bildZiel - bildPos) > 2
+        ? bildZiel
+        : bildPos + (bildZiel - bildPos) * 0.3;
+      if (!erzwingen && !bewegt && !bedarf && zuletzt === zeit && zuletztStill === stillDeckung && altPos === bildPos) return;
       bedarf = false;
 
       const W = canvas.width, H = canvas.height;
-      const fpos = Math.min(frames.count - 1, Math.max(0, zeit * frames.fps));
 
       if (still && stillDeckung >= 1) {
         ctx.clearRect(0, 0, W, H);
         zeichneCover(ctx, still, W, H);
       } else {
-        const a = Math.floor(fpos), b = Math.min(frames.count - 1, a + 1), mix = fpos - a;
+        const a = Math.floor(bildPos), b = Math.min(frames.count - 1, a + 1);
+        // steile Überblendung: meist ist genau ein Bild ganz zu sehen, nur kurz dazwischen beide
+        const roh = bildPos - a;
+        const k = klemme((roh - 0.3) / 0.4), mix = k * k * (3 - 2 * k);
         const ia = naechstesBild(a);
         if (ia >= 0) {
           ctx.clearRect(0, 0, W, H);
           zeichneCover(ctx, bilder[ia]!, W, H);
-          // Zwischen echten Nachbarn überblenden, auch im Stillstand: sonst springt das Bild
-          // beim Aufhören zurück auf das vorige ganze Bild
+          // Zwischen echten Nachbarn überblenden, damit die Bewegung bei wenigen Bildern pro Sekunde fließt
           if (ia === a && bilder[b] && b !== a && mix > 0.02) zeichneCover(ctx, bilder[b]!, W, H, mix);
           // Standbild im Haltepunkt sanft einblenden statt hart umzuschalten
           if (still && stillDeckung > 0) zeichneCover(ctx, still, W, H, stillDeckung);
@@ -389,10 +411,23 @@ export default function Rundgang({ objekt: o, frames, sprache, termine = false }
     raf = requestAnimationFrame(zeichne);
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onResize);
-    window.addEventListener("wheel", onWheel, { passive: false });
-    window.addEventListener("touchstart", onTouchStart, { passive: true });
-    window.addEventListener("touchmove", onTouchMove, { passive: false });
-    window.addEventListener("keydown", onKey);
+    // Sperre nur, solange noch nicht genug geladen ist
+    let gesperrt = false;
+    function entsperren() {
+      if (!gesperrt) return;
+      gesperrt = false;
+      window.removeEventListener("wheel", onWheel);
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchmove", onTouchMove);
+      window.removeEventListener("keydown", onKey);
+    }
+    if (!freiRef.current) {
+      gesperrt = true;
+      window.addEventListener("wheel", onWheel, { passive: false });
+      window.addEventListener("touchstart", onTouchStart, { passive: true });
+      window.addEventListener("touchmove", onTouchMove, { passive: false });
+      window.addEventListener("keydown", onKey);
+    }
     const ro = new ResizeObserver(onResize);
     bloecke.current.forEach((el) => ro.observe(el));
     document.fonts?.ready.then(onResize);
@@ -403,10 +438,7 @@ export default function Rundgang({ objekt: o, frames, sprache, termine = false }
       ro.disconnect();
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
-      window.removeEventListener("wheel", onWheel);
-      window.removeEventListener("touchstart", onTouchStart);
-      window.removeEventListener("touchmove", onTouchMove);
-      window.removeEventListener("keydown", onKey);
+      entsperren();
       urls.forEach((u) => URL.revokeObjectURL(u));
     };
   }, [o, frames, n, dauer, zeigeHinweis]);
@@ -572,7 +604,7 @@ export default function Rundgang({ objekt: o, frames, sprache, termine = false }
         return (
           <div key={x.id} className="raum-abschnitt">
             <div className="abstand" ref={block(`rein-${i}`)} style={{ height: `${Math.max(0, x.halt - x.von) * VH_PRO_SEK}svh` }} />
-            <div className="halt" ref={block(`halt-${i}`)} style={{ height: `${HALT_VH}svh` }} />
+            <div className="halt" ref={block(`halt-${i}`)} />
             <div className="abstand" ref={block(`raus-${i}`)} style={{ height: `${Math.max(0, nv - x.halt) * VH_PRO_SEK}svh` }} />
           </div>
         );

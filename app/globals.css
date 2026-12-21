@@ -284,10 +284,6 @@ p {
   text-align: left;
   box-shadow: var(--schatten);
 }
-.karte:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 2px 4px rgb(0 0 0 / 0.06), 0 16px 40px rgb(0 0 0 / 0.16);
-}
 .karte:hover .pfeil {
   transform: translateX(4px);
 }
@@ -336,15 +332,17 @@ p {
   line-height: 1.45;
 }
 .karte-merkmale {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--leise);
 }
 .karte-merkmale span {
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: var(--flaeche);
-  font-size: 13px;
+  white-space: nowrap;
+}
+/* Trennpunkt am Ende statt am Anfang: bricht die Zeile um, beginnt die neue nicht mit „·“ */
+.karte-merkmale span:not(:last-child)::after {
+  content: " · ";
+  white-space: normal;
 }
 .karte-fotos {
   display: grid;
@@ -543,6 +541,21 @@ p {
 .abstand {
   pointer-events: none;
 }
+/* So lange steht ein Raum mit seinen Infos. Auf dem Handy kürzer: dort ist ein Wisch viel
+   kürzer als ein Mausrad-Weg, bei gleicher Höhe wirkt der Rundgang wie stehengeblieben. */
+.halt {
+  height: 420svh;
+}
+@media (max-width: 760px) {
+  .ein-ausstattung {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 760px) {
+  .halt {
+    height: 180svh;
+  }
+}
 
 /* ---------- Startseite des Objekts ---------- */
 .ein {
@@ -646,7 +659,7 @@ p {
 .start-knopf-text {
   position: relative;
   z-index: 1;
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums;
 }
 .start-knopf-balken {
   position: absolute;
@@ -689,15 +702,14 @@ p {
   list-style: none;
   padding: 0;
   margin: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 32px;
 }
 .ein-ausstattung li {
-  padding: 6px 13px;
-  border-radius: 999px;
-  background: var(--flaeche);
-  font-size: 14px;
+  padding: 10px 0;
+  border-top: 1px solid var(--linie);
+  font-size: 15px;
 }
 .ein-zahlen .liste {
   margin-top: 24px;
@@ -1176,13 +1188,6 @@ p {
 .st-knopf.zweit:hover {
   background: var(--flaeche);
 }
-.st-knopf.hell {
-  background: #fff;
-  color: var(--tinte);
-}
-.st-knopf.hell:hover {
-  background: #e9e7e2;
-}
 
 .st-held {
   padding-top: clamp(48px, 8vw, 112px);
@@ -1338,24 +1343,17 @@ p {
   padding: 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  gap: 40px 32px;
 }
 .st-schritte li {
-  padding: 28px;
-  border-radius: 18px;
-  background: var(--flaeche);
+  padding-top: 20px;
+  border-top: 1px solid var(--tinte);
 }
 .st-schritt-nr {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  margin-bottom: 40px;
-  border-radius: 50%;
-  background: var(--tinte);
-  color: #fff;
+  display: block;
+  margin-bottom: 28px;
   font-size: 15px;
-  font-weight: 500;
+  color: var(--leise);
 }
 .st-inhalt {
   display: grid;
@@ -1372,33 +1370,19 @@ p {
   column-gap: 32px;
 }
 .st-inhalt li {
-  padding: 14px 0 14px 28px;
+  padding: 14px 0;
   border-top: 1px solid var(--linie);
-  position: relative;
   font-size: 16px;
-}
-.st-inhalt li::before {
-  content: "";
-  position: absolute;
-  left: 2px;
-  top: 21px;
-  width: 12px;
-  height: 6px;
-  border-left: 1.6px solid var(--tinte);
-  border-bottom: 1.6px solid var(--tinte);
-  transform: rotate(-45deg);
 }
 
 .st-kontakt {
   width: min(var(--breite) - 2 * var(--rand), 100% - 2 * var(--rand));
   margin: clamp(80px, 10vw, 144px) auto 0;
-  padding: clamp(40px, 6vw, 88px);
+  padding-top: clamp(40px, 5vw, 64px);
   display: grid;
   justify-items: start;
   gap: 20px;
-  border-radius: 26px;
-  background: var(--tinte);
-  color: #fff;
+  border-top: 1px solid var(--tinte);
 }
 .st-kontakt h2 {
   font-size: clamp(34px, 4.6vw, 64px);
@@ -1406,12 +1390,12 @@ p {
 .st-kontakt > p:not(.st-kontakt-adresse) {
   max-width: 34em;
   font-size: 18px;
-  color: rgb(255 255 255 / 0.72);
+  color: var(--leise);
   margin-bottom: 12px;
 }
 .st-kontakt-adresse a {
   font-size: 15px;
-  color: rgb(255 255 255 / 0.6);
+  color: var(--leise);
   text-underline-offset: 4px;
 }
 .st-fuss {
@@ -1436,7 +1420,7 @@ p {
     grid-template-columns: 1fr;
   }
   .st-schritt-nr {
-    margin-bottom: 24px;
+    margin-bottom: 16px;
   }
 }
 
@@ -1778,9 +1762,6 @@ p {
   .st-beispiel-logo {
     height: 36px;
     padding: 7px 10px;
-  }
-  .st-kontakt {
-    border-radius: 20px;
   }
 }
 /* wenig Höhe (Querformat am Handy, kleine Fenster): Fotos in der Karte weglassen */
