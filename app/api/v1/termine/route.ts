@@ -1,3 +1,4 @@
+import { termineAn, ausgeschaltet } from "@/lib/funktionen";
 import { maklerAusApiSchluessel } from "@/lib/termine/dienst";
 import { dienstClient, TERMIN_FELDER } from "@/lib/termine/supabase";
 
@@ -9,6 +10,7 @@ export const dynamic = "force-dynamic";
  *   Authorization: Bearer tk_...   (in der Verwaltung erzeugt)
  */
 export async function GET(req: Request) {
+  if (!termineAn) return ausgeschaltet();
   const m = await maklerAusApiSchluessel(req.headers.get("authorization"));
   if (!m) return Response.json({ fehler: "nicht berechtigt" }, { status: 401 });
   const p = new URL(req.url).searchParams;

@@ -5,7 +5,6 @@ import { woerter } from "@/lib/i18n";
 import Grundriss, { RaumPlan } from "@/components/Grundriss";
 import { Liste, Preiskopf, eckdaten, preise } from "@/components/Fakten";
 import DruckKnopf from "@/components/DruckKnopf";
-import DesignAusUrl from "@/components/DesignAusUrl";
 
 export async function generateStaticParams() {
   const ids = await objektIds();
@@ -32,8 +31,7 @@ export default async function Expose({ params }: P) {
   const titelbild = d.frames.halt?.[o.raeume[0].id] ? pfad(o.id, `frames/halt/quer/${o.raeume[0].id}.webp`) : null;
 
   return (
-    <main className="expose" data-design={o.design} style={o.akzent ? ({ "--akzent": o.akzent } as React.CSSProperties) : undefined}>
-      <DesignAusUrl />
+    <main className="expose" style={o.akzent ? ({ "--akzent": o.akzent } as React.CSSProperties) : undefined}>
       <nav className="expose-nav nicht-drucken">
         <a href={`/${s}/${o.id}`}>{w.zurueck}</a>
         <DruckKnopf text={w.exposeDrucken} />

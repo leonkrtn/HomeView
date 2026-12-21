@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "frames": "tools/frames.sh"
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test \"tests/*.test.ts\"",
+    "frames": "tools/frames.sh",
+    "onoffice": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON tools/onoffice.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.1",

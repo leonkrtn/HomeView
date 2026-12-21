@@ -1,3 +1,4 @@
+import { termineAn, ausgeschaltet } from "@/lib/funktionen";
 import { dienstClient, supabaseAktiv, TERMIN_FELDER, type TerminZeile } from "@/lib/termine/supabase";
 import { kalenderFeed } from "@/lib/termine/ical";
 
@@ -8,6 +9,7 @@ export const dynamic = "force-dynamic";
  * In Google Kalender ("Per URL hinzufügen"), Outlook ("Kalender abonnieren") und Apple Kalender eintragen.
  */
 export async function GET(_req: Request, { params }: { params: Promise<{ datei: string }> }) {
+  if (!termineAn) return ausgeschaltet();
   const { datei } = await params;
   const token = datei.replace(/\.ics$/, "");
   if (!supabaseAktiv() || !/^[a-f0-9]{36}$/.test(token)) return new Response("nicht gefunden", { status: 404 });
