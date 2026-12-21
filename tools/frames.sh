@@ -63,6 +63,6 @@ for V in "${VARIANTEN[@]}"; do
 done
 
 cat > "$OUT/frames.json" <<JSON
-{"fps":$FPS,"count":$N,"sizes":{$json}}
+{"fps":$FPS,"count":$N,"sizes":{$json},"stand":"$(date -u +%Y%m%d%H%M%S)"}
 JSON
 echo "fertig: $OUT/frames.json"

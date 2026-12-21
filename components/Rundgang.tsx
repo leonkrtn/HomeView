@@ -245,7 +245,7 @@ export default function Rundgang({ objekt: o, frames, sprache, termine = false }
       while (naechster < reihenfolge.length && !abbruch.signal.aborted) {
         const i = reihenfolge[naechster++];
         try {
-          const { img, bytes } = await lade(bildUrl(o.id, variante, i));
+          const { img, bytes } = await lade(bildUrl(o.id, variante, i, frames.stand));
           bilder[i] = img;
           geladen += bytes;
           anzahl++;
@@ -265,7 +265,7 @@ export default function Rundgang({ objekt: o, frames, sprache, termine = false }
         o.raeume.map(async (r) => {
           if (!halt[r.id]?.varianten.includes(haltVariante)) return;
           try {
-            haltBilder[r.id] = (await lade(haltUrl(o.id, haltVariante, r.id))).img;
+            haltBilder[r.id] = (await lade(haltUrl(o.id, haltVariante, r.id, frames.stand))).img;
           } catch { /* Standbild optional */ }
         })
       );

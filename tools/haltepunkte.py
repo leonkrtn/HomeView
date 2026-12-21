@@ -16,6 +16,7 @@ genau dieses Bild zeigt.
 import json
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 from PIL import Image, ImageFilter, ImageStat
@@ -75,6 +76,7 @@ def main():
         print(f"{raum['id']}: Bild {bild} ({sekunde:.2f} s) statt {mitte}")
 
     meta["halt"] = halt
+    meta["stand"] = time.strftime("%Y%m%d%H%M%S", time.gmtime())  # neue Standbilder, neue Adressen
     meta_pfad.write_text(json.dumps(meta, separators=(",", ":")))
 
 

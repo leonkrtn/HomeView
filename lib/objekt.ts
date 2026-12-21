@@ -113,6 +113,9 @@ export interface FramesMeta {
   sizes: Record<string, { w: number; h: number; bytes: number }>;
   /** Pro Raum das schärfste Bild rund um den Haltepunkt (Index ab 0) und die Standbilder. */
   halt?: Record<string, { bild: number; varianten: string[] }>;
+  /** Wann die Bilder erzeugt wurden. Hängt als ?v= an den Adressen, damit Browser nach neuem
+   *  Video nicht die alten Bilder aus dem Zwischenspeicher zeigen (gleiche Dateinamen). */
+  stand?: string;
 }
 
 export interface ObjektDaten {
@@ -129,11 +132,13 @@ const MEDIEN = (process.env.NEXT_PUBLIC_MEDIEN_BASIS ?? "").replace(/\/$/, "") |
 
 export const pfad = (id: string, datei: string) => `${MEDIEN}/${id}/${datei}`;
 
-export const bildUrl = (id: string, variante: string, nr: number) =>
-  `${MEDIEN}/${id}/frames/${variante}/${String(nr + 1).padStart(4, "0")}.webp`;
+const version = (stand?: string) => (stand ? `?v=${encodeURIComponent(stand)}` : "");
 
-export const haltUrl = (id: string, variante: string, raumId: string) =>
-  `${MEDIEN}/${id}/frames/halt/${variante}/${raumId}.webp`;
+export const bildUrl = (id: string, variante: string, nr: number, stand?: string) =>
+  `${MEDIEN}/${id}/frames/${variante}/${String(nr + 1).padStart(4, "0")}.webp${version(stand)}`;
+
+export const haltUrl = (id: string, variante: string, raumId: string, stand?: string) =>
+  `${MEDIEN}/${id}/frames/halt/${variante}/${raumId}.webp${version(stand)}`;
 
 export function flaeche(form: Punkt[]) {
   let a = 0;

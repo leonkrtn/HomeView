@@ -18,7 +18,7 @@ interface Props {
 export function titelbild(o: Objekt, frames: FramesMeta) {
   const raeume = [...o.raeume].sort((a, b) => flaeche(b.form) - flaeche(a.form));
   const r = raeume.find((x) => frames.halt?.[x.id]?.varianten.includes("quer"));
-  return r ? { src: haltUrl(o.id, "quer", r.id), raum: r } : null;
+  return r ? { src: haltUrl(o.id, "quer", r.id, frames.stand), raum: r } : null;
 }
 
 export default function Einstieg({ o, frames, s, fortschritt, frei, fehler, onStart }: Props) {

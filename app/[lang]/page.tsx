@@ -17,7 +17,7 @@ function titelbild(o: Objekt, frames: FramesMeta) {
   const r = [...o.raeume]
     .sort((a, b) => flaeche(b.form) - flaeche(a.form))
     .find((x) => frames.halt?.[x.id]?.varianten.includes("quer"));
-  return r ? haltUrl(o.id, "quer", r.id) : null;
+  return r ? haltUrl(o.id, "quer", r.id, frames.stand) : null;
 }
 
 function Pfeil() {
