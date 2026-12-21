@@ -60,14 +60,14 @@ die API-Routen ebenso.
    kurz ein Hinweis. Danach hängt nichts mehr am Scrollen, auch auf dem Handy nicht.
 2. **Übergang**: Sobald das Ende der Startseite in der oberen Bildhälfte steht, blendet das
    Weiß in das Video über.
-3. **Rundgang**: Scrollen spielt das Video vor und zurück. In jedem Raum hält die Tour lange auf
-   einem scharfen Standbild an (Höhe von `.halt` in `app/globals.css`: am Rechner 420svh, auf
-   dem Handy 180svh, weil ein Wisch dort viel weniger Weg ist). Bleibt man stehen, rastet das Bild
-   auf ein ganzes Einzelbild ein, statt zwei halb überblendet zu zeigen. Unten rechts steht die
-   Infokarte mit Raum x von y, Name, Fläche und Maßen. Kurz vor dem Haltepunkt klappt sie auf:
-   Satz, Stichworte und drei Fotos. Die ganze Karte ist ein Knopf, unten steht „Fotos und
-   Details“ mit der Anzahl der Fotos. Auf dem Handy bleibt die Karte reduziert: Name, Maße, ein
-   Satz und der Weg zu den Fotos.
+3. **Rundgang**: Scrollen spielt das Video vor und zurück. Angehalten wird nur, solange sich
+   dabei etwas bewegt: Kommt das Video in einem Raum an, steht es auf einem scharfen Standbild,
+   und die Infokarte des Raums scrollt von unten einmal durchs Bild (Raum x von y, Name,
+   Fläche, Maße, Satz, Stichworte, drei Fotos). Ist sie oben hinaus, läuft das Video weiter. Der
+   Haltepunkt ist also genau so lang wie die Karte (`.halt` in `app/globals.css`), am Rechner
+   etwa 1,4 Bildschirmhöhen, auf dem Handy etwa 1,3. Die ganze Karte ist ein Knopf zur
+   Raumansicht. Auf dem Handy bleibt sie reduziert: Name, Maße, ein Satz und der Weg zu den
+   Fotos. Bleibt man stehen, rastet das Bild auf ein ganzes Einzelbild ein.
 4. **Raumleiste** unten: ein Abschnitt je Raum, der sich mit dem Video füllt; Antippen springt
    zum Raum. Auf dem Handy nur der Fortschritt, der Name steht in der Karte.
 5. **Raumansicht**: Blatt von rechts mit Satz, allen Fotos (Antippen öffnet sie groß, Pfeile

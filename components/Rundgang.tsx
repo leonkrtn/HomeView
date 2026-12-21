@@ -11,8 +11,9 @@ import Einstieg from "./Einstieg";
 import Termin from "./Termin";
 
 const VH_PRO_SEK = 55;      // Scrollhöhe pro Videosekunde (in vh)
-// Scrollhöhe eines Haltepunkts steht in globals.css (.halt): am Rechner lang, auf dem Handy kürzer,
-// damit sich das Wischen dort nicht wie Stehenbleiben anfühlt
+// Ein Haltepunkt ist genau so lang, wie die Infokarte des Raums braucht, um einmal durchs Bild
+// zu scrollen (.halt in globals.css). Ohne Karte kein Anhalten: Stillstand ohne etwas, das sich
+// bewegt, fühlt sich an wie ein hängender Rundgang.
 const UEBERGANG_VH = 45;    // nach der Startseite steht das erste Bild noch kurz, bevor es losgeht
 const ABSCHLUSS_VH = 160;   // nach dem letzten Raum: Bild wird unscharf, Makler erscheint
 const FREIGABE = 0.35;      // Anteil geladener Bytes, ab dem man losscrollen darf
@@ -33,7 +34,7 @@ interface Zustand {
   unschaerfe: number;  // 0 bis 1, nach dem letzten Raum
   raum: number;
   modus: Modus;
-  offen: boolean;      // Infokarte ausgeklappt (im Haltepunkt und kurz davor und danach)
+  offen: boolean;      // im Haltepunkt: Video steht, die Infokarte scrollt durch
 }
 
 function waehleVariante(sizes: FramesMeta["sizes"], hochkant: boolean) {
@@ -85,7 +86,6 @@ export default function Rundgang({ objekt: o, frames, sprache, termine = false }
   const [frei, setFrei] = useState(false);
   const [hinweis, setHinweis] = useState(false);
   const [raum, setRaum] = useState(0);
-  const [karteOffen, setKarteOffen] = useState(false);
   const [modus, setModus] = useState<Modus>("intro");
   const [detail, setDetail] = useState<number | null>(null);
   const [vollbild, setVollbild] = useState<{ raum: number; foto: number } | null>(null);
@@ -253,9 +253,7 @@ export default function Rundgang({ objekt: o, frames, sprache, termine = false }
         if (sy < a.oben || sy >= a.oben + Math.max(a.hoehe, 1)) continue;
         const f = a.hoehe > 0 ? (sy - a.oben) / a.hoehe : 0;
         if (a.art === "gang") {
-          // Die Karte klappt kurz vor dem Haltepunkt auf und bleibt beim Weitergehen noch etwas offen
-          const offen = a.hinein ? f > 0.8 : f < 0.25;
-          z = { ...z, zeit: a.t0 + (a.t1 - a.t0) * f, raum: a.raum, modus: "tour", offen };
+          z = { ...z, zeit: a.t0 + (a.t1 - a.t0) * f, raum: a.raum, modus: "tour", offen: false };
         } else if (a.art === "halt") {
           z = { ...z, zeit: haltZeit[a.raum], raum: a.raum, modus: "tour", offen: true };
         } else if (a.art === "abschluss") {
@@ -284,7 +282,7 @@ export default function Rundgang({ objekt: o, frames, sprache, termine = false }
     let zeit = ziel.zeit;
     let deckung = ziel.deckung;
     let unschaerfe = ziel.unschaerfe, zuletztUnschaerfe = -1;
-    let letzterRaum = -1, letzterModus = "", letztesOffen = false;
+    let letzterRaum = -1, letzterModus = "";
     let raf = 0;
 
     // Nächstes geladenes Bild, bevorzugt davor (beim Vorwärtsscrollen springt das Bild so nie voraus)
@@ -308,7 +306,6 @@ export default function Rundgang({ objekt: o, frames, sprache, termine = false }
       unschaerfe = Math.abs(du) > 0.004 ? unschaerfe + du * 0.2 : ziel.unschaerfe;
       // Zustand für die Oberfläche immer melden, auch wenn das Bild stillsteht (z. B. im Haltepunkt)
       if (ziel.raum !== letzterRaum) { letzterRaum = ziel.raum; setRaum(ziel.raum); }
-      if (ziel.offen !== letztesOffen) { letztesOffen = ziel.offen; setKarteOffen(ziel.offen); }
       if (ziel.modus !== letzterModus) { letzterModus = ziel.modus; setModus(ziel.modus); }
       if (weiss.current) weiss.current.style.opacity = String(deckung);
       if (unschaerfe !== zuletztUnschaerfe) {
@@ -461,11 +458,15 @@ export default function Rundgang({ objekt: o, frames, sprache, termine = false }
     return () => window.removeEventListener("keydown", k);
   }, [vollbild, detail, o]);
 
-  /** Zum Haltepunkt eines Raums springen. */
+  /** Zum Haltepunkt eines Raums springen: so, dass seine Karte mitten im Bild steht. */
   const springe = useCallback((i: number, sanft = false) => {
-    const el = bloecke.current.get(`halt-${i}`);
-    if (!el) return;
-    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY + 2, behavior: (sanft ? "smooth" : "instant") as ScrollBehavior });
+    const halt = bloecke.current.get(`halt-${i}`), karte = bloecke.current.get(`karte-${i}`);
+    if (!halt || !karte) return;
+    const vh = window.innerHeight;
+    const k = karte.getBoundingClientRect(), h = halt.getBoundingClientRect();
+    const mitte = k.top + window.scrollY - Math.max(vh * 0.12, (vh - k.height) / 2);
+    const oben = h.top + window.scrollY + 2, unten = h.bottom + window.scrollY - vh * 0.5;
+    window.scrollTo({ top: Math.min(Math.max(mitte, oben), Math.max(oben, unten)), behavior: (sanft ? "smooth" : "instant") as ScrollBehavior });
   }, []);
 
   /** Von der Startseite in den Rundgang: sanft bis zum ersten Raum. */
@@ -476,7 +477,6 @@ export default function Rundgang({ objekt: o, frames, sprache, termine = false }
   }, [zeigeHinweis]);
 
   const offen = detail !== null || vollbild !== null || terminOffen;
-  const r = o.raeume[raum];
   const stil = (o.akzent ? { "--akzent": o.akzent } : {}) as CSSProperties;
   const firma = o.makler.firma ?? o.makler.name;
   const mass = (i: number) => {
@@ -488,6 +488,51 @@ export default function Rundgang({ objekt: o, frames, sprache, termine = false }
   const rueckweg = o.makler.website ?? (o.demo ? `/${s}` : null);
   const rueckText = o.makler.website ? w.zurueckZu(firma) : w.zurUebersicht;
 
+  /** Infokarte eines Raums: die ganze Karte ist ein Knopf zur Raumansicht. */
+  const karte = (i: number) => {
+    const x = o.raeume[i];
+    const m = mass(i);
+    return (
+      <button
+        type="button"
+        className="karte"
+        ref={block(`karte-${i}`)}
+        onClick={() => setDetail(i)}
+        aria-label={`${t(x.name, s)}: ${w.raumAnsehen}`}
+      >
+        <span className="karte-zaehler">
+          {w.raumVon(i + 1, n)}
+          {o.geschosse.length > 1 && <> · {geschossName(x.geschoss)}</>}
+        </span>
+        <span className="karte-name">{t(x.name, s)}</span>
+        <span className="karte-mass zahl">{m.qm} <i>·</i> {m.seiten}</span>
+        <span className="karte-mehr">
+          {x.satz && <span className="karte-satz">{t(x.satz, s)}</span>}
+          {x.merkmale.length > 0 && (
+            <span className="karte-merkmale">
+              {x.merkmale.map((y, k) => <span key={k}>{t(y, s)}</span>)}
+            </span>
+          )}
+          {x.fotos.length > 0 && (
+            <span className="karte-fotos">
+              {x.fotos.slice(0, 3).map((f, k) => (
+                <span key={f.datei} data-mehr={k === 2 && x.fotos.length > 3 ? `+${x.fotos.length - 3}` : undefined}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={pfad(o.id, f.datei)} alt="" loading="lazy" />
+                </span>
+              ))}
+            </span>
+          )}
+        </span>
+        <span className="karte-fuss">
+          <span>{w.raumAnsehen}</span>
+          {x.fotos.length > 0 && <span className="karte-anzahl">{x.fotos.length} {x.fotos.length === 1 ? w.foto : w.fotos}</span>}
+          <Pfeil />
+        </span>
+      </button>
+    );
+  };
+
   return (
     <div className="rundgang" data-modus={modus} data-overlay={offen ? "" : undefined} style={stil}>
       {/* ---------- feste Bühne ---------- */}
@@ -495,74 +540,6 @@ export default function Rundgang({ objekt: o, frames, sprache, termine = false }
         <canvas className="bild" ref={leinwand} aria-hidden="true" />
         <div className="schleier" aria-hidden="true" />
         <div className="weiss" ref={weiss} aria-hidden="true" />
-
-        <div className="marke" aria-hidden={modus !== "tour"}>
-          {o.makler.logo
-            // eslint-disable-next-line @next/next/no-img-element
-            ? <img src={o.makler.logo} alt={firma} />
-            : <span>{firma}</span>}
-        </div>
-
-        {/* Infokarte: die ganze Karte ist ein Knopf zur Raumansicht */}
-        {r && (
-          <button
-            type="button"
-            className="karte"
-            data-offen={karteOffen ? "" : undefined}
-            onClick={() => setDetail(raum)}
-            tabIndex={modus === "tour" ? 0 : -1}
-            aria-label={`${t(r.name, s)}: ${w.raumAnsehen}`}
-          >
-            <span className="karte-zaehler">
-              {w.raumVon(raum + 1, n)}
-              {o.geschosse.length > 1 && <> · {geschossName(r.geschoss)}</>}
-            </span>
-            <span className="karte-name" key={`name-${raum}`}>{t(r.name, s)}</span>
-            <span className="karte-mass zahl">{mass(raum).qm} <i>·</i> {mass(raum).seiten}</span>
-            <span className="karte-mehr" aria-hidden={!karteOffen}>
-              <span className="karte-mehr-innen" key={`mehr-${raum}`}>
-                <span className="karte-satz">{t(r.satz, s)}</span>
-                {r.merkmale.length > 0 && (
-                  <span className="karte-merkmale">
-                    {r.merkmale.map((m, k) => <span key={k}>{t(m, s)}</span>)}
-                  </span>
-                )}
-                {r.fotos.length > 0 && (
-                  <span className="karte-fotos">
-                    {r.fotos.slice(0, 3).map((f, k) => (
-                      <span key={f.datei} data-mehr={k === 2 && r.fotos.length > 3 ? `+${r.fotos.length - 3}` : undefined}>
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={pfad(o.id, f.datei)} alt="" loading="lazy" />
-                      </span>
-                    ))}
-                  </span>
-                )}
-              </span>
-            </span>
-            <span className="karte-fuss">
-              <span>{w.raumAnsehen}</span>
-              {r.fotos.length > 0 && <span className="karte-anzahl">{r.fotos.length} {r.fotos.length === 1 ? w.foto : w.fotos}</span>}
-              <Pfeil />
-            </span>
-          </button>
-        )}
-
-        {/* Raumleiste: Fortschritt je Raum, Antippen springt dorthin */}
-        <nav className="raumleiste" aria-label={w.raeumeImRundgang} aria-hidden={modus !== "tour"}>
-          <ol ref={leiste}>
-            {o.raeume.map((x, i) => {
-              const a = x.von / dauer, b = (i + 1 < n ? o.raeume[i + 1].von : dauer) / dauer;
-              return (
-                <li key={x.id} style={{ "--a": a, "--b": b } as CSSProperties}>
-                  <button type="button" onClick={() => springe(i, true)} aria-current={i === raum ? "step" : undefined} tabIndex={modus === "tour" ? 0 : -1}>
-                    <span className="spur"><span /></span>
-                    <span className="raumleiste-name">{t(x.name, s)}</span>
-                  </button>
-                </li>
-              );
-            })}
-          </ol>
-        </nav>
 
         {/* Abschluss: Logo und Website des Maklers über dem unscharfen Bild */}
         <div className="abschluss" aria-hidden={modus !== "abschluss"}>
@@ -592,6 +569,31 @@ export default function Rundgang({ objekt: o, frames, sprache, termine = false }
         </p>
       </div>
 
+      {/* Logo und Raumleiste liegen über der Bühne und über den durchlaufenden Karten */}
+      <div className="marke" aria-hidden={modus !== "tour"}>
+        {o.makler.logo
+          // eslint-disable-next-line @next/next/no-img-element
+          ? <img src={o.makler.logo} alt={firma} />
+          : <span>{firma}</span>}
+      </div>
+
+      {/* Raumleiste: Fortschritt je Raum, Antippen springt dorthin */}
+      <nav className="raumleiste" aria-label={w.raeumeImRundgang} aria-hidden={modus !== "tour"}>
+        <ol ref={leiste}>
+          {o.raeume.map((x, i) => {
+            const a = x.von / dauer, b = (i + 1 < n ? o.raeume[i + 1].von : dauer) / dauer;
+            return (
+              <li key={x.id} style={{ "--a": a, "--b": b } as CSSProperties}>
+                <button type="button" onClick={() => springe(i, true)} aria-current={i === raum ? "step" : undefined} tabIndex={modus === "tour" ? 0 : -1}>
+                  <span className="spur"><span /></span>
+                  <span className="raumleiste-name">{t(x.name, s)}</span>
+                </button>
+              </li>
+            );
+          })}
+        </ol>
+      </nav>
+
       {/* ---------- Startseite des Objekts ---------- */}
       <section className="intro" ref={block("intro")}>
         <Einstieg o={o} frames={frames} s={s} fortschritt={fortschritt} frei={frei} fehler={fehler} onStart={starte} />
@@ -604,7 +606,7 @@ export default function Rundgang({ objekt: o, frames, sprache, termine = false }
         return (
           <div key={x.id} className="raum-abschnitt">
             <div className="abstand" ref={block(`rein-${i}`)} style={{ height: `${Math.max(0, x.halt - x.von) * VH_PRO_SEK}svh` }} />
-            <div className="halt" ref={block(`halt-${i}`)} />
+            <div className="halt" ref={block(`halt-${i}`)}>{karte(i)}</div>
             <div className="abstand" ref={block(`raus-${i}`)} style={{ height: `${Math.max(0, nv - x.halt) * VH_PRO_SEK}svh` }} />
           </div>
         );

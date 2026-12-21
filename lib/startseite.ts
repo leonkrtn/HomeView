@@ -8,7 +8,7 @@ export const KONTAKT_EMAIL = process.env.NEXT_PUBLIC_KONTAKT_EMAIL || "kontakt@e
 const de = {
   titel: "HomeView: Wohnungen als Rundgang für Makler",
   beschreibung: "Aus einem kurzen Video wird ein Rundgang, durch den Interessenten Raum für Raum scrollen, mit Maßen, Fotos und Text zu jedem Raum.",
-  nav: { beispiele: "Beispiele", ablauf: "Ablauf", kontakt: "Kontakt" },
+  nav: { beispiele: "Beispiele", kontakt: "Kontakt" },
   held: {
     titel: "Ein Rundgang statt einer Fotogalerie.",
     text: "HomeView macht aus einem kurzen Video einen Rundgang, durch den Interessenten Raum für Raum scrollen: mit Fläche, Maßen, Fotos und einem Satz zu jedem Raum. Sie verschicken nur einen Link.",
@@ -39,34 +39,6 @@ const de = {
     ],
     crm: "Sie arbeiten mit onOffice? Anfragen aus dem Rundgang lassen sich später direkt dort übernehmen.",
   },
-  ablauf: {
-    titel: "In drei Schritten zum Rundgang",
-    schritte: [
-      {
-        titel: "Video drehen",
-        text: "Einmal ruhig durch die Wohnung gehen und in jedem Raum zwei, drei Sekunden stehen bleiben. Ein aktuelles Handy reicht.",
-      },
-      {
-        titel: "Rundgang bekommen",
-        text: "Wir setzen die Haltepunkte, legen Flächen, Maße, Texte und Fotos für jeden Raum an und gestalten alles mit Ihrem Logo.",
-      },
-      {
-        titel: "Link teilen",
-        text: "Den Link setzen Sie ins Inserat, ins Exposé oder auf Ihre Website oder schicken ihn per WhatsApp. Am Ende führt der Rundgang zurück auf Ihre Seite.",
-      },
-    ],
-  },
-  inhalt: {
-    titel: "Was in jedem Rundgang steckt",
-    liste: [
-      "Startseite mit Preis, Eckdaten und Beschreibung",
-      "Jeder Raum mit Fläche und Maßen",
-      "Fotos, Text und Ausstattung je Raum",
-      "Bemaßter Plan zu jedem Raum",
-      "Deutsch und Englisch",
-      "Ihr Logo, Ihre Farbe, Ihr Link am Ende",
-    ],
-  },
   kontakt: {
     titel: "Ihr nächstes Objekt als Rundgang",
     text: "Schreiben Sie uns, welches Objekt Sie zeigen möchten. Wir melden uns und besprechen mit Ihnen, wie das Video entsteht.",
@@ -81,7 +53,7 @@ type Text = typeof de;
 const en: Text = {
   titel: "HomeView: walk-through tours of homes for estate agents",
   beschreibung: "A short video becomes a tour that buyers and tenants scroll through room by room, with dimensions, photos and text for every room.",
-  nav: { beispiele: "Examples", ablauf: "How it works", kontakt: "Contact" },
+  nav: { beispiele: "Examples", kontakt: "Contact" },
   held: {
     titel: "A walk-through instead of a photo gallery.",
     text: "HomeView turns a short video into a tour that people scroll through room by room: with area, dimensions, photos and a sentence for every room. All you send is a link.",
@@ -111,34 +83,6 @@ const en: Text = {
       },
     ],
     crm: "Working with onOffice? Enquiries from the tour can later go straight into it.",
-  },
-  ablauf: {
-    titel: "Three steps to a tour",
-    schritte: [
-      {
-        titel: "Film a video",
-        text: "Walk calmly through the home and pause for two or three seconds in every room. A recent phone is enough.",
-      },
-      {
-        titel: "Get the tour",
-        text: "We set the stops, add area, dimensions, text and photos for every room and style it all with your logo.",
-      },
-      {
-        titel: "Share the link",
-        text: "Put the link in the listing, the brochure or on your website, or send it via WhatsApp. At the end the tour leads back to your page.",
-      },
-    ],
-  },
-  inhalt: {
-    titel: "What every tour includes",
-    liste: [
-      "Opening page with price, key facts and description",
-      "Every room with area and dimensions",
-      "Photos, text and features for each room",
-      "Dimensioned plan of every room",
-      "German and English",
-      "Your logo, your colour, your link at the end",
-    ],
   },
   kontakt: {
     titel: "Your next listing as a tour",
