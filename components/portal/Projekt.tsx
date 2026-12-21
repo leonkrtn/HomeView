@@ -428,7 +428,7 @@ export default function Projekt({ einreichung: e0 }: Props) {
           </div>
         </Abschnitt>
 
-        <Abschnitt id="video" titel="Video" text="Am besten in 4K, quer, ruhig gehen. In jedem Raum zwei bis drei Sekunden stehen bleiben, dort hält der Rundgang später an. Große Dateien gehen in Stücken hoch; bricht die Verbindung ab, wählen Sie dieselbe Datei noch einmal und es geht an der Stelle weiter.">
+        <Abschnitt id="video" titel="Video" text="Am besten in 4K, quer, in einem Zug ohne Schnitt: einmal durch die ganze Wohnung gehen, wie bei einer Besichtigung. In jedem Raum zwei bis drei Sekunden stehen bleiben, dort hält der Rundgang später an. Große Dateien gehen in Stücken hoch; bricht die Verbindung ab, wählen Sie dieselbe Datei noch einmal und es geht an der Stelle weiter.">
           <ul className="p-dateien">{video.map((x) => dateiZeile(x))}</ul>
           {auswahl(video.length ? "Anderes Video wählen" : "Video wählen", "video", "video/*,.mov,.mp4,.m4v")}
         </Abschnitt>
@@ -480,7 +480,7 @@ export default function Projekt({ einreichung: e0 }: Props) {
                     <Feld l="Länge in m" v={r.laenge} s={(v) => aendere((x) => { x.raeume[i].laenge = v; })} zahl max={10} />
                     <Feld l="Breite in m" v={r.breite} s={(v) => aendere((x) => { x.raeume[i].breite = v; })} zahl max={10} />
                     <Feld l="Deckenhöhe in m" v={r.deckenhoehe} s={(v) => aendere((x) => { x.raeume[i].deckenhoehe = v; })} zahl max={10} />
-                    <Feld l="Im Video ab (Minute:Sekunde)" v={r.videoAb} s={(v) => aendere((x) => { x.raeume[i].videoAb = v; })} max={10} platzhalter="0:42" hilfe="Freiwillig, hilft uns beim Schnitt." />
+                    <Feld l="Im Video ab (Minute:Sekunde)" v={r.videoAb} s={(v) => aendere((x) => { x.raeume[i].videoAb = v; })} max={10} platzhalter="0:42" hilfe="Freiwillig, hilft uns beim Setzen der Haltepunkte." />
                     <Feld l="Stehen geblieben bei" v={r.videoHalt} s={(v) => aendere((x) => { x.raeume[i].videoHalt = v; })} max={10} platzhalter="0:47" />
                     <Feld breit l="Ein Satz zum Raum" v={r.satz} s={(v) => aendere((x) => { x.raeume[i].satz = v; })} max={400} />
                     <Feld breit l="Text" v={r.text} s={(v) => aendere((x) => { x.raeume[i].text = v; })} zeilen={4} max={3000} />
