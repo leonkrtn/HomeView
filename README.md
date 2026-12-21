@@ -120,9 +120,9 @@ nutzt höchstens zwei Gestaltungsmittel.
 Die Bilder der Fakten-Seite sind Standbilder aus dem Video, gehören also sicher zur selben
 Wohnung. Jedes Objekt lässt sich mit `?design=<name>` in einem anderen Design ansehen.
 
-Die HomeView-Seiten (Startseite, Verwaltung) nutzen die Wortmarke aus `components/Logo.tsx`
-und Schibsted Grotesk für Schriftzug und Text. Das Startvideo `public/start/rundgaenge.mp4`
-ist ein Zusammenschnitt der vier Beispielvideos. Das Favicon liegt als `app/icon.svg`.
+Die HomeView-Seiten (Startseite, Verwaltung) nutzen das Logo aus `components/Logo.tsx`
+(Bildmarke und Schriftzug) und Schibsted Grotesk für Schriftzug und Text. Das Startvideo
+`public/start/rundgaenge.mp4` ist ein Zusammenschnitt der vier Beispielvideos. Das Favicon liegt als `app/icon.svg`.
 
 ## Terminverwaltung mit Supabase
 
