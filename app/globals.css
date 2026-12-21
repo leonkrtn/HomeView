@@ -50,7 +50,8 @@ p {
 .rundgang,
 .expose,
 .start,
-.verwaltung {
+.verwaltung,
+.portal {
   --grund: #fff;
   --tinte: #141414;
   --leise: #64625e;
@@ -279,132 +280,14 @@ p {
   position: relative;
   z-index: 1;
 }
-/* Darstellung karte: oben eine Bildschirmhöhe Luft, die Karte kommt genau dann unten herein
-   (unter der Raumleiste durch), wenn das Video im Raum ankommt. */
-[data-darstellung="karte"] .halt {
-  display: flex;
-  justify-content: flex-end;
-  align-items: flex-start;
-  padding: 100svh var(--rand) 0;
-}
-/* Darstellung film: oben gut eine halbe Bildschirmhöhe Luft. Der Raumname steigt schon über dem
-   laufenden Video auf und steht etwa in der Mitte, wenn das Video anhält. */
-[data-darstellung="film"] .halt {
+/* Oben gut eine halbe Bildschirmhöhe Luft. Der Raumname steigt schon über dem laufenden Video
+   auf und steht etwa in der Mitte, wenn das Video anhält. */
+.halt {
   padding: 55svh var(--rand) 0;
   color: #fff;
 }
 
-/* ---------- Infokarte: die ganze Karte ist ein Knopf ---------- */
-.karte {
-  pointer-events: auto;
-  width: 380px;
-  display: grid;
-  padding: 20px 22px 0;
-  border: 0;
-  border-radius: 18px;
-  background: #fff;
-  color: var(--tinte);
-  text-align: left;
-  box-shadow: var(--schatten);
-}
-.karte:hover .pfeil {
-  transform: translateX(4px);
-}
-.karte-zaehler {
-  font-size: 13px;
-  color: var(--leise);
-}
-.karte-name {
-  margin-top: 4px;
-  font-size: 30px;
-  line-height: 1.1;
-  font-weight: 500;
-  letter-spacing: -0.025em;
-}
-.karte-mass {
-  margin-top: 6px;
-  font-size: 15px;
-  color: var(--leise);
-}
-.karte-mass i {
-  font-style: normal;
-  padding: 0 0.2em;
-  opacity: 0.6;
-}
-.karte-mehr {
-  display: grid;
-  gap: 14px;
-  padding-top: 14px;
-}
-.karte-mehr:empty {
-  display: none;
-}
-.karte-satz {
-  font-size: 16px;
-  line-height: 1.45;
-}
-.karte-merkmale {
-  font-size: 14px;
-  line-height: 1.5;
-  color: var(--leise);
-}
-.karte-merkmale span {
-  white-space: nowrap;
-}
-/* Trennpunkt am Ende statt am Anfang: bricht die Zeile um, beginnt die neue nicht mit „·“ */
-.karte-merkmale span:not(:last-child)::after {
-  content: " · ";
-  white-space: normal;
-}
-.karte-fotos {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 6px;
-}
-.karte-fotos span {
-  position: relative;
-}
-.karte-fotos img {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  border-radius: 8px;
-  background: var(--flaeche);
-}
-.karte-fotos [data-mehr]::after {
-  content: attr(data-mehr);
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  border-radius: 8px;
-  background: rgb(18 18 18 / 0.45);
-  color: #fff;
-  font-size: 15px;
-  font-weight: 500;
-}
-.karte-fuss {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 16px -22px 0;
-  padding: 14px 22px 16px;
-  border-top: 1px solid var(--linie);
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--akzent);
-}
-.karte-anzahl {
-  margin-left: auto;
-  font-weight: 400;
-  font-size: 14px;
-  color: var(--leise);
-}
-.karte-fuss > :first-child + .pfeil {
-  margin-left: auto;
-}
-
-/* ---------- Darstellung film: Inhalt direkt über dem Video ---------- */
+/* ---------- Raum: Inhalt direkt über dem Video ---------- */
 .raum-text {
   max-width: 680px;
 }
@@ -693,6 +576,12 @@ p {
   font-weight: 600;
   font-size: 18px;
 }
+.ein-wege {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px 22px;
+}
 .ein-kopf a {
   font-size: 14px;
   color: var(--leise);
@@ -734,35 +623,6 @@ p {
 .ein-umfang {
   font-size: 13px;
   color: var(--leise);
-}
-/* Auswahl der Darstellung: zwei Wörter, das gewählte dunkel und unterstrichen */
-.ein-ansicht {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: flex-end;
-  gap: 4px 14px;
-  margin-top: 4px;
-  font-size: 14px;
-  color: var(--leise);
-}
-.ein-ansicht button {
-  padding: 2px 0;
-  border: 0;
-  background: none;
-  color: var(--leise);
-  font-size: 14px;
-  text-decoration: none;
-  text-underline-offset: 5px;
-}
-.ein-ansicht button:hover {
-  color: var(--tinte);
-}
-.ein-ansicht button[aria-checked="true"] {
-  color: var(--tinte);
-  font-weight: 500;
-  text-decoration: underline;
-  text-decoration-thickness: 1.5px;
 }
 .start-knopf {
   position: relative;
@@ -1889,40 +1749,8 @@ p {
   }
   /* Auf dem Handy nur das Wichtigste über dem Video: Name und Maße. Der Rest steckt in der
      Lightbox hinter dem Knopf unten in der Mitte. */
-  [data-darstellung="film"] .halt {
+  .halt {
     padding: 55svh 20px 0;
-  }
-  [data-darstellung="karte"] .halt {
-    padding: 100svh 12px 0;
-  }
-  .karte {
-    width: 100%;
-    padding: 14px 16px 0;
-    border-radius: 16px;
-  }
-  .karte-name {
-    font-size: 24px;
-  }
-  .karte-mass {
-    font-size: 14px;
-  }
-  .karte-merkmale,
-  .karte-fotos {
-    display: none;
-  }
-  .karte-mehr {
-    padding-top: 10px;
-  }
-  .karte-satz {
-    font-size: 15px;
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-  .karte-fuss {
-    margin: 12px -16px 0;
-    padding: 12px 16px 14px;
   }
 
   .raum-zaehler {
@@ -1998,9 +1826,6 @@ p {
   .ein-start {
     justify-items: stretch;
   }
-  .ein-ansicht {
-    justify-content: flex-start;
-  }
   .start-knopf {
     width: 100%;
   }
@@ -2064,12 +1889,8 @@ p {
     padding: 7px 10px;
   }
 }
-/* wenig Höhe (Querformat am Handy, kleine Fenster): Fotos in der Karte weglassen, Raumname kleiner */
+/* wenig Höhe (Querformat am Handy, kleine Fenster): Raumname kleiner */
 @media (max-height: 640px) {
-  .karte-fotos,
-  .karte-merkmale {
-    display: none;
-  }
   .raum-name {
     font-size: clamp(40px, 6vw, 72px);
   }
@@ -2081,5 +1902,638 @@ p {
   *::after {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+/* ---------- Anfrage, Anmeldung, Makler-Konto, Verwaltung ---------- */
+.portal {
+  min-height: 100svh;
+  color: var(--tinte);
+}
+.p-kopf {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 22px var(--rand, 32px);
+}
+.p-kopf > a {
+  text-decoration: none;
+}
+.p-kopf .wortmarke {
+  font-size: 20px;
+}
+.p-kopf nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px 22px;
+  font-size: 15px;
+}
+.p-kopf nav a {
+  color: var(--leise);
+  text-decoration: none;
+}
+.p-kopf nav a:hover {
+  color: var(--tinte);
+}
+.p-inhalt {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: clamp(16px, 4vw, 48px) var(--rand, 32px) 120px;
+}
+.p-schmal-seite {
+  max-width: 760px;
+}
+.p-inhalt h1 {
+  font-size: clamp(34px, 4.4vw, 56px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+.p-einleitung {
+  max-width: 40em;
+  margin-top: 14px;
+  color: #3b3a37;
+  font-size: 18px;
+  line-height: 1.5;
+}
+.p-leise {
+  color: var(--leise);
+  font-size: 15px;
+}
+.p-fussnote {
+  margin-top: 28px;
+}
+.p-abschnitt {
+  margin: 56px 0 0;
+  padding: 28px 0 0;
+  border: 0;
+  border-top: 1px solid var(--linie);
+  min-width: 0;
+}
+.p-abschnitt h2,
+.p-abschnitt legend {
+  padding: 0;
+  font-size: 26px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+fieldset.p-abschnitt legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 18px;
+}
+fieldset.p-abschnitt legend + * {
+  clear: both;
+}
+.p-abschnitt h2 + .p-einleitung {
+  margin-top: 6px;
+  font-size: 16px;
+  color: var(--leise);
+}
+.p-abschnitt > h2 + * {
+  margin-top: 20px;
+}
+.p-ohne-rahmen {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.p-sprung {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  margin-top: 28px;
+  font-size: 15px;
+}
+.p-sprung a {
+  color: var(--leise);
+  text-underline-offset: 4px;
+}
+.p-sprung a:hover {
+  color: var(--tinte);
+}
+
+/* Felder: Beschriftung über dem Feld, nur ein Rahmen, keine Fläche */
+.p-formular {
+  margin-top: 8px;
+}
+.p-raster {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 18px 22px;
+  margin-top: 18px;
+}
+.p-breit {
+  grid-column: 1 / -1;
+}
+.p-feld {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  min-width: 0;
+}
+.p-schmal .p-feld + .p-feld {
+  margin-top: 16px;
+}
+.p-feld > span:first-child {
+  font-size: 14px;
+  color: #3b3a37;
+}
+.p-feld > span i {
+  font-style: normal;
+  color: var(--leise);
+  font-size: 13px;
+  margin-left: 6px;
+}
+.p-feld small {
+  font-size: 13px;
+  color: var(--leise);
+}
+.p-unten {
+  align-content: end;
+}
+.p-unten > * {
+  justify-self: start;
+}
+.p-schmal {
+  max-width: 460px;
+}
+.portal input:not([type="radio"]):not([type="checkbox"]):not([type="color"]),
+.portal select,
+.portal textarea {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid rgb(20 20 20 / 0.22);
+  border-radius: 4px;
+  background: transparent;
+  font: inherit;
+  font-size: 16px;
+  color: var(--tinte);
+}
+.portal textarea {
+  resize: vertical;
+  line-height: 1.45;
+}
+.portal input:focus,
+.portal select:focus,
+.portal textarea:focus {
+  outline: 2px solid var(--tinte);
+  outline-offset: -1px;
+}
+.portal input:disabled,
+.portal select:disabled,
+.portal textarea:disabled {
+  color: var(--leise);
+  border-color: var(--linie);
+}
+.portal input[type="radio"],
+.portal input[type="checkbox"] {
+  accent-color: var(--tinte);
+  width: 17px;
+  height: 17px;
+  margin: 0 6px 0 0;
+  vertical-align: -3px;
+}
+.p-wahl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  padding: 10px 0;
+}
+.p-farbe {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.p-farbe input[type="color"] {
+  width: 46px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgb(20 20 20 / 0.22);
+  border-radius: 4px;
+  background: transparent;
+}
+.p-versteckt {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.p-zeile {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 22px;
+  margin-top: 28px;
+}
+
+/* Knöpfe */
+.p-knopf {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 22px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--tinte);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.p-knopf:hover {
+  background: #383836;
+}
+.p-knopf:disabled {
+  background: #a9a8a4;
+  cursor: default;
+}
+.p-knopf.klein {
+  padding: 9px 16px;
+  font-size: 14px;
+}
+.p-knopf.zweit {
+  background: transparent;
+  color: var(--tinte);
+  box-shadow: inset 0 0 0 1px rgb(20 20 20 / 0.25);
+}
+.p-knopf.zweit:hover {
+  background: var(--flaeche);
+}
+.p-auswahl {
+  margin-top: 14px;
+}
+.p-textknopf {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--tinte);
+  font-size: 15px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.p-textknopf.leise {
+  color: var(--leise);
+}
+.p-textknopf:disabled {
+  color: #b4b3af;
+  cursor: default;
+}
+
+/* Meldungen: Text mit Linie links, keine hinterlegte Fläche */
+.p-fehler,
+.p-ok,
+.p-hinweis,
+.p-passwort {
+  margin-top: 18px;
+  padding: 2px 0 2px 16px;
+  border-left: 3px solid var(--tinte);
+  font-size: 16px;
+}
+.p-fehler {
+  border-left-color: #b3261e;
+  color: #8c1d18;
+}
+small.p-fehler {
+  margin-top: 4px;
+  padding: 0;
+  border: 0;
+  font-size: 13px;
+}
+.p-ok {
+  border-left-color: var(--akzent);
+}
+.p-fehler ul,
+.p-fehlt {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+.p-passwort p + p {
+  margin-top: 8px;
+}
+.p-passwort-wert code {
+  font-size: 22px;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  letter-spacing: 0.04em;
+  user-select: all;
+}
+.p-danke {
+  margin-top: 36px;
+  padding-top: 28px;
+  border-top: 1px solid var(--linie);
+}
+.p-danke h2 {
+  font-size: 28px;
+}
+.p-danke p {
+  margin-top: 12px;
+  max-width: 36em;
+}
+
+/* Listen: Zeilen mit Linie */
+.p-liste {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+}
+.p-liste > li {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--linie);
+}
+.p-liste > li:first-child {
+  border-top: 1px solid var(--linie);
+}
+.p-liste > li > p {
+  margin-top: 6px;
+}
+.p-liste a {
+  text-underline-offset: 3px;
+}
+.p-liste-kopf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+}
+.p-liste-kopf strong {
+  font-size: 19px;
+  font-weight: 500;
+}
+.p-liste-kopf strong a {
+  text-decoration: none;
+}
+.p-liste-kopf strong a:hover {
+  text-decoration: underline;
+}
+.p-stand {
+  font-size: 14px;
+  font-weight: 500;
+}
+.p-stand::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 7px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  vertical-align: 1px;
+}
+.p-stand[data-stand="online"]::before,
+li[data-stand="angenommen"] .p-stand::before {
+  border-color: var(--akzent);
+  background: var(--akzent);
+}
+li[data-stand="abgelehnt"] {
+  color: var(--leise);
+}
+.p-nachricht {
+  max-width: 46em;
+  white-space: pre-line;
+}
+.p-aktionen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+  margin-top: 14px;
+  font-size: 15px;
+}
+.p-klein-feld {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--leise);
+}
+.portal .p-klein-feld select {
+  width: auto;
+  padding: 6px 8px;
+  font-size: 15px;
+}
+.p-rundgaenge {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin-top: 10px;
+  font-size: 15px;
+}
+.p-neu {
+  margin-bottom: 8px;
+}
+.p-link {
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+/* Zahlen im Konto */
+.p-zahlen {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 16px 24px;
+  margin: 18px 0 0;
+}
+.p-zahlen div {
+  padding-top: 10px;
+  border-top: 1px solid var(--linie);
+}
+.p-zahlen dt {
+  font-size: 14px;
+  color: var(--leise);
+}
+.p-zahlen dd {
+  margin: 4px 0 0;
+  font-size: 26px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  font-variant-numeric: lining-nums;
+}
+.p-weit {
+  width: 100%;
+  max-width: 560px;
+  margin-top: 22px;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+.p-weit caption {
+  text-align: left;
+  color: var(--leise);
+  font-size: 14px;
+  padding-bottom: 8px;
+}
+.p-weit th,
+.p-weit td {
+  padding: 8px 0;
+  border-top: 1px solid var(--linie);
+  text-align: left;
+  font-weight: 400;
+}
+.p-weit td {
+  text-align: right;
+  font-variant-numeric: lining-nums;
+}
+
+/* Projekt-Formular */
+.p-projekt-kopf {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px 32px;
+}
+.p-projekt-kopf h1 {
+  margin-top: 6px;
+}
+.p-projekt-kopf .p-leise + .p-leise,
+.p-projekt-kopf h1 + .p-leise {
+  margin-top: 10px;
+}
+.p-speicher {
+  font-size: 14px;
+  color: var(--leise);
+}
+.p-speicher.fehler {
+  color: #8c1d18;
+}
+.p-unterliste {
+  margin-top: 26px;
+}
+.p-unterliste h3,
+.p-unterliste h4 {
+  font-size: 17px;
+  font-weight: 500;
+}
+.p-unterliste > .p-textknopf {
+  margin-top: 14px;
+}
+.p-weg {
+  margin-top: 10px;
+}
+.p-raeume {
+  list-style: none;
+  margin: 28px 0 22px;
+  padding: 0;
+}
+.p-raum {
+  padding: 24px 0 28px;
+  border-top: 1px solid var(--linie);
+}
+.p-raum:last-child {
+  border-bottom: 1px solid var(--linie);
+}
+.p-raum-kopf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+}
+.p-raum-kopf h3 {
+  font-size: 21px;
+}
+.p-raum-kopf .p-datei-aktionen {
+  margin-left: auto;
+}
+.p-zwei {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0 32px;
+}
+.p-dateien {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+}
+.p-dateien:empty {
+  display: none;
+}
+.p-datei {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 0;
+  border-top: 1px solid var(--linie);
+}
+.p-datei:last-child {
+  border-bottom: 1px solid var(--linie);
+}
+.p-datei img,
+.p-datei-ohne {
+  flex: none;
+  width: 72px;
+  height: 54px;
+  object-fit: cover;
+  border-radius: 4px;
+  background: var(--flaeche);
+}
+.p-datei-name {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.p-datei-name small {
+  font-size: 13px;
+  color: var(--leise);
+}
+.p-datei-aktionen {
+  display: inline-flex;
+  gap: 16px;
+  flex: none;
+}
+.p-balken {
+  display: block;
+  height: 2px;
+  margin-top: 4px;
+  background: var(--linie);
+  overflow: hidden;
+}
+.p-balken span {
+  display: block;
+  height: 100%;
+  background: var(--tinte);
+  transform-origin: left;
+  transition: transform 0.3s;
+}
+@media (max-width: 760px) {
+  .p-kopf {
+    padding: 16px 20px;
+  }
+  .p-inhalt {
+    padding: 16px 20px 96px;
+  }
+  .p-raster {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 14px;
+  }
+  .p-raster > .p-feld:only-child,
+  .p-weg > .p-feld:first-child {
+    grid-column: 1 / -1;
+  }
+  .p-abschnitt {
+    margin-top: 40px;
+  }
+  .p-datei {
+    flex-wrap: wrap;
+  }
+  .p-datei-aktionen {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+@media (max-width: 420px) {
+  .p-raster {
+    grid-template-columns: 1fr;
   }
 }

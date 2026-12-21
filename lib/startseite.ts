@@ -8,7 +8,7 @@ export const KONTAKT_EMAIL = process.env.NEXT_PUBLIC_KONTAKT_EMAIL || "kontakt@e
 const de = {
   titel: "HomeView: Wohnungen als Rundgang für Makler",
   beschreibung: "Aus einem kurzen Video wird ein Rundgang, durch den Interessenten Raum für Raum scrollen, mit Maßen, Fotos und Text zu jedem Raum.",
-  nav: { beispiele: "Beispiele", kontakt: "Kontakt" },
+  nav: { beispiele: "Beispiele", kontakt: "Rundgang anfragen", anmelden: "Anmelden" },
   held: {
     titel: "Ein Rundgang statt einer Fotogalerie.",
     text: "HomeView macht aus einem kurzen Video einen Rundgang, durch den Interessenten Raum für Raum scrollen: mit Fläche, Maßen, Fotos und einem Satz zu jedem Raum. Sie verschicken nur einen Link.",
@@ -41,8 +41,9 @@ const de = {
   },
   kontakt: {
     titel: "Ihr nächstes Objekt als Rundgang",
-    text: "Schreiben Sie uns, welches Objekt Sie zeigen möchten. Wir melden uns und besprechen mit Ihnen, wie das Video entsteht.",
-    knopf: "E-Mail schreiben",
+    text: "Sagen Sie uns, welches Objekt Sie zeigen möchten. Wir melden uns und besprechen mit Ihnen, wie das Video entsteht. Danach bekommen Sie ein Konto, laden dort Video und Fotos hoch und sehen später Link und Aufrufe Ihrer Rundgänge.",
+    knopf: "Rundgang anfragen",
+    mail: "Lieber per E-Mail:",
     betreff: "Rundgang für ein Objekt",
   },
   fuss: "Die Beispielobjekte haben erfundene Angaben. Videos und Fotos: Pexels, freie Lizenz.",
@@ -53,7 +54,7 @@ type Text = typeof de;
 const en: Text = {
   titel: "HomeView: walk-through tours of homes for estate agents",
   beschreibung: "A short video becomes a tour that buyers and tenants scroll through room by room, with dimensions, photos and text for every room.",
-  nav: { beispiele: "Examples", kontakt: "Contact" },
+  nav: { beispiele: "Examples", kontakt: "Request a tour", anmelden: "Log in" },
   held: {
     titel: "A walk-through instead of a photo gallery.",
     text: "HomeView turns a short video into a tour that people scroll through room by room: with area, dimensions, photos and a sentence for every room. All you send is a link.",
@@ -86,8 +87,9 @@ const en: Text = {
   },
   kontakt: {
     titel: "Your next listing as a tour",
-    text: "Tell us which property you would like to show. We will get back to you and talk through how the video is made.",
-    knopf: "Send an email",
+    text: "Tell us which property you would like to show. We will get back to you and talk through how the video is made. You then get an account, upload the video and photos there, and later see the link and views of your tours.",
+    knopf: "Request a tour",
+    mail: "Prefer email:",
     betreff: "A tour for a property",
   },
   fuss: "The sample properties have invented details. Videos and photos: Pexels, free licence.",
