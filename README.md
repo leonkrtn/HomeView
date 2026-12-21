@@ -9,18 +9,20 @@ der vier Designs. Videos und Fotos stammen von Pexels (freie Lizenz); die Fotos 
 Wohnungen als die Videos.
 
 ```
-app/[lang]/page.tsx                  Übersicht aller Objekte            /de, /en
+app/[lang]/page.tsx                  Startseite mit Video und Vorschauen /de, /en
 app/[lang]/[objekt]/page.tsx         Rundgang                           /de/<id>
 app/[lang]/[objekt]/expose/page.tsx  Exposé zum Drucken bzw. als PDF    /de/<id>/expose
 app/[lang]/verwaltung/page.tsx       Terminverwaltung für Makler        /de/verwaltung
 app/api/…                            Termine, Kalender-Feed, REST-API, Cron
-components/Rundgang.tsx              Tour-Engine (Canvas, Scroll, Haltepunkte, Overlays, Laden)
+components/Rundgang.tsx              Tour-Engine (Canvas, Scroll, Haltepunkte, Blätter, Laden)
+components/Einstieg.tsx              Fakten-Seite, je Design ein eigener Aufbau
 components/Grundriss.tsx             Grundriss und bemaßter Raumplan aus Raumpolygonen
 lib/objekt.ts                        Datentypen und Hilfsfunktionen
 lib/termine/                         freie Zeiten, Buchung, Supabase, Webhooks, iCal
 supabase/                            Migration und Beispieldaten
 tools/frames.sh                      Video → WebP-Einzelbilder in drei Varianten
 tools/haltepunkte.py                 schärfstes Standbild je Raum
+tools/vorschau.js                    Vorschaubilder der Fakten-Seiten für die Startseite
 public/objekte/<id>/                 objekt.json, frames/, fotos/
 ```
 
@@ -37,17 +39,22 @@ Ohne Supabase-Zugangsdaten läuft alles im Demo-Modus: Termine lassen sich ausw�
 
 ## Ablauf des Rundgangs
 
-1. **Fakten-Seite** über dem stark unscharfen ersten Videobild. Unten ein flacher Ladebalken.
-   Wer weiterscrollen will, bevor 35 % geladen sind, sieht kurz einen Hinweis darüber.
-2. **Rundgang**: Scrollen spielt das Video vor und zurück. In jedem Raum hält die Tour auf einem
-   scharfen Standbild an. Name, m² und Maße stehen fest unten links; Satz, Stichworte und Foto
-   laufen rechts durch, solange man im Raum ist. Auf dem Handy nur das Wichtigste.
-3. **Raum im Detail**: Der Raum wird unscharf und dient als Hintergrund. Darauf der bemaßte
-   Raumplan, Daten, längerer Text und alle Fotos untereinander (Antippen öffnet sie groß).
-4. **Grundriss**: klein mit mitlaufendem Punkt, groß mit Geschoss-Umschalter; Antippen eines
+1. **Fakten-Seite** auf weißem Grund, je Design anders aufgebaut. Unten ein flacher Ladebalken,
+   der den echten Ladestand zeigt und bei 100 % verschwindet. Wer weiterscrollen will, bevor
+   35 % geladen sind, sieht kurz einen Hinweis darüber.
+2. **Übergang**: Sobald das Ende der Fakten-Seite in der oberen Bildhälfte steht, blendet das
+   Weiß in das scharfe Video über.
+3. **Rundgang**: Scrollen spielt das Video vor und zurück. In jedem Raum hält die Tour auf einem
+   scharfen Standbild an. Name, m² und Maße stehen in einem deckenden Block am Rand, darüber
+   Satz, Stichworte und Foto, solange man im Raum ist. Magazin und Magazin und Plan zeigen die
+   Infos rechts, Bauplan und Wohnlich links, der kleine Grundriss steht auf der anderen Seite.
+   Auf dem Handy nur das Wichtigste.
+4. **Raum im Detail**: deckendes Blatt am Rand mit bemaßtem Raumplan, Daten, längerem Text und
+   allen Fotos untereinander (Antippen öffnet sie groß). Das Video bleibt daneben scharf.
+5. **Grundriss**: klein mit mitlaufendem Punkt, groß mit Geschoss-Umschalter; Antippen eines
    Raums springt dorthin.
-5. **Ende**: wieder unscharf, darauf alle Daten, Grundrisse, Lage mit Karte, Terminbuchung,
-   Makler und Exposé.
+6. **Ende**: zurück ins Weiß, dann großer Preis, alle Daten, Grundrisse, Lage mit Karte,
+   Terminbuchung, Makler und Exposé.
 
 ## Neues Objekt
 
@@ -66,7 +73,9 @@ Ohne Supabase-Zugangsdaten läuft alles im Demo-Modus: Termine lassen sich ausw�
    python3 tools/haltepunkte.py video.mp4 public/objekte/<id>
    ```
 5. Raumfotos nach `fotos/` legen (WebP, etwa 1800 px breit).
-6. `npm run build`: Übersicht, Rundgang und Exposé sind in beiden Sprachen dabei.
+6. `npm run build`: Startseite, Rundgang und Exposé sind in beiden Sprachen dabei.
+7. Vorschau für die Startseite erzeugen, bei laufendem Server: `node tools/vorschau.js
+   http://localhost:3000`, danach neu bauen. Ohne Vorschau zeigt die Startseite ein Standbild.
 
 ## objekt.json
 
@@ -97,18 +106,22 @@ mit mehr Ecken.
 
 Makler wählen ein Design, sie gestalten nicht frei. Alle Schriften sind frei (Google Fonts).
 
-| Design | Schriften | Charakter |
-|---|---|---|
-| `magazin` | Bodoni Moda, Libre Franklin | viel Weißraum, große ruhige Typografie |
-| `bauplan` | IBM Plex Sans Condensed, IBM Plex Mono | feine Linien, Maße, Raster |
-| `wohnlich` | Alegreya, Alegreya Sans | warmer Papierton, Holz- und Erdfarben |
-| `mix` | Spectral, Archivo, IBM Plex Mono | ruhiges Layout, Zahlen und Pläne präzise |
+Die Designs unterscheiden sich im Aufbau der Fakten-Seite, nicht nur in der Schrift. Jedes
+nutzt höchstens zwei Gestaltungsmittel.
 
-Jedes Objekt lässt sich mit `?design=<name>` in einem anderen Design ansehen.
+| Design | Schriften | Fakten-Seite | Mittel |
+|---|---|---|---|
+| `magazin` | Bodoni Moda, Libre Franklin | großes Standbild läuft rechts aus der Seite, der Titel ragt hinein; Eckdaten als Fließtext, nach großem Abstand ein sehr großer Preis | Serifen-Display, Weißraum |
+| `bauplan` | IBM Plex Sans Condensed, IBM Plex Mono | Grundriss auf der halben Seite, Daten im Schriftfeld unten rechts wie auf einer Planzeichnung | Linien, Monospace-Zahlen |
+| `wohnlich` | Alegreya, Alegreya Sans | kleinere Schrift, Standbilder in verschiedenen Größen leicht versetzt, kein Zwei-Spalten-Raster | weiche Ecken, Versatz |
+| `mix` | Spectral, Archivo, IBM Plex Mono | riesiger Preis, Zahlen auf Haarlinien, Bild läuft links aus der Seite | Haarlinien, Monospace-Zahlen |
 
-Die HomeView-Seiten (Übersicht, Verwaltung) nutzen die Hausschrift Geist und das Logo aus
-`components/Logo.tsx`. Die Bildmarke liegt einzeln als `public/homeview-bildmarke.svg`, das
-Favicon als `app/icon.svg`.
+Die Bilder der Fakten-Seite sind Standbilder aus dem Video, gehören also sicher zur selben
+Wohnung. Jedes Objekt lässt sich mit `?design=<name>` in einem anderen Design ansehen.
+
+Die HomeView-Seiten (Startseite, Verwaltung) nutzen die Wortmarke aus `components/Logo.tsx`
+(Bricolage Grotesque) und Geist als Textschrift. Das Startvideo `public/start/rundgaenge.mp4`
+ist ein Zusammenschnitt der vier Beispielvideos. Das Favicon liegt als `app/icon.svg`.
 
 ## Terminverwaltung mit Supabase
 

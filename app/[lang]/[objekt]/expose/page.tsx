@@ -80,7 +80,6 @@ export default async function Expose({ params }: P) {
         const b = box(r.form);
         return (
           <section key={r.id} className="ex-seite ex-raum">
-            <p className="raum-nr"><span>{String(i + 1).padStart(2, "0")}</span><span className="raum-nr-von">/ {String(o.raeume.length).padStart(2, "0")}</span></p>
             <h2>{t(r.name, s)}</h2>
             <p className="raum-mass zahl">{qm(flaeche(r.form), s, 2)} · {zahl(b.w, s, 2)} × {zahl(b.h, s, 2)} m{r.deckenhoehe ? ` · ${w.deckenhoehe} ${zahl(r.deckenhoehe, s, 2)} m` : ""}</p>
             <div className="ex-zwei">
