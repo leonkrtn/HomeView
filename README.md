@@ -80,11 +80,8 @@ die API-Routen ebenso.
    Pfeile blättern), Text, Stichworte, bemaßter Raumplan und Daten, dazu der Weg zum Raum davor
    und danach. Unten geht es zur **Gesamtansicht** des Objekts (`/de/<id>/expose`): alle Räume
    mit Plan, Text und Fotos, Grundriss, Daten, Lage und Ansprechpartner, auch als PDF.
-6. **Abschluss**: Nach dem letzten Raum wird das Bild unscharf. Darüber stehen das Logo des
-   Maklers und ein Knopf zurück auf seine Seite (`makler.website`), bei Beispielobjekten zurück
-   zur Übersicht, darunter „Alle Angaben zum Objekt“ und „Rundgang von vorn“.
-7. **Inserat**: Scrollt man weiter, schiebt sich eine Seite wie aus einem normalen Inserat über
-   das unscharfe Bild (`components/Inserat.tsx`): Standbild und die ersten Fotos oben (Antippen
+6. **Abschluss**: Nach dem letzten Raum wird das Bild unscharf, und gleich darauf schiebt sich
+   eine Seite wie aus einem normalen Inserat darüber (`components/Inserat.tsx`): Standbild und die ersten Fotos oben (Antippen
    öffnet sie groß, die Pfeile blättern durch alle Fotos des Objekts), Adresse, Titel, Preis,
    Zimmer und Fläche, Kosten, Eckdaten mit Energieausweis, Beschreibung, Ausstattung, Räume im
    Überblick (öffnen die Raumansicht), Grundriss je Geschoss und Lage. Rechts steht der

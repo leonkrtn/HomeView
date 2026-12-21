@@ -1,7 +1,7 @@
 "use client";
 // Scroll-Rundgang: Startseite des Objekts auf weißem Grund, dann blendet das Video ein und zeigt
-// Raum für Raum mit Haltepunkten. Nach dem letzten Raum wird das Bild unscharf, darüber stehen
-// Logo und Website des Maklers.
+// Raum für Raum mit Haltepunkten. Nach dem letzten Raum wird das Bild unscharf, und das Objekt
+// schiebt sich als normales Inserat darüber (Inserat.tsx).
 //
 // Beim Betreten steigt der Raumname groß über dem laufenden Video auf, dann hält das Video an,
 // fährt langsam heran, und Text und Fotos scrollen direkt über das Bild. Mehr zum Raum in einer
@@ -23,7 +23,7 @@ const VH_PRO_SEK = 80;
 const ZOOM = 0.07;          // so weit fährt das stehende Bild im Haltepunkt heran
 const DUNKEL = 0.5;         // so dunkel wird das Bild, solange Text darüber steht
 const UEBERGANG_VH = 45;    // nach der Startseite steht das erste Bild noch kurz, bevor es losgeht
-const ABSCHLUSS_VH = 160;   // nach dem letzten Raum: Bild wird unscharf, Makler erscheint
+const ABSCHLUSS_VH = 100;   // nach dem letzten Raum: Bild wird unscharf, das Inserat schiebt sich darüber
 const FREIGABE = 0.35;      // Anteil geladener Bytes, ab dem man losscrollen darf
 const GROB = 8;             // oder: jedes 8. Bild ist da, dann ist der ganze Weg schon grob abgedeckt
 
@@ -589,8 +589,6 @@ export default function Rundgang({ objekt: o, frames, sprache, termine = false }
   }, [zeigeHinweis]);
 
   const offen = detail !== null || vollbild !== null || terminOffen;
-  const inserat = useRef<HTMLElement>(null);
-  const zumInserat = () => inserat.current?.scrollIntoView({ behavior: "smooth" });
   const vonVorn = () => window.scrollTo({ top: 0, behavior: "smooth" });
   const stil = (o.akzent ? { "--akzent": o.akzent } : {}) as CSSProperties;
   const firma = o.makler.firma ?? o.makler.name;
@@ -601,7 +599,6 @@ export default function Rundgang({ objekt: o, frames, sprache, termine = false }
   const geschossName = (id: string) => t(o.geschosse.find((g) => g.id === id)?.name, s);
   // Rückweg am Ende: die Seite des Maklers. Beispielobjekte führen zurück zur Übersicht.
   const rueckweg = o.makler.website ?? (o.demo ? `/${s}` : null);
-  const rueckText = o.makler.website ? w.zurueckZu(firma) : w.zurUebersicht;
 
   /** Inhalt eines Raums, direkt über dem Video: Name, Maße, Satz, Stichworte, dann die Fotos. */
   const raumInhalt = (i: number) => {
@@ -652,32 +649,6 @@ export default function Rundgang({ objekt: o, frames, sprache, termine = false }
         <canvas className="bild" ref={leinwand} aria-hidden="true" />
         <div className="schleier" aria-hidden="true" />
         <div className="weiss" ref={weiss} aria-hidden="true" />
-
-        {/* Abschluss: Logo und Website des Maklers über dem unscharfen Bild */}
-        <div className="abschluss" aria-hidden={modus !== "abschluss"}>
-          <div className="abschluss-innen">
-            {o.makler.logo
-              // eslint-disable-next-line @next/next/no-img-element
-              ? <img className="abschluss-logo" src={o.makler.logo} alt={firma} />
-              : <p className="abschluss-firma">{firma}</p>}
-            {termine && (
-              <button type="button" className="haupt" onClick={() => setTerminOffen(true)} tabIndex={modus === "abschluss" ? 0 : -1}>
-                {w.termin}
-              </button>
-            )}
-            {rueckweg && (
-              <a className={termine ? "leise-knopf" : "haupt"} href={rueckweg} tabIndex={modus === "abschluss" ? 0 : -1} onClick={() => melde("klick")}>
-                {rueckText} {!termine && <Pfeil />}
-              </a>
-            )}
-            <button type="button" className="leise-knopf" onClick={zumInserat} tabIndex={modus === "abschluss" ? 0 : -1}>
-              {w.alleAngaben}
-            </button>
-            <button type="button" className="textknopf" onClick={vonVorn} tabIndex={modus === "abschluss" ? 0 : -1}>
-              {w.vonVorn}
-            </button>
-          </div>
-        </div>
 
         <p className={`lade-hinweis${hinweis ? " sichtbar" : ""}`} role="status">
           {fehler ? w.ladeFehler : w.ladeHinweis(fortschritt)}
@@ -741,7 +712,6 @@ export default function Rundgang({ objekt: o, frames, sprache, termine = false }
 
       {/* ---------- Inserat: alles noch einmal wie in einer Anzeige ---------- */}
       <Inserat
-        ref={inserat}
         o={o}
         frames={frames}
         s={s}
