@@ -3,14 +3,14 @@
 import { useState } from "react";
 import { sende } from "./api";
 
-export function NeuesProjekt() {
+export function NeuesProjekt({ klein = false }: { klein?: boolean }) {
   const [laeuft, setLaeuft] = useState(false);
   const [fehler, setFehler] = useState("");
   return (
     <div className="p-zeile">
       <button
         type="button"
-        className="p-knopf"
+        className={klein ? "p-knopf klein" : "p-knopf"}
         disabled={laeuft}
         onClick={async () => {
           setLaeuft(true);

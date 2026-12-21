@@ -2003,20 +2003,6 @@ fieldset.p-abschnitt legend + * {
   border: 0;
   min-width: 0;
 }
-.p-sprung {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 22px;
-  margin-top: 28px;
-  font-size: 15px;
-}
-.p-sprung a {
-  color: var(--leise);
-  text-underline-offset: 4px;
-}
-.p-sprung a:hover {
-  color: var(--tinte);
-}
 
 /* Felder: Beschriftung über dem Feld, nur ein Rahmen, keine Fläche */
 .p-formular {
@@ -2240,42 +2226,6 @@ small.p-fehler {
   margin-top: 12px;
   max-width: 36em;
 }
-
-/* Listen: Zeilen mit Linie */
-.p-liste {
-  list-style: none;
-  margin: 18px 0 0;
-  padding: 0;
-}
-.p-liste > li {
-  padding: 20px 0;
-  border-bottom: 1px solid var(--linie);
-}
-.p-liste > li:first-child {
-  border-top: 1px solid var(--linie);
-}
-.p-liste > li > p {
-  margin-top: 6px;
-}
-.p-liste a {
-  text-underline-offset: 3px;
-}
-.p-liste-kopf {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 16px;
-}
-.p-liste-kopf strong {
-  font-size: 19px;
-  font-weight: 500;
-}
-.p-liste-kopf strong a {
-  text-decoration: none;
-}
-.p-liste-kopf strong a:hover {
-  text-decoration: underline;
-}
 .p-stand {
   font-size: 14px;
   font-weight: 500;
@@ -2294,109 +2244,6 @@ small.p-fehler {
 li[data-stand="angenommen"] .p-stand::before {
   border-color: var(--akzent);
   background: var(--akzent);
-}
-li[data-stand="abgelehnt"] {
-  color: var(--leise);
-}
-.p-nachricht {
-  max-width: 46em;
-  white-space: pre-line;
-}
-.p-aktionen {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 20px;
-  margin-top: 14px;
-  font-size: 15px;
-}
-.p-klein-feld {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--leise);
-}
-.portal .p-klein-feld select {
-  width: auto;
-  padding: 6px 8px;
-  font-size: 15px;
-}
-.p-rundgaenge {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 18px;
-  margin-top: 10px;
-  font-size: 15px;
-}
-.p-neu {
-  margin-bottom: 8px;
-}
-.p-link {
-  font-size: 15px;
-  overflow-wrap: anywhere;
-}
-
-/* Zahlen im Konto */
-.p-zahlen {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-  gap: 16px 24px;
-  margin: 18px 0 0;
-}
-.p-zahlen div {
-  padding-top: 10px;
-  border-top: 1px solid var(--linie);
-}
-.p-zahlen dt {
-  font-size: 14px;
-  color: var(--leise);
-}
-.p-zahlen dd {
-  margin: 4px 0 0;
-  font-size: 26px;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  font-variant-numeric: lining-nums;
-}
-.p-weit {
-  width: 100%;
-  max-width: 560px;
-  margin-top: 22px;
-  border-collapse: collapse;
-  font-size: 15px;
-}
-.p-weit caption {
-  text-align: left;
-  color: var(--leise);
-  font-size: 14px;
-  padding-bottom: 8px;
-}
-.p-weit th,
-.p-weit td {
-  padding: 8px 0;
-  border-top: 1px solid var(--linie);
-  text-align: left;
-  font-weight: 400;
-}
-.p-weit td {
-  text-align: right;
-  font-variant-numeric: lining-nums;
-}
-
-/* Projekt-Formular */
-.p-projekt-kopf {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 16px 32px;
-}
-.p-projekt-kopf h1 {
-  margin-top: 6px;
-}
-.p-projekt-kopf .p-leise + .p-leise,
-.p-projekt-kopf h1 + .p-leise {
-  margin-top: 10px;
 }
 .p-speicher {
   font-size: 14px;
@@ -2535,5 +2382,678 @@ li[data-stand="abgelehnt"] {
 @media (max-width: 420px) {
   .p-raster {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Konto und Verwaltung: Seitenleiste, Seitenkopf, Tabellen ---------- */
+.app {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  min-height: 100svh;
+}
+.app-leiste {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100svh;
+  padding: 22px 14px 18px;
+  background: var(--flaeche);
+  border-right: 1px solid var(--linie);
+}
+.app-marke {
+  padding: 0 10px;
+  text-decoration: none;
+}
+.app-marke .wortmarke {
+  font-size: 19px;
+}
+.app-bereich {
+  margin: 26px 10px 8px;
+  font-size: 13px;
+  color: var(--leise);
+}
+.app-leiste nav {
+  display: grid;
+  gap: 2px;
+}
+.app-leiste nav a {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  padding: 8px 10px;
+  border-left: 2px solid transparent;
+  color: var(--tinte);
+  font-size: 15px;
+  text-decoration: none;
+}
+.app-leiste nav a:hover {
+  background: rgb(20 20 20 / 0.05);
+}
+.app-leiste nav a[aria-current="page"] {
+  border-left-color: var(--akzent);
+  background: #fff;
+  font-weight: 500;
+}
+.app-zahl {
+  margin-left: 6px;
+  color: var(--leise);
+  font-size: 13px;
+  font-weight: 400;
+  font-variant-numeric: lining-nums;
+}
+.app-wer {
+  margin-top: auto;
+  padding: 14px 10px 0;
+  border-top: 1px solid var(--linie);
+  font-size: 14px;
+}
+.app-wer p {
+  display: grid;
+  margin-bottom: 6px;
+}
+.app-wer strong {
+  font-weight: 500;
+}
+.app-wer span {
+  color: var(--leise);
+  overflow-wrap: anywhere;
+}
+.app-haupt {
+  min-width: 0;
+  padding: 0 clamp(20px, 3.4vw, 48px) 96px;
+}
+.app-kopf {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 14px 32px;
+  padding: 34px 0 22px;
+  margin-bottom: 26px;
+  border-bottom: 1px solid var(--linie);
+}
+.app-kopf h1 {
+  font-size: clamp(26px, 2.6vw, 34px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.app-zurueck {
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+.app-zurueck a {
+  color: var(--leise);
+  text-decoration: none;
+}
+.app-zurueck a::before {
+  content: "\2190\00a0";
+}
+.app-zurueck a:hover {
+  color: var(--tinte);
+}
+.app-unter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 6px;
+  color: var(--leise);
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.app-aktionen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.app-aktionen .p-zeile {
+  margin: 0;
+}
+
+/* Reiter und Suche über einer Tabelle */
+.p-werkzeug {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px 24px;
+  margin-bottom: 4px;
+}
+.app-reiter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 22px;
+  border-bottom: 1px solid var(--linie);
+}
+.app-reiter button {
+  padding: 10px 0 11px;
+  margin-bottom: -1px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--leise);
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+.app-reiter button:hover {
+  color: var(--tinte);
+}
+.app-reiter button[aria-selected="true"] {
+  border-bottom-color: var(--akzent);
+  color: var(--tinte);
+  font-weight: 500;
+}
+.portal .p-suche input {
+  width: 260px;
+  max-width: 100%;
+  padding: 8px 10px;
+  font-size: 15px;
+}
+
+/* Tabellen */
+.p-tabelle-rahmen {
+  overflow-x: auto;
+  margin-top: 12px;
+}
+.p-tabelle {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+.p-tabelle th {
+  padding: 10px 14px 10px 0;
+  border-bottom: 1px solid var(--linie);
+  color: var(--leise);
+  font-size: 13px;
+  font-weight: 400;
+  text-align: left;
+  white-space: nowrap;
+}
+.p-tabelle td {
+  padding: 13px 14px 13px 0;
+  border-bottom: 1px solid var(--linie);
+  vertical-align: top;
+}
+.p-tabelle th:last-child,
+.p-tabelle td:last-child {
+  padding-right: 0;
+}
+.p-tabelle .p-zahl {
+  text-align: right;
+  font-variant-numeric: lining-nums;
+}
+.p-tabelle tr.p-klickbar {
+  cursor: pointer;
+}
+.p-tabelle tr.p-klickbar:hover td,
+.p-tabelle tr[aria-selected="true"] td {
+  background: var(--flaeche);
+}
+.p-tabelle td:first-child,
+.p-tabelle th:first-child {
+  padding-left: 8px;
+}
+.p-eng td,
+.p-eng th {
+  padding-top: 7px;
+  padding-bottom: 7px;
+}
+.p-zeilenknopf {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--tinte);
+  font: inherit;
+  font-weight: 500;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.p-zeilenknopf:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.p-zelle-unter {
+  display: block;
+  margin-top: 2px;
+  color: var(--leise);
+  font-size: 14px;
+}
+.p-nowrap {
+  white-space: nowrap;
+}
+.p-leer {
+  padding: 22px 0;
+  border-bottom: 1px solid var(--linie);
+  color: var(--leise);
+}
+.p-stand {
+  white-space: nowrap;
+}
+.p-stand[data-stand="entwurf"],
+.p-stand[data-stand="aus"] {
+  color: var(--leise);
+}
+.p-stand[data-stand="eingereicht"]::before,
+.p-stand[data-stand="offen"]::before {
+  border-color: var(--akzent);
+}
+.p-stand[data-stand="in_arbeit"]::before {
+  border-color: var(--akzent);
+  border-width: 3.5px;
+}
+
+/* Bereiche auf Übersichtsseiten */
+.p-bereich {
+  margin-top: 44px;
+}
+.p-bereich.p-erster {
+  margin-top: 0;
+}
+.p-bereich h2 {
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.p-bereich h2 + .p-leise {
+  margin-top: 4px;
+}
+.p-bereich-kopf {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  font-size: 15px;
+}
+.p-bereich > .p-leise + .p-formular,
+.p-bereich > .p-daten + .p-leise {
+  margin-top: 14px;
+}
+
+/* Kennzahlen */
+.p-kennzahlen {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 18px 28px;
+}
+.p-kennzahlen > * {
+  display: grid;
+  align-content: start;
+  padding-top: 12px;
+  border-top: 1px solid var(--linie);
+  color: var(--tinte);
+  text-decoration: none;
+}
+.p-kennzahlen > a:hover .p-kz-name {
+  color: var(--tinte);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.p-kz-name {
+  color: var(--leise);
+  font-size: 14px;
+}
+.p-kz-wert {
+  margin-top: 4px;
+  font-size: 30px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  font-variant-numeric: lining-nums;
+}
+.p-kz-unter {
+  color: var(--leise);
+  font-size: 14px;
+}
+
+/* Angaben als Zeilen: Name links, Wert rechts */
+.p-daten {
+  margin: 10px 0 0;
+}
+.p-daten > div {
+  display: grid;
+  grid-template-columns: minmax(120px, 34%) 1fr;
+  gap: 16px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--linie);
+  font-size: 15px;
+}
+.p-daten dt {
+  color: var(--leise);
+}
+.p-daten dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.p-nachricht {
+  margin-top: 8px;
+  max-width: 46em;
+  white-space: pre-line;
+}
+.p-verweise {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  margin-top: 18px;
+  font-size: 15px;
+}
+.p-verweisliste {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+.p-verweisliste li,
+.p-haken li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--linie);
+  font-size: 15px;
+}
+.p-haken {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+.p-staende {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-top: 10px;
+}
+.p-online {
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 16px;
+}
+.p-ankreuz {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.p-rechts {
+  margin-left: auto;
+}
+
+/* Blatt von rechts */
+html.gesperrt {
+  overflow: hidden;
+}
+.p-blatt-grund {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: flex-end;
+  background: rgb(20 20 20 / 0.28);
+}
+.p-seitenblatt {
+  display: flex;
+  flex-direction: column;
+  width: min(560px, 100%);
+  height: 100%;
+  background: #fff;
+  box-shadow: var(--schatten);
+  outline: none;
+  animation: p-herein 0.18s ease-out;
+}
+@keyframes p-herein {
+  from { transform: translateX(24px); opacity: 0; }
+}
+.p-seitenblatt-kopf {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 22px 26px 18px;
+  border-bottom: 1px solid var(--linie);
+}
+.p-seitenblatt-kopf h2 {
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.p-seitenblatt-kopf .p-leise {
+  margin-top: 4px;
+}
+.p-seitenblatt-inhalt {
+  flex: 1;
+  overflow-y: auto;
+  padding: 6px 26px 28px;
+}
+.p-seitenblatt-inhalt h3 {
+  margin-top: 24px;
+  font-size: 16px;
+  font-weight: 500;
+}
+.p-seitenblatt-inhalt > .p-fehler:first-child,
+.p-seitenblatt-inhalt > .p-formular {
+  margin-top: 18px;
+}
+.p-seitenblatt-fuss {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  padding: 16px 26px;
+  border-top: 1px solid var(--linie);
+}
+
+/* Verlauf der Aufrufe */
+.p-verlauf {
+  margin: 12px 0 0;
+  max-width: 820px;
+}
+.p-verlauf figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--leise);
+  font-size: 14px;
+}
+.p-verlauf-flaeche {
+  position: relative;
+  margin-top: 8px;
+}
+.p-verlauf svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.p-verlauf-linie {
+  stroke: var(--linie);
+  stroke-width: 1;
+}
+.p-verlauf-grund {
+  stroke: rgb(20 20 20 / 0.3);
+  stroke-width: 1;
+}
+.p-verlauf-achse {
+  fill: var(--leise);
+  font-size: 12px;
+  font-variant-numeric: lining-nums;
+}
+.p-verlauf-saeule {
+  fill: var(--akzent);
+}
+.p-verlauf-tag {
+  outline: none;
+}
+.p-verlauf-tag[data-aktiv] .p-verlauf-saeule {
+  fill: color-mix(in srgb, var(--akzent) 70%, #fff);
+}
+.p-verlauf-wert {
+  position: absolute;
+  transform: translate(-50%, calc(-100% - 8px));
+  padding: 5px 9px;
+  border: 1px solid var(--linie);
+  background: #fff;
+  font-size: 13px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.p-verlauf-wert strong {
+  font-weight: 500;
+}
+.p-verlauf-wert span {
+  color: var(--leise);
+}
+
+/* Wie weit geschaut wird: Balken in der letzten Spalte */
+.p-weite td.p-anteil {
+  width: 38%;
+  vertical-align: middle;
+}
+.p-anteil span {
+  display: block;
+  height: 8px;
+  background: var(--akzent);
+}
+
+/* Projektformular: Abschnitte links, Formular rechts */
+.p-formular-raster {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 40px;
+  align-items: start;
+}
+.p-abschnitte {
+  position: sticky;
+  top: 24px;
+  display: grid;
+  gap: 2px;
+}
+.p-abschnitte a {
+  display: grid;
+  padding: 7px 0 7px 12px;
+  border-left: 2px solid var(--linie);
+  color: var(--leise);
+  font-size: 15px;
+  text-decoration: none;
+}
+.p-abschnitte a:hover {
+  color: var(--tinte);
+}
+.p-abschnitte a[aria-current="location"] {
+  border-left-color: var(--akzent);
+  color: var(--tinte);
+  font-weight: 500;
+}
+.p-fehlt-zahl {
+  color: var(--leise);
+  font-size: 13px;
+  font-weight: 400;
+}
+.p-formular-inhalt > .p-abschnitt:first-child,
+.p-formular-inhalt > fieldset > .p-abschnitt:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+.p-formular-inhalt .p-abschnitt {
+  scroll-margin-top: 24px;
+}
+.p-speicher {
+  font-size: 15px;
+}
+
+@media (max-width: 960px) {
+  .app {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .app-leiste {
+    position: static;
+    height: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 18px;
+    padding: 14px var(--rand);
+    border-right: 0;
+    border-bottom: 1px solid var(--linie);
+  }
+  .app-marke {
+    padding: 0;
+  }
+  .app-bereich {
+    display: none;
+  }
+  .app-leiste nav {
+    order: 3;
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    width: 100%;
+    margin: 0 -10px;
+  }
+  .app-leiste nav a {
+    white-space: nowrap;
+  }
+  .app-wer {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin: 0 0 0 auto;
+    padding: 0;
+    border: 0;
+  }
+  .app-wer p {
+    margin: 0;
+  }
+  .app-wer p {
+    display: none;
+  }
+  .app-haupt {
+    padding: 0 var(--rand) 80px;
+  }
+  .p-formular-raster {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .p-abschnitte {
+    position: static;
+    display: flex;
+    overflow-x: auto;
+    margin-bottom: 28px;
+    border-bottom: 1px solid var(--linie);
+  }
+  .p-abschnitte a {
+    padding: 8px 14px 9px 0;
+    border-left: 0;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    white-space: nowrap;
+  }
+  .p-abschnitte a[aria-current="location"] {
+    border-bottom-color: var(--akzent);
+  }
+  .p-fehlt-zahl {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .app-kopf {
+    padding-top: 24px;
+  }
+  .p-tabelle {
+    font-size: 14px;
+  }
+  .p-suche,
+  .portal .p-suche input {
+    width: 100%;
+  }
+  .p-daten > div {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  .p-seitenblatt-kopf,
+  .p-seitenblatt-inhalt,
+  .p-seitenblatt-fuss {
+    padding-left: 18px;
+    padding-right: 18px;
   }
 }

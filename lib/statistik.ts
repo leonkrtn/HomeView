@@ -8,12 +8,10 @@ import { speicher } from "@/lib/speicher";
 export type Ereignis = "aufruf" | "raum" | "ende" | "klick";
 export interface Zeile { t: number; e: Ereignis; s: string; g: "handy" | "rechner"; r?: number }
 
-const enc = new TextEncoder();
-
 export async function merke(objekt: string, z: Omit<Zeile, "t">) {
   const tag = new Date().toISOString().slice(0, 10);
   const zeile: Zeile = { t: Date.now(), ...z };
-  await speicher().haengeAn(`statistik/${objekt}/${tag}.jsonl`, enc.encode(JSON.stringify(zeile) + "\n"));
+  await speicher().haengeZeileAn(`statistik/${objekt}/${tag}.jsonl`, JSON.stringify(zeile));
 }
 
 export interface Auswertung {
@@ -31,17 +29,9 @@ export interface Auswertung {
 }
 
 async function zeilen(objekt: string) {
-  const sp = speicher();
-  const dateien = await sp.liste(`statistik/${objekt}`);
   const alle: Zeile[] = [];
-  for (const d of dateien) {
-    const strom = await sp.lies(d);
-    if (!strom) continue;
-    const text = await new Response(strom).text();
-    for (const l of text.split("\n")) {
-      if (!l) continue;
-      try { alle.push(JSON.parse(l) as Zeile); } catch { /* halbe Zeile überspringen */ }
-    }
+  for (const l of await speicher().liesZeilen(`statistik/${objekt}`)) {
+    try { alle.push(JSON.parse(l) as Zeile); } catch { /* halbe Zeile überspringen */ }
   }
   return alle;
 }

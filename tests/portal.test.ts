@@ -11,6 +11,7 @@ import { bauePaket, slug } from "../lib/portal/paket.ts";
 import { leereDaten, zahlAus, sekundenAus, fehlendes, bereinigeDaten, type Einreichung } from "../lib/portal/typen.ts";
 import { pruefeSchluessel } from "../lib/speicher/schluessel.ts";
 import { lokal } from "../lib/speicher/lokal.ts";
+import type { Speicher } from "../lib/speicher/index.ts";
 import { hashePasswort, pruefePasswort, sitzungsToken, liesToken } from "../lib/zugang-kern.ts";
 
 const strom = (b: Uint8Array) => new ReadableStream<Uint8Array>({
@@ -146,19 +147,50 @@ test("Speicher-Schlüssel lassen keine fremden Pfade zu", () => {
   assert.equal(pruefeSchluessel("einreichungen/e-0123456789ab/dateien/d-1.bin"), "einreichungen/e-0123456789ab/dateien/d-1.bin");
 });
 
-test("lokaler Speicher: JSON, Anhängen, Liste, Löschen", async () => {
+/** Was jeder Speicher-Treiber können muss. */
+async function pruefeSpeicher(sp: Speicher) {
+  await sp.schreibeJson("konten/k-1.json", { a: 1 });
+  assert.deepEqual(await sp.liesJson("konten/k-1.json"), { a: 1 });
+  assert.equal(await sp.liesJson("konten/fehlt.json"), null);
+  assert.deepEqual(await sp.liste("konten"), ["konten/k-1.json"]);
+
+  // Gleichzeitige Änderungen gehen nicht verloren
+  await sp.schreibeJson("e/e-1/einreichung.json", { n: 0, liste: [] as number[] });
+  await Promise.all(Array.from({ length: 10 }, (_, i) =>
+    sp.aendereJson<{ n: number; liste: number[] }>("e/e-1/einreichung.json", (x) => x && { n: x.n + 1, liste: [...x.liste, i] })));
+  const x = await sp.liesJson<{ n: number; liste: number[] }>("e/e-1/einreichung.json");
+  assert.equal(x?.n, 10);
+  assert.equal(x?.liste.length, 10);
+  assert.equal(await sp.aendereJson("e/fehlt.json", (alt) => alt), null, "fehlt: nichts anlegen");
+  assert.deepEqual(await sp.ordner("e"), ["e/e-1"]);
+
+  // Anhängen nur am richtigen Versatz; Größe und CRC führt der Speicher
+  assert.deepEqual(await sp.haengeAn("e/e-1/d.bin", new Uint8Array([1, 2]), 0), { ok: true, groesse: 2 });
+  assert.deepEqual(await sp.haengeAn("e/e-1/d.bin", new Uint8Array([9]), 0), { ok: false, groesse: 2 }, "doppeltes Stück");
+  assert.deepEqual(await sp.haengeAn("e/e-1/d.bin", new Uint8Array([3]), 2), { ok: true, groesse: 3 });
+  assert.deepEqual(await sp.stand("e/e-1/d.bin"), { groesse: 3, crc: crc32(new Uint8Array([1, 2, 3])) });
+  assert.deepEqual([...new Uint8Array(await new Response(await sp.lies("e/e-1/d.bin")).arrayBuffer())], [1, 2, 3]);
+  assert.equal(await sp.stand("e/fehlt.bin"), null);
+  assert.equal(await sp.lies("e/fehlt.bin"), null);
+
+  // Zeilen
+  await sp.haengeZeileAn("statistik/o/2026-01-01.jsonl", '{"a":1}');
+  await sp.haengeZeileAn("statistik/o/2026-01-01.jsonl", '{"a":2}');
+  await sp.haengeZeileAn("statistik/o/2026-01-02.jsonl", '{"a":3}');
+  assert.deepEqual((await sp.liesZeilen("statistik/o")).sort(), ['{"a":1}', '{"a":2}', '{"a":3}']);
+
+  // Löschen: Schlüssel samt allem darunter
+  await sp.loesche("e/e-1");
+  assert.equal(await sp.stand("e/e-1/d.bin"), null);
+  assert.equal(await sp.liesJson("e/e-1/einreichung.json"), null);
+  assert.deepEqual(await sp.ordner("e"), []);
+  assert.deepEqual(await sp.liste("konten"), ["konten/k-1.json"]);
+}
+
+test("lokaler Speicher erfüllt die Schnittstelle", async () => {
   const ordner = mkdtempSync(join(tmpdir(), "hv-sp-"));
   try {
-    const sp = lokal(ordner);
-    await sp.schreibeJson("konten/k-1.json", { a: 1 });
-    assert.deepEqual(await sp.liesJson("konten/k-1.json"), { a: 1 });
-    assert.equal(await sp.liesJson("konten/fehlt.json"), null);
-    assert.deepEqual(await sp.liste("konten"), ["konten/k-1.json"]);
-    assert.equal(await sp.haengeAn("e/d.bin", new Uint8Array([1, 2])), 2);
-    assert.equal(await sp.haengeAn("e/d.bin", new Uint8Array([3])), 3);
-    assert.deepEqual([...new Uint8Array(await new Response(await sp.lies("e/d.bin")).arrayBuffer())], [1, 2, 3]);
-    await sp.loesche("e");
-    assert.equal(await sp.groesse("e/d.bin"), null);
+    await pruefeSpeicher(lokal(ordner));
   } finally {
     rmSync(ordner, { recursive: true, force: true });
   }
