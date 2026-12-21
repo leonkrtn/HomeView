@@ -1,0 +1,237 @@
+{
+  "id": "stadtvilla",
+  "demo": true,
+  "design": "magazin",
+  "titel": {
+    "de": "Stadtvilla mit Galerie und Elbnähe",
+    "en": "Town villa with gallery near the Elbe"
+  },
+  "kurz": {
+    "de": "Zwei Geschosse, offene Halle mit Stahltreppe, Wohnzimmer mit Fensterfront nach Süden.",
+    "en": "Two floors, an open hall with a steel staircase and a living room with south-facing windows."
+  },
+  "beschreibung": {
+    "de": "Die Villa wurde 2019 auf einem ruhigen Hanggrundstück gebaut. Im Erdgeschoss gehen Halle, Essbereich und Wohnzimmer ineinander über, getragen von weißen Stützen und Deckenbalken aus Eiche. Über die offene Treppe erreicht man die Galerie und das Obergeschoss mit Schlafzimmer, Bad, Ankleide, Arbeits- und Kinderzimmer. Böden durchgehend Eiche geölt, im Bad großformatiger Naturstein.",
+    "en": "The villa was built in 2019 on a quiet sloping plot. On the ground floor the hall, dining area and living room flow into each other, framed by white columns and oak ceiling beams. The open staircase leads to the gallery and the upper floor with bedroom, bathroom, dressing room, study and children's room. Oiled oak floors throughout, large-format natural stone in the bathroom."
+  },
+  "adresse": { "strasse": "Musterweg 4", "plz": "22587", "ort": "Hamburg", "stadtteil": "Blankenese" },
+  "angebot": {
+    "art": "kauf",
+    "kaufpreis": 2950000,
+    "provision": { "de": "3,57 % inkl. MwSt.", "en": "3.57 % incl. VAT" }
+  },
+  "eckdaten": {
+    "wohnflaeche": 286,
+    "grundstueck": 742,
+    "zimmer": 7,
+    "baujahr": 2019,
+    "etage": { "de": "Erdgeschoss und Obergeschoss", "en": "Ground and upper floor" },
+    "bezug": { "de": "nach Absprache", "en": "by arrangement" },
+    "heizung": { "de": "Luft-Wärmepumpe, Fußbodenheizung", "en": "Air source heat pump, underfloor heating" },
+    "energie": { "klasse": "A+", "wert": 24, "art": { "de": "Bedarfsausweis", "en": "Demand certificate" } },
+    "stellplatz": { "de": "Doppelgarage", "en": "Double garage" }
+  },
+  "ausstattung": [
+    { "de": "Eichendielen geölt", "en": "Oiled oak floorboards" },
+    { "de": "Deckenhöhe 3,10 m im Erdgeschoss", "en": "3.10 m ceilings on the ground floor" },
+    { "de": "Gaskamin im Wohnzimmer", "en": "Gas fireplace in the living room" },
+    { "de": "Stahltreppe mit Glasbrüstung", "en": "Steel staircase with glass balustrade" },
+    { "de": "Bad mit freistehender Wanne", "en": "Bathroom with freestanding tub" },
+    { "de": "Smart-Home für Licht und Heizung", "en": "Smart home for lighting and heating" }
+  ],
+  "geschosse": [
+    { "id": "eg", "name": { "de": "Erdgeschoss", "en": "Ground floor" } },
+    { "id": "og", "name": { "de": "Obergeschoss", "en": "Upper floor" } }
+  ],
+  "raeume": [
+    {
+      "id": "eingang",
+      "name": { "de": "Eingangshalle", "en": "Entrance hall" },
+      "geschoss": "eg",
+      "von": 0,
+      "halt": 1.5,
+      "form": [[0, 0], [4.6, 0], [4.6, 6], [0, 6]],
+      "deckenhoehe": 6.2,
+      "satz": {
+        "de": "Die Halle ist über beide Geschosse offen, das Licht kommt von oben über die Galerie.",
+        "en": "The hall is open over both floors, with daylight coming in from the gallery above."
+      },
+      "text": {
+        "de": "Von der Haustür blickt man durch die ganze Tiefe des Hauses bis zur Fensterfront im Wohnzimmer. Rechts beginnt die Stahltreppe, links liegt die Garderobe mit Einbauschrank. Der Boden ist wie im ganzen Haus geölte Eiche, die Decke reicht hier bis unter das Dach.",
+        "en": "From the front door you look through the full depth of the house to the windows of the living room. The steel staircase starts on the right, the cloakroom with built-in wardrobe is on the left. As everywhere in the house the floor is oiled oak, and the ceiling here reaches up to the roof."
+      },
+      "merkmale": [
+        { "de": "Luftraum über zwei Geschosse", "en": "Double-height space" },
+        { "de": "Einbaugarderobe", "en": "Built-in wardrobe" },
+        { "de": "Gäste-WC nebenan", "en": "Guest WC next door" }
+      ],
+      "fotos": [
+        { "datei": "fotos/eingang-1.webp", "alt": { "de": "Eingangsbereich mit Treppe", "en": "Entrance area with staircase" }, "quelle": "Pexels 36777582" },
+        { "datei": "fotos/eingang-2.webp", "alt": { "de": "Sitzplatz am Treppenaufgang", "en": "Seating by the stairs" }, "quelle": "Pexels 12715504" }
+      ]
+    },
+    {
+      "id": "essen",
+      "name": { "de": "Essbereich", "en": "Dining area" },
+      "geschoss": "eg",
+      "von": 6,
+      "halt": 10,
+      "form": [[4.6, 0], [10, 0], [10, 6], [4.6, 6]],
+      "deckenhoehe": 3.1,
+      "satz": {
+        "de": "Platz für einen Tisch mit zehn Stühlen, darüber offene Eichenbalken.",
+        "en": "Room for a table with ten chairs under exposed oak beams."
+      },
+      "text": {
+        "de": "Der Essbereich liegt zwischen Halle und Wohnzimmer und bekommt Licht von zwei Seiten. Die Küche schließt hinter einer Schiebetür an, so bleibt der Raum beim Kochen ruhig. Die Pendelleuchte über dem Tisch ist an eine eigene Lichtszene gekoppelt.",
+        "en": "The dining area sits between the hall and the living room and gets light from two sides. The kitchen is behind a sliding door, so the room stays calm while cooking. The pendant above the table has its own lighting scene."
+      },
+      "merkmale": [
+        { "de": "Licht von Westen und Süden", "en": "Light from west and south" },
+        { "de": "Schiebetür zur Küche", "en": "Sliding door to the kitchen" },
+        { "de": "Deckenbalken Eiche", "en": "Oak ceiling beams" }
+      ],
+      "fotos": [
+        { "datei": "fotos/essen-1.webp", "alt": { "de": "Esstisch unter Kronleuchter", "en": "Dining table under a chandelier" }, "quelle": "Pexels 37153445" },
+        { "datei": "fotos/essen-2.webp", "alt": { "de": "Heller Essplatz", "en": "Bright dining space" }, "quelle": "Pexels 36308468" }
+      ]
+    },
+    {
+      "id": "wohnen",
+      "name": { "de": "Wohnzimmer", "en": "Living room" },
+      "geschoss": "eg",
+      "von": 13.5,
+      "halt": 19.5,
+      "form": [[10, 0], [14.6, 0], [14.6, 10.4], [4.6, 10.4], [4.6, 6], [10, 6]],
+      "deckenhoehe": 3.1,
+      "satz": {
+        "de": "Fensterfront über die ganze Breite, davor ein Kamin aus dunklem Schiefer.",
+        "en": "Windows across the full width, with a dark slate fireplace."
+      },
+      "text": {
+        "de": "Das Wohnzimmer ist der größte Raum des Hauses und knickt um die Küche herum. Die Fenster gehen bis zum Boden und lassen sich zur Terrasse öffnen. Der Gaskamin ist in eine Wand aus Schiefer eingelassen, daneben bleibt Platz für ein Regal über die volle Höhe.",
+        "en": "The living room is the largest room in the house and wraps around the kitchen. The windows go down to the floor and open onto the terrace. The gas fireplace is set into a slate wall, with room for full-height shelving beside it."
+      },
+      "merkmale": [
+        { "de": "Bodentiefe Fenster nach Süden", "en": "Floor-to-ceiling windows facing south" },
+        { "de": "Ausgang zur Terrasse", "en": "Access to the terrace" },
+        { "de": "Gaskamin", "en": "Gas fireplace" }
+      ],
+      "fotos": [
+        { "datei": "fotos/wohnen-1.webp", "alt": { "de": "Sitzgruppe mit blauem Sofa", "en": "Seating with blue sofa" }, "quelle": "Pexels 36777534" },
+        { "datei": "fotos/wohnen-2.webp", "alt": { "de": "Sofa vor großen Fenstern", "en": "Sofa in front of large windows" }, "quelle": "Pexels 16641324" }
+      ]
+    },
+    {
+      "id": "treppe",
+      "name": { "de": "Treppe und Galerie", "en": "Stairs and gallery" },
+      "geschoss": "og",
+      "von": 20.4,
+      "halt": 22.5,
+      "form": [[0, 0], [4.6, 0], [4.6, 6], [0, 6]],
+      "deckenhoehe": 2.8,
+      "satz": {
+        "de": "Die Galerie verbindet alle Räume im Obergeschoss und blickt hinunter in die Halle.",
+        "en": "The gallery connects all upper-floor rooms and overlooks the hall."
+      },
+      "text": {
+        "de": "Die Treppe ist eine gefaltete Stahlkonstruktion mit Stufen aus Eiche und einer Brüstung aus Glas. Oben öffnet sich die Galerie mit einem Oberlicht, das tagsüber die Halle bis ins Erdgeschoss ausleuchtet. Eine Nische eignet sich als Leseplatz.",
+        "en": "The staircase is a folded steel structure with oak treads and a glass balustrade. Upstairs the gallery opens under a skylight that lights the hall down to the ground floor during the day. A niche works as a reading corner."
+      },
+      "merkmale": [
+        { "de": "Oberlicht", "en": "Skylight" },
+        { "de": "Glasbrüstung", "en": "Glass balustrade" },
+        { "de": "Lesenische", "en": "Reading niche" }
+      ],
+      "fotos": [
+        { "datei": "fotos/treppe-1.webp", "alt": { "de": "Treppe aus Holz", "en": "Wooden staircase" }, "quelle": "Pexels 15758635" },
+        { "datei": "fotos/treppe-2.webp", "alt": { "de": "Treppenlauf von oben", "en": "Staircase from above" }, "quelle": "Pexels 18559633" }
+      ]
+    },
+    {
+      "id": "schlafen",
+      "name": { "de": "Schlafzimmer", "en": "Bedroom" },
+      "geschoss": "og",
+      "von": 25.8,
+      "halt": 27,
+      "form": [[4.6, 0], [10.8, 0], [10.8, 5.2], [4.6, 5.2]],
+      "deckenhoehe": 2.8,
+      "satz": {
+        "de": "Schiebefenster zum Balkon, dahinter Bäume und am Abend die Sonne über dem Hang.",
+        "en": "Sliding windows to the balcony, trees beyond and the evening sun over the slope."
+      },
+      "text": {
+        "de": "Das Schlafzimmer liegt nach Westen und hat einen eigenen Balkon über die ganze Raumbreite. Die Ankleide ist direkt angeschlossen, das Bad erreicht man über einen kurzen Durchgang. Außenliegende Raffstores dunkeln den Raum vollständig ab.",
+        "en": "The bedroom faces west and has its own balcony across the full width of the room. The dressing room is directly attached, and a short passage leads to the bathroom. External blinds darken the room completely."
+      },
+      "merkmale": [
+        { "de": "Balkon nach Westen", "en": "West-facing balcony" },
+        { "de": "Ankleide angeschlossen", "en": "Attached dressing room" },
+        { "de": "Raffstores", "en": "External blinds" }
+      ],
+      "fotos": [
+        { "datei": "fotos/schlafen-1.webp", "alt": { "de": "Schlafzimmer mit Bett und Teppich", "en": "Bedroom with bed and rug" }, "quelle": "Pexels 37153448" },
+        { "datei": "fotos/schlafen-2.webp", "alt": { "de": "Helles Schlafzimmer", "en": "Bright bedroom" }, "quelle": "Pexels 2631746" }
+      ]
+    },
+    {
+      "id": "bad",
+      "name": { "de": "Bad", "en": "Bathroom" },
+      "geschoss": "og",
+      "von": 30.6,
+      "halt": 38,
+      "form": [[10.8, 0], [14.6, 0], [14.6, 5.2], [10.8, 5.2]],
+      "deckenhoehe": 2.8,
+      "satz": {
+        "de": "Freistehende Wanne am Fenster, bodengleiche Dusche hinter Glas.",
+        "en": "A freestanding tub by the window and a walk-in shower behind glass."
+      },
+      "text": {
+        "de": "Das Bad ist mit großformatigem Naturstein ausgekleidet. Die Wanne steht frei vor einem hohen Fenster mit satiniertem Glas, die Dusche ist bodengleich und hat eine Regenbrause. Der Waschtisch mit zwei Becken ist aus Eiche gefertigt, darüber hängt ein beleuchteter Spiegel.",
+        "en": "The bathroom is lined with large-format natural stone. The tub stands free in front of a tall window with frosted glass, and the shower is level with the floor and has a rain head. The double vanity is made of oak, with a lit mirror above."
+      },
+      "merkmale": [
+        { "de": "Freistehende Wanne", "en": "Freestanding tub" },
+        { "de": "Bodengleiche Dusche", "en": "Walk-in shower" },
+        { "de": "Doppelwaschtisch", "en": "Double vanity" }
+      ],
+      "fotos": [
+        { "datei": "fotos/bad-1.webp", "alt": { "de": "Bad mit freistehender Wanne", "en": "Bathroom with freestanding tub" }, "quelle": "Pexels 36777578" },
+        { "datei": "fotos/bad-2.webp", "alt": { "de": "Wanne und Sessel", "en": "Tub and armchair" }, "quelle": "Pexels 15271519" }
+      ]
+    }
+  ],
+  "nebenraeume": [
+    { "name": { "de": "Küche", "en": "Kitchen" }, "geschoss": "eg", "form": [[0, 6], [4.6, 6], [4.6, 10.4], [0, 10.4]] },
+    { "name": { "de": "Kind", "en": "Child" }, "geschoss": "og", "form": [[0, 6], [4.6, 6], [4.6, 10.4], [0, 10.4]] },
+    { "name": { "de": "Ankleide", "en": "Dressing" }, "geschoss": "og", "form": [[4.6, 5.2], [7.6, 5.2], [7.6, 10.4], [4.6, 10.4]] },
+    { "name": { "de": "Arbeiten", "en": "Study" }, "geschoss": "og", "form": [[7.6, 5.2], [14.6, 5.2], [14.6, 10.4], [7.6, 10.4]] }
+  ],
+  "lage": {
+    "lat": 53.5605,
+    "lng": 9.8045,
+    "radius": 500,
+    "text": {
+      "de": "Ruhige Anliegerstraße am Hang, zu Fuß in wenigen Minuten am Elbufer und im Ortskern.",
+      "en": "Quiet residential street on the slope, a few minutes' walk from the riverbank and the village centre."
+    },
+    "wege": [
+      { "ziel": { "de": "Elbufer", "en": "Riverbank" }, "minuten": 8, "art": "fuss" },
+      { "ziel": { "de": "S-Bahn", "en": "Suburban train" }, "minuten": 9, "art": "fuss" },
+      { "ziel": { "de": "Grundschule", "en": "Primary school" }, "minuten": 6, "art": "fuss" },
+      { "ziel": { "de": "Innenstadt", "en": "City centre" }, "minuten": 25, "art": "oepnv" }
+    ]
+  },
+  "makler": {
+    "id": "anna-beispiel",
+    "name": "Anna Beispiel",
+    "firma": "Beispiel Immobilien",
+    "telefon": "+49 40 5550 1234",
+    "email": "anna@example.com"
+  },
+  "termine": { "dauer": 60 },
+  "quellen": {
+    "de": "Video: Pexels 7578546, 7578544, 7578550. Fotos: Pexels, Nummern am Bild. Freie Pexels-Lizenz.",
+    "en": "Video: Pexels 7578546, 7578544, 7578550. Photos: Pexels, numbers on each image. Free Pexels licence."
+  }
+}

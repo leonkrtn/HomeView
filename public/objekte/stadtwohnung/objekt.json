@@ -1,0 +1,159 @@
+{
+  "id": "stadtwohnung",
+  "demo": true,
+  "design": "mix",
+  "titel": {
+    "de": "Maisonette mit Schlafgalerie im Altbau",
+    "en": "Maisonette with sleeping gallery in a period building"
+  },
+  "kurz": {
+    "de": "Küche mit Kochinsel, Wohnzimmer mit 4,40 m Decke und freitragender Treppe zur Galerie.",
+    "en": "Kitchen with island, a living room with 4.40 m ceilings and a cantilevered stair to the gallery."
+  },
+  "beschreibung": {
+    "de": "Die Wohnung liegt im Dachgeschoss eines sanierten Fabrikgebäudes von 1902. Unten liegen Küche, Kochinsel und ein hohes Wohnzimmer, über eine freitragende Treppe erreicht man die Galerie mit Schlafbereich und Bad. Die Sanierung wurde 2023 abgeschlossen, Fenster und Haustechnik sind neu.",
+    "en": "The apartment is on the top floor of a converted factory building from 1902. Downstairs are the kitchen, the island and a tall living room, and a cantilevered stair leads up to the gallery with sleeping area and bathroom. The renovation was completed in 2023, with new windows and building services."
+  },
+  "adresse": { "strasse": "Exempelstraße 31", "plz": "04229", "ort": "Leipzig", "stadtteil": "Plagwitz" },
+  "angebot": {
+    "art": "miete",
+    "kaltmiete": 1180,
+    "nebenkosten": 210,
+    "heizkosten": 95,
+    "kaution": 3540,
+    "provision": { "de": "provisionsfrei", "en": "no commission" }
+  },
+  "eckdaten": {
+    "wohnflaeche": 97,
+    "zimmer": 2,
+    "baujahr": 1902,
+    "etage": { "de": "4. OG und Galerie, Aufzug", "en": "4th floor and gallery, lift" },
+    "bezug": { "de": "sofort", "en": "immediately" },
+    "heizung": { "de": "Fernwärme", "en": "District heating" },
+    "energie": { "klasse": "C", "wert": 92, "art": { "de": "Bedarfsausweis", "en": "Demand certificate" } },
+    "stellplatz": { "de": "Fahrradraum im Hof", "en": "Bicycle room in the courtyard" }
+  },
+  "ausstattung": [
+    { "de": "Deckenhöhe bis 4,40 m", "en": "Ceilings up to 4.40 m" },
+    { "de": "Freitragende Treppe mit Glasgeländer", "en": "Cantilevered stair with glass railing" },
+    { "de": "Einbauküche mit Insel", "en": "Fitted kitchen with island" },
+    { "de": "Dielen Eiche, im Bad Terrazzo", "en": "Oak boards, terrazzo in the bathroom" },
+    { "de": "Waschmaschinenanschluss", "en": "Washing machine connection" }
+  ],
+  "geschosse": [
+    { "id": "wohnebene", "name": { "de": "Wohnebene", "en": "Main level" } },
+    { "id": "galerie", "name": { "de": "Galerie", "en": "Gallery" } }
+  ],
+  "raeume": [
+    {
+      "id": "kueche",
+      "name": { "de": "Küche", "en": "Kitchen" },
+      "geschoss": "wohnebene",
+      "von": 0,
+      "halt": 2.5,
+      "form": [[0, 0], [4.2, 0], [4.2, 3.8], [0, 3.8]],
+      "deckenhoehe": 2.9,
+      "satz": {
+        "de": "Weiße Fronten, Arbeitsplatte aus Quarz und zwei Fenster über der Spüle.",
+        "en": "White fronts, a quartz worktop and two windows above the sink."
+      },
+      "text": {
+        "de": "Die Küche liegt am Eingang und ist zum Wohnzimmer offen. Die Zeile an der Fensterwand hat Spüle, Geschirrspüler und Kochfeld, die Hochschränke an der Seitenwand nehmen Backofen und Kühlschrank auf. Die Küche ist neu und wird mitvermietet.",
+        "en": "The kitchen is at the entrance and open to the living room. The run along the window wall has the sink, dishwasher and hob, while tall units on the side wall hold oven and fridge. The kitchen is new and included in the rent."
+      },
+      "merkmale": [
+        { "de": "Einbauküche neu", "en": "New fitted kitchen" },
+        { "de": "Fenster über der Spüle", "en": "Window above the sink" }
+      ],
+      "fotos": [
+        { "datei": "fotos/kueche-1.webp", "alt": { "de": "Weiße Küche mit Insel", "en": "White kitchen with island" }, "quelle": "Pexels 36777549" },
+        { "datei": "fotos/kueche-2.webp", "alt": { "de": "Küche mit Pendelleuchten", "en": "Kitchen with pendant lights" }, "quelle": "Pexels 20773076" },
+        { "datei": "fotos/kueche-3.webp", "alt": { "de": "Küchenzeile", "en": "Kitchen run" }, "quelle": "Pexels 2724748" }
+      ]
+    },
+    {
+      "id": "insel",
+      "name": { "de": "Kochinsel", "en": "Island" },
+      "geschoss": "wohnebene",
+      "von": 7,
+      "halt": 13.5,
+      "form": [[4.2, 0], [7.8, 0], [7.8, 3.8], [4.2, 3.8]],
+      "deckenhoehe": 2.9,
+      "satz": {
+        "de": "Insel mit drei Barhockern, der Essplatz für den Alltag.",
+        "en": "An island with three bar stools, the everyday dining spot."
+      },
+      "text": {
+        "de": "Die Insel trennt Küche und Wohnzimmer und dient als Frühstückstisch. Darunter liegen Schubladen auf der Küchenseite und offene Fächer auf der Wohnseite. Drei Pendelleuchten hängen an einer eigenen Schiene.",
+        "en": "The island separates the kitchen and living room and works as a breakfast table. It has drawers on the kitchen side and open compartments on the living side. Three pendant lights hang from their own track."
+      },
+      "merkmale": [
+        { "de": "Drei Sitzplätze", "en": "Three seats" },
+        { "de": "Stauraum beidseitig", "en": "Storage on both sides" }
+      ],
+      "fotos": [
+        { "datei": "fotos/insel-1.webp", "alt": { "de": "Insel mit Spüle", "en": "Island with sink" }, "quelle": "Pexels 31913354" },
+        { "datei": "fotos/insel-2.webp", "alt": { "de": "Küche mit Blick in den Garten", "en": "Kitchen with garden view" }, "quelle": "Pexels 4832516" }
+      ]
+    },
+    {
+      "id": "wohnen",
+      "name": { "de": "Wohnzimmer", "en": "Living room" },
+      "geschoss": "wohnebene",
+      "von": 14.8,
+      "halt": 24,
+      "form": [[0, 3.8], [7.8, 3.8], [7.8, 8.4], [0, 8.4]],
+      "deckenhoehe": 4.4,
+      "satz": {
+        "de": "Unter der Galerie 4,40 m Raumhöhe, die Treppe hängt frei an der Wand.",
+        "en": "4.40 m high beneath the gallery, with the stair hanging free on the wall."
+      },
+      "text": {
+        "de": "Das Wohnzimmer nimmt die ganze Breite der Wohnung ein. Die Stufen der Treppe sind einzeln in der Wand verankert, das Geländer ist aus Glas, so bleibt der Raum offen. Oben an der Galerie entlang läuft ein Fensterband, das Licht bis in den hinteren Teil bringt.",
+        "en": "The living room spans the full width of the apartment. Each stair tread is anchored in the wall individually and the railing is glass, so the room stays open. A band of windows runs along the gallery above and brings light to the back of the room."
+      },
+      "merkmale": [
+        { "de": "Raumhöhe 4,40 m", "en": "4.40 m ceiling height" },
+        { "de": "Freitragende Treppe", "en": "Cantilevered stair" },
+        { "de": "Fensterband oben", "en": "Upper window band" }
+      ],
+      "fotos": [
+        { "datei": "fotos/wohnen-1.webp", "alt": { "de": "Graues Sofa im hellen Wohnraum", "en": "Grey sofa in a bright living room" }, "quelle": "Pexels 6758512" },
+        { "datei": "fotos/wohnen-2.webp", "alt": { "de": "Treppe nach oben", "en": "Stair going up" }, "quelle": "Pexels 922793" },
+        { "datei": "fotos/wohnen-3.webp", "alt": { "de": "Schlafbereich auf der Galerie", "en": "Sleeping area on the gallery" }, "quelle": "Pexels 29559662" }
+      ]
+    }
+  ],
+  "nebenraeume": [
+    { "name": { "de": "Schlafgalerie", "en": "Sleeping gallery" }, "geschoss": "galerie", "form": [[0, 0], [5.2, 0], [5.2, 4], [0, 4]] },
+    { "name": { "de": "Bad", "en": "Bath" }, "geschoss": "galerie", "form": [[5.2, 0], [7.8, 0], [7.8, 4], [5.2, 4]] },
+    { "name": { "de": "Luftraum", "en": "Open void" }, "geschoss": "galerie", "form": [[0, 4], [7.8, 4], [7.8, 8.4], [0, 8.4]] }
+  ],
+  "lage": {
+    "lat": 51.33,
+    "lng": 12.3335,
+    "radius": 400,
+    "text": {
+      "de": "Ehemaliges Industrieviertel am Kanal, Cafés, Ateliers und Wasserwege direkt vor der Tür.",
+      "en": "Former industrial quarter by the canal, with cafés, studios and waterways right outside."
+    },
+    "wege": [
+      { "ziel": { "de": "Kanalufer", "en": "Canal bank" }, "minuten": 3, "art": "fuss" },
+      { "ziel": { "de": "S-Bahn", "en": "Suburban train" }, "minuten": 7, "art": "fuss" },
+      { "ziel": { "de": "Supermarkt", "en": "Supermarket" }, "minuten": 4, "art": "fuss" },
+      { "ziel": { "de": "Zentrum", "en": "City centre" }, "minuten": 12, "art": "rad" }
+    ]
+  },
+  "makler": {
+    "id": "tom-exempel",
+    "name": "Tom Exempel",
+    "firma": "Exempel Wohnen",
+    "telefon": "+49 341 5550 9090",
+    "email": "tom@example.com"
+  },
+  "termine": { "dauer": 30 },
+  "quellen": {
+    "de": "Video: Pexels 15887128, 7239170. Fotos: Pexels, Nummern am Bild. Freie Pexels-Lizenz.",
+    "en": "Video: Pexels 15887128, 7239170. Photos: Pexels, numbers on each image. Free Pexels licence."
+  }
+}

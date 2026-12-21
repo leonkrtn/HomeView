@@ -1,15 +1,25 @@
 import type { NextConfig } from "next";
 
-const nextConfig: NextConfig = {
+const config: NextConfig = {
+  // Die API liest objekt.json zur Laufzeit; diese Dateien müssen in die Serverfunktionen
+  outputFileTracingIncludes: {
+    "/api/**": ["./public/objekte/*/objekt.json", "./public/objekte/*/frames/frames.json"],
+  },
+  async redirects() {
+    return [{ source: "/", destination: "/de", permanent: false }];
+  },
   async headers() {
     return [
       {
-        // Frames ändern sich nur, wenn tools/frames.sh neu läuft: einen Tag cachen
-        source: "/wohnungen/:wohnung/frames/:pfad*",
+        source: "/objekte/:objekt/frames/:pfad*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=86400" }],
+      },
+      {
+        source: "/objekte/:objekt/fotos/:pfad*",
         headers: [{ key: "Cache-Control", value: "public, max-age=86400" }],
       },
     ];
   },
 };
 
-export default nextConfig;
+export default config;

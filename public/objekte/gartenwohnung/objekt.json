@@ -1,0 +1,207 @@
+{
+  "id": "gartenwohnung",
+  "demo": true,
+  "design": "wohnlich",
+  "titel": {
+    "de": "Gartenwohnung mit Pool und Bibliothek",
+    "en": "Garden apartment with pool and library"
+  },
+  "kurz": {
+    "de": "Erdgeschoss mit eigenem Garten, Salon mit Nussbaumwand, Bibliothek hinter dem Essplatz.",
+    "en": "Ground floor with private garden, a salon with walnut panelling and a library behind the dining area."
+  },
+  "beschreibung": {
+    "de": "Die Wohnung liegt im Erdgeschoss eines kleinen Hauses mit vier Parteien. Gartenzimmer und Salon öffnen sich zu Terrasse und Pool, der Wohnbereich mit Essplatz liegt zur Straße hin hinter einer Regalwand. Böden aus hellem Marmor und Eiche, warme Wandpaneele aus Nussbaum. Der Garten mit Pool wird allein von dieser Wohnung genutzt.",
+    "en": "The apartment is on the ground floor of a small building with four units. The garden room and salon open onto the terrace and pool, while the living area with dining space faces the street behind a shelving wall. Floors in light marble and oak, warm walnut wall panels. The garden and pool are for this apartment only."
+  },
+  "adresse": { "strasse": "Beispielallee 7", "plz": "40545", "ort": "Düsseldorf", "stadtteil": "Oberkassel" },
+  "angebot": {
+    "art": "miete",
+    "kaltmiete": 3450,
+    "nebenkosten": 420,
+    "heizkosten": 180,
+    "kaution": 10350,
+    "provision": { "de": "provisionsfrei", "en": "no commission" }
+  },
+  "eckdaten": {
+    "wohnflaeche": 168,
+    "zimmer": 5,
+    "baujahr": 2016,
+    "etage": { "de": "Erdgeschoss mit Garten", "en": "Ground floor with garden" },
+    "bezug": { "de": "ab 1. April", "en": "from 1 April" },
+    "heizung": { "de": "Gas-Brennwert, Fußbodenheizung", "en": "Gas condensing boiler, underfloor heating" },
+    "energie": { "klasse": "B", "wert": 61, "art": { "de": "Verbrauchsausweis", "en": "Consumption certificate" } },
+    "stellplatz": { "de": "Garage, 120 € im Monat", "en": "Garage, €120 per month" }
+  },
+  "ausstattung": [
+    { "de": "Eigener Garten mit Pool", "en": "Private garden with pool" },
+    { "de": "Wandpaneele Nussbaum", "en": "Walnut wall panels" },
+    { "de": "Marmorboden im Wohnbereich", "en": "Marble floor in the living area" },
+    { "de": "Regalwand als Raumteiler", "en": "Shelving wall as room divider" },
+    { "de": "Haustiere nach Absprache", "en": "Pets by arrangement" }
+  ],
+  "geschosse": [
+    { "id": "eg", "name": { "de": "Erdgeschoss", "en": "Ground floor" } }
+  ],
+  "raeume": [
+    {
+      "id": "garten",
+      "name": { "de": "Gartenzimmer", "en": "Garden room" },
+      "geschoss": "eg",
+      "von": 0,
+      "halt": 1.5,
+      "form": [[0, 0], [5.6, 0], [5.6, 5.8], [0, 5.8]],
+      "deckenhoehe": 3.2,
+      "satz": {
+        "de": "Glasschiebetüren auf zwei Seiten, davor liegen Terrasse und Pool.",
+        "en": "Glass sliding doors on two sides open onto the terrace and pool."
+      },
+      "text": {
+        "de": "Das Gartenzimmer ist der hellste Raum der Wohnung. Die Schiebetüren lassen sich ganz öffnen, dann gehen Zimmer und Terrasse ineinander über. Lange Vorhänge aus Leinen dämpfen das Licht am Nachmittag.",
+        "en": "The garden room is the brightest room in the apartment. The sliding doors open completely, so room and terrace merge. Long linen curtains soften the afternoon light."
+      },
+      "merkmale": [
+        { "de": "Zugang zu Terrasse und Pool", "en": "Access to terrace and pool" },
+        { "de": "Schiebetüren über Eck", "en": "Corner sliding doors" }
+      ],
+      "fotos": [
+        { "datei": "fotos/garten-1.webp", "alt": { "de": "Sofa am Fenster", "en": "Sofa by the window" }, "quelle": "Pexels 14505912" },
+        { "datei": "fotos/garten-2.webp", "alt": { "de": "Wohnzimmer mit Teppich", "en": "Living room with rug" }, "quelle": "Pexels 10847172" }
+      ]
+    },
+    {
+      "id": "salon",
+      "name": { "de": "Salon", "en": "Salon" },
+      "geschoss": "eg",
+      "von": 3.5,
+      "halt": 6.5,
+      "form": [[0, 5.8], [5.6, 5.8], [5.6, 10.4], [0, 10.4]],
+      "deckenhoehe": 3.2,
+      "satz": {
+        "de": "Wandpaneele aus Nussbaum und eine Sitzgruppe für acht Personen.",
+        "en": "Walnut wall panels and seating for eight."
+      },
+      "text": {
+        "de": "Der Salon schließt an das Gartenzimmer an, ist aber durch die dunkle Holzwand deutlich ruhiger. In den Paneelen sind Schränke versteckt, die Beleuchtung sitzt in einer Schattenfuge an der Decke. Von hier aus sieht man über die Terrasse auf den Pool.",
+        "en": "The salon adjoins the garden room but feels much calmer thanks to the dark wood wall. Cupboards are hidden in the panels and the lighting sits in a shadow gap in the ceiling. From here you look across the terrace to the pool."
+      },
+      "merkmale": [
+        { "de": "Nussbaumpaneele mit Stauraum", "en": "Walnut panels with storage" },
+        { "de": "Indirektes Licht", "en": "Indirect lighting" }
+      ],
+      "fotos": [
+        { "datei": "fotos/salon-1.webp", "alt": { "de": "Leseecke mit Regal", "en": "Reading corner with shelf" }, "quelle": "Pexels 29236098" },
+        { "datei": "fotos/salon-2.webp", "alt": { "de": "Sessel mit Bücherregal", "en": "Armchair with bookshelf" }, "quelle": "Pexels 36388442" }
+      ]
+    },
+    {
+      "id": "wohnen",
+      "name": { "de": "Wohnbereich", "en": "Living area" },
+      "geschoss": "eg",
+      "von": 10.05,
+      "halt": 11.2,
+      "form": [[5.6, 0], [13, 0], [13, 5.2], [5.6, 5.2]],
+      "deckenhoehe": 2.9,
+      "satz": {
+        "de": "Marmorboden, eine lange Sofaecke und eine Lichtvoute an der Decke.",
+        "en": "Marble floor, a long corner sofa and a cove light in the ceiling."
+      },
+      "text": {
+        "de": "Der Wohnbereich ist zur Straße hin ausgerichtet, die Fenster haben Schallschutzglas. Eine Lichtvoute läuft um den ganzen Raum und lässt sich dimmen. An der Wand gegenüber der Sofaecke ist Platz für einen Fernseher oder ein großes Bild.",
+        "en": "The living area faces the street, and the windows have acoustic glass. A dimmable cove light runs around the whole room. The wall opposite the corner sofa has space for a TV or a large picture."
+      },
+      "merkmale": [
+        { "de": "Marmorboden", "en": "Marble floor" },
+        { "de": "Schallschutzfenster", "en": "Acoustic windows" },
+        { "de": "Dimmbare Lichtvoute", "en": "Dimmable cove light" }
+      ],
+      "fotos": [
+        { "datei": "fotos/wohnen-1.webp", "alt": { "de": "Heller Wohnraum mit Treppe", "en": "Bright living room with stairs" }, "quelle": "Pexels 37184160" }
+      ]
+    },
+    {
+      "id": "essen",
+      "name": { "de": "Essplatz", "en": "Dining space" },
+      "geschoss": "eg",
+      "von": 13.5,
+      "halt": 15,
+      "form": [[5.6, 5.2], [9.8, 5.2], [9.8, 10.4], [5.6, 10.4]],
+      "deckenhoehe": 2.9,
+      "satz": {
+        "de": "Runder Tisch unter einem Ringleuchter, dahinter die Regalwand zur Bibliothek.",
+        "en": "A round table under a ring light, with the shelving wall to the library behind it."
+      },
+      "text": {
+        "de": "Der Essplatz liegt zwischen Wohnbereich und Küche. Die offene Regalwand trennt ihn von der Bibliothek, ohne Licht wegzunehmen. Die Küche ist über einen Durchgang erreichbar und hat ein eigenes Fenster zum Garten.",
+        "en": "The dining space sits between the living area and the kitchen. The open shelving wall separates it from the library without blocking light. The kitchen is reached through a passage and has its own window to the garden."
+      },
+      "merkmale": [
+        { "de": "Platz für acht", "en": "Seats eight" },
+        { "de": "Regalwand als Raumteiler", "en": "Shelving wall divider" }
+      ],
+      "fotos": [
+        { "datei": "fotos/essen-1.webp", "alt": { "de": "Runder Esstisch aus Holz", "en": "Round wooden dining table" }, "quelle": "Pexels 19846386" },
+        { "datei": "fotos/essen-2.webp", "alt": { "de": "Kleiner Essplatz mit Lampe", "en": "Small dining spot with lamp" }, "quelle": "Pexels 6436755" }
+      ]
+    },
+    {
+      "id": "bibliothek",
+      "name": { "de": "Bibliothek", "en": "Library" },
+      "geschoss": "eg",
+      "von": 16.8,
+      "halt": 20.6,
+      "form": [[9.8, 5.2], [13, 5.2], [13, 10.4], [9.8, 10.4]],
+      "deckenhoehe": 2.9,
+      "satz": {
+        "de": "Regale bis unter die Decke und ein Sessel am Fenster.",
+        "en": "Shelves up to the ceiling and an armchair by the window."
+      },
+      "text": {
+        "de": "Hinter der Regalwand liegt ein kleiner, ruhiger Raum mit Regalen auf drei Seiten. Er eignet sich als Lesezimmer oder Arbeitsplatz, ein Netzwerkanschluss ist vorhanden. Eine Schiebeleiter erreicht die oberen Fächer.",
+        "en": "Behind the shelving wall is a small, quiet room with shelves on three sides. It works as a reading room or study, and a network socket is in place. A sliding ladder reaches the top shelves."
+      },
+      "merkmale": [
+        { "de": "Regale auf drei Seiten", "en": "Shelves on three sides" },
+        { "de": "Netzwerkanschluss", "en": "Network socket" },
+        { "de": "Schiebeleiter", "en": "Sliding ladder" }
+      ],
+      "fotos": [
+        { "datei": "fotos/bibliothek-1.webp", "alt": { "de": "Hohe Bücherregale", "en": "Tall bookshelves" }, "quelle": "Pexels 32471851" },
+        { "datei": "fotos/bibliothek-2.webp", "alt": { "de": "Bücherwand mit Tisch", "en": "Book wall with table" }, "quelle": "Pexels 8918416" },
+        { "datei": "fotos/bibliothek-3.webp", "alt": { "de": "Zwei Sessel zwischen Regalen", "en": "Two armchairs between shelves" }, "quelle": "Pexels 39229136" }
+      ]
+    }
+  ],
+  "nebenraeume": [
+    { "name": { "de": "Schlafen", "en": "Bedroom" }, "geschoss": "eg", "form": [[0, 10.4], [6, 10.4], [6, 14], [0, 14]] },
+    { "name": { "de": "Bad", "en": "Bath" }, "geschoss": "eg", "form": [[6, 10.4], [9, 10.4], [9, 14], [6, 14]] },
+    { "name": { "de": "Küche", "en": "Kitchen" }, "geschoss": "eg", "form": [[9, 10.4], [13, 10.4], [13, 14], [9, 14]] }
+  ],
+  "lage": {
+    "lat": 51.231,
+    "lng": 6.756,
+    "radius": 400,
+    "text": {
+      "de": "Ruhige Allee mit altem Baumbestand, die Rheinwiesen liegen am Ende der Straße.",
+      "en": "Quiet avenue lined with old trees, with the Rhine meadows at the end of the street."
+    },
+    "wege": [
+      { "ziel": { "de": "Rheinwiesen", "en": "Rhine meadows" }, "minuten": 6, "art": "fuss" },
+      { "ziel": { "de": "U-Bahn", "en": "Underground" }, "minuten": 4, "art": "fuss" },
+      { "ziel": { "de": "Kita", "en": "Day care" }, "minuten": 5, "art": "fuss" },
+      { "ziel": { "de": "Altstadt", "en": "Old town" }, "minuten": 9, "art": "rad" }
+    ]
+  },
+  "makler": {
+    "id": "lea-probe",
+    "name": "Lea Probe",
+    "firma": "Probe Wohnen",
+    "telefon": "+49 211 5550 4477",
+    "email": "lea@example.com"
+  },
+  "termine": { "dauer": 30 },
+  "quellen": {
+    "de": "Video: Pexels 5744424, 11630727. Fotos: Pexels, Nummern am Bild. Freie Pexels-Lizenz.",
+    "en": "Video: Pexels 5744424, 11630727. Photos: Pexels, numbers on each image. Free Pexels licence."
+  }
+}

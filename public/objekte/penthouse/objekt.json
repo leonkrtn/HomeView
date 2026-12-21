@@ -1,0 +1,180 @@
+{
+  "id": "penthouse",
+  "demo": true,
+  "design": "bauplan",
+  "titel": {
+    "de": "Penthouse mit 50 m² Dachterrasse",
+    "en": "Penthouse with a 50 m² roof terrace"
+  },
+  "kurz": {
+    "de": "Eine Ebene, Küche mit 5 m Kochinsel, Terrasse über die ganze Gebäudetiefe.",
+    "en": "Single level, a kitchen with a 5 m island and a terrace along the full depth of the building."
+  },
+  "beschreibung": {
+    "de": "Das Penthouse belegt das gesamte fünfte Obergeschoss eines Neubaus von 2021. Wohnen, Kochen und Essen liegen in einem durchgehenden Raum mit Oberlichtband, die Terrasse begleitet ihn auf der ganzen Länge. Schlafzimmer und Bad liegen ruhig nach Norden. Der Aufzug hält direkt in der Wohnung.",
+    "en": "The penthouse occupies the entire fifth floor of a new building from 2021. Living, cooking and dining share one continuous room with a clerestory band, and the terrace runs along its full length. Bedroom and bathroom face quietly north. The lift stops directly inside the apartment."
+  },
+  "adresse": { "strasse": "Probestraße 18", "plz": "81679", "ort": "München", "stadtteil": "Bogenhausen" },
+  "angebot": {
+    "art": "kauf",
+    "kaufpreis": 1890000,
+    "hausgeld": 610,
+    "provision": { "de": "provisionsfrei für Käufer", "en": "no buyer's commission" }
+  },
+  "eckdaten": {
+    "wohnflaeche": 153,
+    "zimmer": 3,
+    "baujahr": 2021,
+    "etage": { "de": "5. OG von 5, Aufzug", "en": "5th of 5 floors, lift" },
+    "bezug": { "de": "ab 1. März", "en": "from 1 March" },
+    "heizung": { "de": "Fernwärme, Fußbodenheizung", "en": "District heating, underfloor heating" },
+    "energie": { "klasse": "A", "wert": 38, "art": { "de": "Bedarfsausweis", "en": "Demand certificate" } },
+    "stellplatz": { "de": "2 Tiefgaragenplätze, je 45.000 €", "en": "2 underground spaces, €45,000 each" }
+  },
+  "ausstattung": [
+    { "de": "Aufzug direkt in die Wohnung", "en": "Lift opening into the apartment" },
+    { "de": "Oberlichtband 0,6 m", "en": "0.6 m clerestory band" },
+    { "de": "Kochinsel 5,10 m mit Profi-Herd", "en": "5.10 m island with professional range" },
+    { "de": "Raumhohe Schiebetüren zur Terrasse", "en": "Room-high sliding doors to the terrace" },
+    { "de": "Kühlung über Fußboden", "en": "Floor cooling" }
+  ],
+  "geschosse": [
+    { "id": "dg", "name": { "de": "5. Obergeschoss", "en": "5th floor" } }
+  ],
+  "raeume": [
+    {
+      "id": "wohnen",
+      "name": { "de": "Wohnen", "en": "Living" },
+      "geschoss": "dg",
+      "von": 0,
+      "halt": 4.5,
+      "form": [[0, 0], [7.2, 0], [7.2, 6.4], [0, 6.4]],
+      "deckenhoehe": 3.0,
+      "satz": {
+        "de": "Sofa-Ecke vor dem Kamin, der Blick geht bis zur Küche und auf die Terrasse.",
+        "en": "Sofa corner by the fireplace, with a view through to the kitchen and terrace."
+      },
+      "text": {
+        "de": "Der Wohnbereich ist zur Küche offen und wird nur durch den Kaminblock gegliedert. Das Oberlichtband unter der Decke bringt Licht von Osten, ohne Einblick von außen. In der Wand neben dem Kamin sitzen Lautsprecher und ein Medienschrank.",
+        "en": "The living area is open to the kitchen and divided only by the fireplace block. The clerestory band below the ceiling brings in light from the east without views from outside. Speakers and a media cabinet are built into the wall beside the fireplace."
+      },
+      "merkmale": [
+        { "de": "Ethanol-Kamin", "en": "Ethanol fireplace" },
+        { "de": "Oberlicht nach Osten", "en": "East clerestory" },
+        { "de": "Einbaulautsprecher", "en": "Built-in speakers" }
+      ],
+      "fotos": [
+        { "datei": "fotos/wohnen-1.webp", "alt": { "de": "Wohnraum mit Fensterwand", "en": "Living room with window wall" }, "quelle": "Pexels 7045941" },
+        { "datei": "fotos/wohnen-2.webp", "alt": { "de": "Sofa auf Holzboden", "en": "Sofa on wooden floor" }, "quelle": "Pexels 7601089" }
+      ]
+    },
+    {
+      "id": "kueche",
+      "name": { "de": "Küche", "en": "Kitchen" },
+      "geschoss": "dg",
+      "von": 9.4,
+      "halt": 14,
+      "form": [[7.2, 0], [12.8, 0], [12.8, 6.4], [7.2, 6.4]],
+      "deckenhoehe": 3.0,
+      "satz": {
+        "de": "Kochinsel aus Naturstein, 5,10 m lang, mit Sitzplätzen für sechs.",
+        "en": "A 5.10 m natural stone island with seats for six."
+      },
+      "text": {
+        "de": "Die Küche ist auf zwei Zeilen verteilt: An der Wand stehen Herd, Dunstabzug und Hochschränke, in der Insel Spüle, Geschirrspüler und Weinkühler. Hinter der Wand liegt eine Speisekammer mit Fenster. Alle Geräte sind integriert und bleiben im Bestand.",
+        "en": "The kitchen is split into two runs: range, hood and tall cabinets along the wall, sink, dishwasher and wine cooler in the island. Behind the wall is a pantry with a window. All appliances are integrated and stay with the apartment."
+      },
+      "merkmale": [
+        { "de": "Profi-Gasherd", "en": "Professional gas range" },
+        { "de": "Speisekammer", "en": "Pantry" },
+        { "de": "Geräte bleiben", "en": "Appliances included" }
+      ],
+      "fotos": [
+        { "datei": "fotos/kueche-1.webp", "alt": { "de": "Küchenzeile mit Insel", "en": "Kitchen run with island" }, "quelle": "Pexels 36777909" },
+        { "datei": "fotos/kueche-2.webp", "alt": { "de": "Insel mit dunkler Front", "en": "Island with dark front" }, "quelle": "Pexels 16249144" }
+      ]
+    },
+    {
+      "id": "essen",
+      "name": { "de": "Essen", "en": "Dining" },
+      "geschoss": "dg",
+      "von": 24.6,
+      "halt": 26,
+      "form": [[7.2, 6.4], [12.8, 6.4], [12.8, 11], [7.2, 11]],
+      "deckenhoehe": 3.0,
+      "satz": {
+        "de": "Der Tisch steht direkt an der Glasfront, die Terrasse beginnt einen Schritt weiter.",
+        "en": "The table stands right at the glass front, with the terrace one step beyond."
+      },
+      "text": {
+        "de": "Der Essplatz liegt zwischen Küche und Terrasse. Die raumhohen Schiebetüren lassen sich auf ganzer Breite öffnen, im Sommer wird der Tisch so Teil der Terrasse. Ein außenliegender Sonnenschutz fährt bei Wind automatisch ein.",
+        "en": "The dining area sits between the kitchen and the terrace. The room-high sliding doors open across their full width, so in summer the table becomes part of the terrace. External sun shading retracts automatically in wind."
+      },
+      "merkmale": [
+        { "de": "Schiebetüren 4,60 m", "en": "4.60 m sliding doors" },
+        { "de": "Automatischer Sonnenschutz", "en": "Automatic sun shading" }
+      ],
+      "fotos": [
+        { "datei": "fotos/essen-1.webp", "alt": { "de": "Esstisch mit Pendelleuchten", "en": "Dining table with pendants" }, "quelle": "Pexels 8031927" },
+        { "datei": "fotos/essen-2.webp", "alt": { "de": "Runder Esstisch", "en": "Round dining table" }, "quelle": "Pexels 6969827" }
+      ]
+    },
+    {
+      "id": "terrasse",
+      "name": { "de": "Dachterrasse", "en": "Roof terrace" },
+      "geschoss": "dg",
+      "von": 30.5,
+      "halt": 35.5,
+      "form": [[12.8, 0], [17.4, 0], [17.4, 11], [12.8, 11]],
+      "satz": {
+        "de": "50,6 m² mit Pergola, zur Wohnfläche zu einem Viertel angerechnet.",
+        "en": "50.6 m² with a pergola, counted at one quarter towards the living area."
+      },
+      "text": {
+        "de": "Die Terrasse zieht sich über die ganze Gebäudetiefe nach Süden. Ein Teil ist mit einer Pergola überdacht, der Rest liegt offen. Wasser, Strom und Licht sind vorhanden, die Pflanztröge sind an eine Tropfbewässerung angeschlossen.",
+        "en": "The terrace runs south along the full depth of the building. Part of it is covered by a pergola, the rest is open. Water, power and lighting are in place, and the planters are connected to drip irrigation."
+      },
+      "merkmale": [
+        { "de": "Südausrichtung", "en": "South-facing" },
+        { "de": "Pergola", "en": "Pergola" },
+        { "de": "Bewässerung", "en": "Irrigation" }
+      ],
+      "fotos": [
+        { "datei": "fotos/terrasse-1.webp", "alt": { "de": "Terrasse mit Sonnenschirmen", "en": "Terrace with parasols" }, "quelle": "Pexels 7214339" },
+        { "datei": "fotos/terrasse-2.webp", "alt": { "de": "Dachterrasse von oben", "en": "Roof terrace from above" }, "quelle": "Pexels 31485002" },
+        { "datei": "fotos/terrasse-3.webp", "alt": { "de": "Sitzplatz unter Pflanzen", "en": "Seating among plants" }, "quelle": "Pexels 6430734" }
+      ]
+    }
+  ],
+  "nebenraeume": [
+    { "name": { "de": "Schlafen", "en": "Bedroom" }, "geschoss": "dg", "form": [[0, 6.4], [4.2, 6.4], [4.2, 11], [0, 11]] },
+    { "name": { "de": "Bad", "en": "Bath" }, "geschoss": "dg", "form": [[4.2, 6.4], [7.2, 6.4], [7.2, 11], [4.2, 11]] }
+  ],
+  "lage": {
+    "lat": 48.1505,
+    "lng": 11.605,
+    "radius": 400,
+    "text": {
+      "de": "Ruhige Seitenstraße nahe der Isar, Einkauf und U-Bahn in Gehweite.",
+      "en": "Quiet side street near the river Isar, shops and underground within walking distance."
+    },
+    "wege": [
+      { "ziel": { "de": "U-Bahn", "en": "Underground" }, "minuten": 5, "art": "fuss" },
+      { "ziel": { "de": "Isarufer", "en": "Riverside" }, "minuten": 7, "art": "fuss" },
+      { "ziel": { "de": "Supermarkt", "en": "Supermarket" }, "minuten": 3, "art": "fuss" },
+      { "ziel": { "de": "Altstadt", "en": "Old town" }, "minuten": 12, "art": "rad" }
+    ]
+  },
+  "makler": {
+    "id": "jonas-muster",
+    "name": "Jonas Muster",
+    "firma": "Muster & Partner",
+    "telefon": "+49 89 5550 2211",
+    "email": "jonas@example.com"
+  },
+  "termine": { "dauer": 45 },
+  "quellen": {
+    "de": "Video: Pexels 7578545, 7578540, 7578542. Fotos: Pexels, Nummern am Bild. Freie Pexels-Lizenz.",
+    "en": "Video: Pexels 7578545, 7578540, 7578542. Photos: Pexels, numbers on each image. Free Pexels licence."
+  }
+}
